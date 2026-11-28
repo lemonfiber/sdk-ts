@@ -4,9 +4,9 @@
 
 /**
  * What kind of title a curator files, a member asks for and a media server holds: a
- * series, a film, music, books, an audiobook or a podcast.
+ * series, a film, music, books, a comic, an audiobook or a podcast.
  */
-export type TitleKind = "tv" | "movies" | "music" | "books" | "audiobooks" | "podcasts";
+export type TitleKind = "tv" | "movies" | "music" | "books" | "comics" | "audiobooks" | "podcasts";
 
 /** What one title of music or books is, within its kind. */
 export type TitleUnit = "album" | "artist" | "book" | "author" | "series";
