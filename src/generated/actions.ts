@@ -72,7 +72,7 @@ export const ACTIONS: Readonly<Record<ActionName, ActionDescribed>> = {
   "stop-seeding": { arguments: ["offer","download"], consent: ["offer"], rehearsal: true },
   "support": { arguments: ["write","logs","filenames","reveal","confirm"], consent: ["confirm"], rehearsal: true },
   "switch": { arguments: ["forms","offer"], consent: ["offer"], rehearsal: true },
-  "tune": { arguments: ["id","stream","stop"], consent: [], rehearsal: true },
+  "tune": { arguments: ["device","id","stream","stop"], consent: [], rehearsal: true },
   "undo": { arguments: ["at"], consent: [], rehearsal: true },
   "uninstall": { arguments: ["wait","offer","confirm","tier"], consent: ["offer","confirm"], rehearsal: true },
   "up": { arguments: ["forms","services","offer"], consent: ["offer"], rehearsal: true },
