@@ -104,7 +104,10 @@ export interface SubstitutionReport {
   rehearsed: boolean;
   /** The change itself, and what it would leave with nothing filling it. */
   substitution: Substitution;
-  /** Each part the change was to stop or start and could not, with why. */
+  /**
+   * Each part the change was to stop or start and could not, and each service it
+   * brought up that did not become healthy or answer, with why.
+   */
   unran?: SubstitutionUnran[];
   /**
    * The operator's overlay and every service it changes, where there is one: merged
