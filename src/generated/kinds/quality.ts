@@ -29,6 +29,21 @@ export interface PresetChoice {
   transcoding: string;
 }
 
+/** Whether an automation works, in the one shape every automation's read carries it. */
+export interface Proof {
+  /** What it ran against, named. */
+  against: string;
+  /** When it last ran, in whole Unix seconds; absent where it never has. */
+  checked?: number | null;
+  /** What the proof came to. */
+  state: ProofState;
+  /** Why it is not working, in the operator's words; absent where it is. */
+  why?: string | null;
+}
+
+/** What a proof came to. */
+export type ProofState = "working" | "unproven" | "unknown";
+
 /** The envelope carrying `quality`. */
 export interface QualityEnvelope {
   api_version: number;
@@ -91,4 +106,55 @@ export interface QualityReport {
    * its wording alone.
    */
   rehearsed: boolean;
+  /** For each curator a quality sync holds to the preset, where the sync stands with it. */
+  sync?: QualitySync[];
 }
+
+/** A quality sync's account of one curator. */
+export interface QualitySync {
+  /** The curator, by name. */
+  curator: string;
+  /** What reconciling it to the preset would do. */
+  diff: SyncDiff;
+  /**
+   * Each way the curator differs from what the catalogue gives the preset, in the
+   * operator's words.
+   */
+  differences: string[];
+  /** What it files. */
+  media_type: string;
+  /** Whether the sync is proved. */
+  proof: Proof;
+  /** Where the sync stands with it. */
+  state: SyncState;
+}
+
+/** One score a diff changes. */
+export interface ScoreChange {
+  /** The custom format, by name. */
+  format: string;
+  /** What the curator gives it now; absent where it gives it nothing. */
+  from?: number | null;
+  /** The quality profile, by name. */
+  profile: string;
+  /** What the catalogue gives it. */
+  to: number;
+}
+
+/** What reconciling one curator to the preset creates, changes and removes. */
+export interface SyncDiff {
+  /** Each custom format to create, by name. */
+  formats_created: string[];
+  /**
+   * Each custom format the preset does not name that pruning removes, by name; empty
+   * while pruning is off.
+   */
+  formats_removed: string[];
+  /** Each quality profile to create, by name. */
+  profiles_created: string[];
+  /** Each score to change. */
+  scores_changed: ScoreChange[];
+}
+
+/** Where a quality sync stands with one curator. */
+export type SyncState = "unconfigured" | "in-sync" | "drift" | "previewed" | "waiting" | "failed" | "conflict" | "source-unavailable";
