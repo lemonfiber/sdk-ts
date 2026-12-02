@@ -6,6 +6,7 @@ import type { Contribution, Expect, PluginAsking, PluginBuiltOn, PluginDeclarati
 import type { PluginGrant } from "../../shared/action.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginVerdict } from "../../shared/plugin-constraint.js";
+import type { PluginShape } from "../../shared/plugin-shape.js";
 
 /** One credential that would cross to a plugin, as the reading states it. */
 export interface PluginGranting {
@@ -344,9 +345,6 @@ export interface PluginRunProof {
   /** Why it is worth asserting. */
   why: string;
 }
-
-/** A privileged shape lemonfiber writes for a service. */
-export type PluginShape = "egress-guard" | "render";
 
 /**
  * An adapter that writes the files of the service it fronts, through that service's
