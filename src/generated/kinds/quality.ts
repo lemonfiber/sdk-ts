@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Disposition, MusicChoice } from "../shared/disposition.js";
+import type { Proof } from "../shared/proof.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 
 /**
@@ -28,21 +29,6 @@ export interface PresetChoice {
   /** What playback costs, in plain terms. */
   transcoding: string;
 }
-
-/** Whether an automation works, in the one shape every automation's read carries it. */
-export interface Proof {
-  /** What it ran against, named. */
-  against: string;
-  /** When it last ran, in whole Unix seconds; absent where it never has. */
-  checked?: number | null;
-  /** What the proof came to. */
-  state: ProofState;
-  /** Why it is not working, in the operator's words; absent where it is. */
-  why?: string | null;
-}
-
-/** What a proof came to. */
-export type ProofState = "working" | "unproven" | "unknown";
 
 /** The envelope carrying `quality`. */
 export interface QualityEnvelope {

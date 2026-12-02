@@ -23,6 +23,7 @@ export const ROUTES: readonly Route[] = [
   { method: "GET", path: "/api/askable", body: false, kinds: ["askable"] },
   { method: "GET", path: "/api/askable/kinds", body: false, kinds: ["askable-kinds"] },
   { method: "GET", path: "/api/askable/{id}/poster", body: false, kinds: [] },
+  { method: "GET", path: "/api/automations", body: false, kinds: ["automations"] },
   { method: "GET", path: "/api/backups", body: false, kinds: ["archives"] },
   { method: "GET", path: "/api/bandwidth", body: false, kinds: ["bandwidth"] },
   { method: "GET", path: "/api/boot", body: false, kinds: ["boot"] },
