@@ -39,6 +39,7 @@ export * from "./shared/plugin-shape.js";
 export * from "./shared/policy.js";
 export * from "./shared/problem.js";
 export * from "./shared/problem-severity.js";
+export * from "./shared/proof.js";
 export * from "./shared/protocols.js";
 export * from "./shared/pulling.js";
 export * from "./shared/reaches.js";

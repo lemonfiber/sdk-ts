@@ -10,6 +10,7 @@ export * from "./kinds/archives.js";
 export * from "./kinds/askable.js";
 export * from "./kinds/askable-kinds.js";
 export * from "./kinds/asked.js";
+export * from "./kinds/automations.js";
 export * from "./kinds/backup.js";
 export * from "./kinds/bandwidth.js";
 export * from "./kinds/beside.js";

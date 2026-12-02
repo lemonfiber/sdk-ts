@@ -35,6 +35,7 @@ export const READS = {
   "news": { path: "/api/news", segments: [], parameters: [], kinds: ["news-items"] },
   "trace": { path: "/api/trace", segments: [], parameters: [{ name: "term", repeatable: false }, { name: "season", repeatable: false }], kinds: ["trace"] },
   "stuck": { path: "/api/stuck", segments: [], parameters: [], kinds: ["stuck"] },
+  "automations": { path: "/api/automations", segments: [], parameters: [], kinds: ["automations"] },
   "boot": { path: "/api/boot", segments: [], parameters: [], kinds: ["boot"] },
   "watcher": { path: "/api/watcher", segments: [], parameters: [], kinds: ["watcher"] },
   "copying": { path: "/api/copying", segments: [], parameters: [], kinds: ["copying"] },
@@ -94,6 +95,7 @@ export interface ReadQuery {
   "news": Record<string, never>;
   "trace": { term?: Scalar | undefined; season?: Scalar | undefined };
   "stuck": Record<string, never>;
+  "automations": Record<string, never>;
   "boot": Record<string, never>;
   "watcher": Record<string, never>;
   "copying": Record<string, never>;
