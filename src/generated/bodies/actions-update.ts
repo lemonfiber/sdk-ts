@@ -4,6 +4,12 @@
 
 /** What the `update` action is posted with. */
 export interface ActionsUpdateBody {
+  /**
+   * Every value a recipe would carry elsewhere that is approved, as `value@destination`,
+   * every privileged shape, as `shape@service`, and every credential granted to a
+   * plugin, as `setting@plugin`, exactly as the reading lists them.
+   */
+  approved?: string[];
   /** Whether a cost the action would incur was agreed to in advance. */
   confirm?: boolean;
   /** Whether to rehearse: write nothing, and answer with what the action would do. */

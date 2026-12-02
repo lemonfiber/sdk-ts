@@ -4,4 +4,4 @@
 
 export * from "./plugins/expected.js";
 export * from "./plugins/plugin-granting.js";
-export * from "./plugins/plugin-taking.js";
+export * from "./plugins/plugin-verification.js";

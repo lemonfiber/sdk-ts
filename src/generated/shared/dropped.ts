@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Filtered, StackProtocol } from "./filtered.js";
+import type { PluginTaking } from "./plugin-shape.js";
 
 /**
  * A profile left out of a closure, and what it would have needed.
@@ -98,10 +99,14 @@ export interface Plan {
  * offer its install reads as.
  */
 export interface UpInstallOffered {
+  /** Every approval its install's reading lists, each given apart from the offer. */
+  approvals?: string[];
   /** The name its install's offer goes by, where it could be read. */
   offer?: string | null;
   /** The plugin the bundle installs, in place of the stack's own service of its id. */
   plugin: string;
+  /** Every service its install has take a privileged shape, with what the shape gives. */
+  taking?: PluginTaking[];
   /** Why its install could not be read, where it could not. */
   why?: string | null;
 }

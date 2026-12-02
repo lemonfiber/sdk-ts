@@ -3,10 +3,11 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { PluginChange, PluginChangedCheck, PluginDemand, PluginOverriding, PluginPlaceholder, PluginRecipeRan } from "./expected.js";
-import type { PluginGranting, PluginInstalled, PluginProving, PluginShape, PluginSharing } from "./plugin-granting.js";
+import type { PluginGranting, PluginInstalled, PluginProving, PluginSharing } from "./plugin-granting.js";
 import type { UndoReversal } from "../../shared/action.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginEvidence } from "../../shared/plugin-constraint.js";
+import type { PluginTaking } from "../../shared/plugin-shape.js";
 import type { Wired } from "../../shared/reaches.js";
 import type { StackMoveTaken } from "../../shared/stack-move-taken.js";
 import type { Unvetted } from "../../shared/unvetted.js";
@@ -387,22 +388,6 @@ export interface PluginSubstituted {
   plugin: string;
   /** The service chosen. */
   service: string;
-}
-
-/** One service taking a privileged shape, as the reading states it. */
-export interface PluginTaking {
-  /** What approving it is written as, apart from the offer. */
-  approval: string;
-  /** The devices it is given. */
-  devices: string[];
-  /** The kernel capabilities it is given. */
-  grants: string[];
-  /** Whether it is added to the group owning those devices on the engine's host. */
-  grouped: boolean;
-  /** The service taking it. */
-  service: string;
-  /** The shape it takes. */
-  shape: PluginShape;
 }
 
 /** A capability that would have nothing filling it. */
