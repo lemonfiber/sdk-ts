@@ -3,7 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 /** What a quality command did to the stored choice. */
-export type Disposition = "shown" | "recorded" | "rehearsed" | "held" | "reapplied" | "would-reapply";
+export type Disposition = "shown" | "recorded" | "rehearsed" | "held" | "reapplied" | "would-reapply" | "synced" | "would-sync";
 
 /**
  * One audio-format choice in force, for media that has no resolution — the same

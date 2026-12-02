@@ -10,7 +10,7 @@ import type { Instant } from "./instant.js";
  * Tagged by what it does rather than by the field it sits in, so a reader parsing
  * one branches on a word rather than on which keys are present.
  */
-export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnmoved | ActionRun | ActionLeave;
+export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnmoved | ActionRun | ActionUnsynced | ActionLeave;
 
 /** Remove a path that was created. */
 export interface ActionDelete {
@@ -325,6 +325,18 @@ export interface ActionUnreplaced {
   does: "unreplaced";
   /** The media server's service. */
   service: string;
+}
+
+/**
+ * Leave a curator as a quality sync left it.
+ *
+ * Worked out so the record of a sync has a reversal to name, and never carried out:
+ * a curator is put back by syncing it again.
+ */
+export interface ActionUnsynced {
+  /** The curator, by name. */
+  curator: string;
+  does: "unsynced";
 }
 
 /**

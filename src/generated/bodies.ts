@@ -39,6 +39,7 @@ export * from "./bodies/actions-pull.js";
 export * from "./bodies/actions-push-woken.js";
 export * from "./bodies/actions-quality-reapply.js";
 export * from "./bodies/actions-quality-set.js";
+export * from "./bodies/actions-quality-sync.js";
 export * from "./bodies/actions-quality-upgrade.js";
 export * from "./bodies/actions-reissue.js";
 export * from "./bodies/actions-remove.js";
