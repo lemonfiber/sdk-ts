@@ -6,6 +6,26 @@ import type { Disposition, MusicChoice } from "../shared/disposition.js";
 import type { Proof } from "../shared/proof.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 
+/** One custom format a release matches, and what the profile gives it. */
+export interface FormatContribution {
+  /** The custom format, by name. */
+  format: string;
+  /** What the profile gives it; zero where it gives it nothing. */
+  score: number;
+}
+
+/** One quality profile limit a diff changes. */
+export interface LimitChange {
+  /** What the curator holds now. */
+  from: number;
+  /** Which limit. */
+  limit: ProfileLimit;
+  /** The quality profile, by name. */
+  profile: string;
+  /** What the catalogue gives. */
+  to: number;
+}
+
 /**
  * One preset in force, and what it means for the media it applies to — the
  * operator's question answered in their own terms, with no scoring vocabulary.
@@ -29,6 +49,9 @@ export interface PresetChoice {
   /** What playback costs, in plain terms. */
   transcoding: string;
 }
+
+/** Which of a quality profile's two limits a change is to. */
+export type ProfileLimit = "minimum" | "cutoff";
 
 /** The envelope carrying `quality`. */
 export interface QualityEnvelope {
@@ -66,6 +89,8 @@ export interface QualityReport {
   customised: boolean;
   /** What became of the choice. */
   disposition: Disposition;
+  /** A release's score explained, where one was asked about. */
+  explained?: ScoreExplained | null;
   /**
    * The audio-format choice for music, where one is set — media that has no
    * resolution, so it is reported apart from the resolution presets rather than
@@ -98,6 +123,8 @@ export interface QualityReport {
 
 /** A quality sync's account of one curator. */
 export interface QualitySync {
+  /** What a sync asked of lemonfiber did with it; absent where none was asked. */
+  applied?: SyncApplied | null;
   /** The curator, by name. */
   curator: string;
   /** What reconciling it to the preset would do. */
@@ -127,6 +154,68 @@ export interface ScoreChange {
   to: number;
 }
 
+/** A release's score explained from the curator's own answers. */
+export interface ScoreExplained {
+  /** The curator that scored it; absent where none files that media type. */
+  curator?: string | null;
+  /** The profile's cutoff score; absent where no profile scores it. */
+  cutoff?: number | null;
+  /** Each custom format it matches. */
+  formats: FormatContribution[];
+  /** What it was asked of. */
+  media_type: string;
+  /** The profile's minimum score; absent where no profile scores it. */
+  minimum?: number | null;
+  /** The quality profile that scores it, by name; absent where none does. */
+  profile?: string | null;
+  /** The release, by its title. */
+  release: string;
+  /** How the total stands against them. */
+  standing: ScoreStanding;
+  /** What they come to. */
+  total: number;
+  /** Why it could not be explained, in the operator's words; absent where it was. */
+  why?: string | null;
+}
+
+/** How a release's total stands against the profile it answers. */
+export type ScoreStanding = "below-minimum" | "taken" | "at-cutoff" | "unprofiled" | "unknown";
+
+/** What a sync asked of lemonfiber did with one curator. */
+export type SyncApplied = SyncAppliedWritten | SyncAppliedRehearsed | SyncAppliedUnchanged | SyncAppliedKept | SyncAppliedRefused;
+
+/** A hand edit to the sync's configuration stands, so nothing was written over it. */
+export interface SyncAppliedKept {
+  outcome: "kept";
+  /** The edited configuration, named as it may be shown. */
+  path: string;
+}
+
+/** Nothing was written, or not all of it. */
+export interface SyncAppliedRefused {
+  outcome: "refused";
+  /** Why, in the operator's words. */
+  why: string;
+}
+
+/** A rehearsal computed the diff and wrote nothing. */
+export interface SyncAppliedRehearsed {
+  outcome: "rehearsed";
+}
+
+/** The curator already holds what the catalogue gives, so nothing was written. */
+export interface SyncAppliedUnchanged {
+  outcome: "unchanged";
+}
+
+/**
+ * The diff was recorded in the journal and the preset written, each removal made;
+ * the sync takes the preset up when it next runs against the curator.
+ */
+export interface SyncAppliedWritten {
+  outcome: "written";
+}
+
 /** What reconciling one curator to the preset creates, changes and removes. */
 export interface SyncDiff {
   /** Each custom format to create, by name. */
@@ -136,6 +225,8 @@ export interface SyncDiff {
    * while pruning is off.
    */
   formats_removed: string[];
+  /** Each quality profile's minimum or cutoff score to change. */
+  limits_changed?: LimitChange[];
   /** Each quality profile to create, by name. */
   profiles_created: string[];
   /** Each score to change. */
@@ -143,4 +234,4 @@ export interface SyncDiff {
 }
 
 /** Where a quality sync stands with one curator. */
-export type SyncState = "unconfigured" | "in-sync" | "drift" | "previewed" | "waiting" | "failed" | "conflict" | "source-unavailable";
+export type SyncState = "unconfigured" | "in-sync" | "drift" | "previewed" | "waiting" | "failed" | "unreached" | "conflict" | "source-unavailable";

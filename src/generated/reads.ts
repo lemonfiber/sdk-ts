@@ -41,7 +41,7 @@ export const READS = {
   "copying": { path: "/api/copying", segments: [], parameters: [], kinds: ["copying"] },
   "queue": { path: "/api/queue", segments: [], parameters: [], kinds: ["queue"] },
   "config": { path: "/api/config", segments: [], parameters: [{ name: "key", repeatable: false }], kinds: ["config"] },
-  "quality": { path: "/api/quality", segments: [], parameters: [], kinds: ["quality"] },
+  "quality": { path: "/api/quality", segments: [], parameters: [{ name: "release", repeatable: false }, { name: "media_type", repeatable: false }], kinds: ["quality"] },
   "explain": { path: "/api/explain", segments: [], parameters: [{ name: "word", repeatable: false }], kinds: ["glossary", "word"] },
   "backups": { path: "/api/backups", segments: [], parameters: [], kinds: ["archives"] },
   "outbound": { path: "/api/outbound", segments: [], parameters: [], kinds: ["outbound"] },
@@ -101,7 +101,7 @@ export interface ReadQuery {
   "copying": Record<string, never>;
   "queue": Record<string, never>;
   "config": { key?: Scalar | undefined };
-  "quality": Record<string, never>;
+  "quality": { release?: Scalar | undefined; media_type?: Scalar | undefined };
   "explain": { word?: Scalar | undefined };
   "backups": Record<string, never>;
   "outbound": Record<string, never>;
