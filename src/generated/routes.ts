@@ -18,7 +18,7 @@ export interface Route {
 
 /** Every route the web API serves, in the order the contract lists them. */
 export const ROUTES: readonly Route[] = [
-  { method: "POST", path: "/api/actions/{action}", body: true, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
+  { method: "POST", path: "/api/actions/{action}", body: true, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "subtitles", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
   { method: "GET", path: "/api/alerts", body: false, kinds: ["alerts"] },
   { method: "GET", path: "/api/askable", body: false, kinds: ["askable"] },
   { method: "GET", path: "/api/askable/kinds", body: false, kinds: ["askable-kinds"] },
@@ -52,9 +52,9 @@ export const ROUTES: readonly Route[] = [
   { method: "GET", path: "/api/history", body: false, kinds: ["history"] },
   { method: "GET", path: "/api/hosting", body: false, kinds: ["hosting"] },
   { method: "GET", path: "/api/in-flight", body: false, kinds: ["in-flight"] },
-  { method: "DELETE", path: "/api/jobs/{job}", body: false, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "ended", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
-  { method: "GET", path: "/api/jobs/{job}", body: false, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "ended", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
-  { method: "POST", path: "/api/jobs/{job}/forget", body: false, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "ended", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
+  { method: "DELETE", path: "/api/jobs/{job}", body: false, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "ended", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "subtitles", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
+  { method: "GET", path: "/api/jobs/{job}", body: false, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "ended", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "subtitles", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
+  { method: "POST", path: "/api/jobs/{job}/forget", body: false, kinds: ["adoption", "asked", "backup", "bandwidth", "beside", "config", "credentials", "doctor", "ended", "grant", "handoff", "hosting", "household", "import", "invitation", "job", "lifecycle", "notify-mine", "pausing", "play", "plugins", "push-endpoints", "quality", "ran", "removal", "repair", "replacement", "reset", "restore", "seed", "settings", "space", "stop-seeding", "stored", "substitution", "subtitles", "trace", "tuned", "undo", "uninstall", "update", "upgrade", "watch", "watched"] },
   { method: "GET", path: "/api/keys", body: false, kinds: ["keys"] },
   { method: "POST", path: "/api/keys", body: true, kinds: ["minted-key"] },
   { method: "POST", path: "/api/keys/claim", body: true, kinds: ["minted-key"] },
@@ -95,6 +95,7 @@ export const ROUTES: readonly Route[] = [
   { method: "GET", path: "/api/storage", body: false, kinds: ["doctor"] },
   { method: "GET", path: "/api/stored", body: false, kinds: ["stored"] },
   { method: "GET", path: "/api/stuck", body: false, kinds: ["stuck"] },
+  { method: "GET", path: "/api/subtitles", body: false, kinds: ["subtitles"] },
   { method: "GET", path: "/api/trace", body: false, kinds: ["trace"] },
   { method: "GET", path: "/api/uninstall", body: false, kinds: ["uninstall"] },
   { method: "GET", path: "/api/update", body: false, kinds: ["self-update", "update"] },
