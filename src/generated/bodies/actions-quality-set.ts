@@ -8,7 +8,10 @@ export interface ActionsQualitySetBody {
   confirm?: boolean;
   /** Whether to rehearse: write nothing, and answer with what the action would do. */
   dry_run?: boolean;
-  /** The media type a quality choice applies to. */
+  /**
+   * The media type a quality choice applies to, or the one item a subtitle fetch is for
+   * is filed as.
+   */
   media_type?: string | null;
   /** The quality preset, or the music format, as it is written. */
   preset?: string | null;
