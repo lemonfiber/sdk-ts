@@ -375,7 +375,7 @@ export interface Schedule {
    * `@hourly`, `@daily`, `@weekly` and `@monthly`.
    */
   default: string;
-  /** The setting, as `<plugin>:<name>`. */
+  /** The setting, as `<namespace>:<name>`: a plugin's id, or a stack service's own id. */
   setting: string;
 }
 
