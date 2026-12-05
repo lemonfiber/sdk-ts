@@ -13,8 +13,9 @@ export interface ActionsWatchedBody {
   ended?: boolean | null;
   /**
    * The thing an action is about, by its id: the title or episode a player's progress
-   * is on, by the identifier the shelf lists it under, the title a member asks for, by
-   * the identifier their search listed it under, or the wake a phone confirms.
+   * is on or a subtitle is flagged on, by the identifier the shelf lists it under, the
+   * title a member asks for, by the identifier their search listed it under, or the wake
+   * a phone confirms.
    */
   id?: string | null;
   /** Who an action addressed to somebody in the household is for, as they sign in. */

@@ -4,6 +4,14 @@
 
 import type { Proof } from "../shared/proof.js";
 
+/** Where one episode falls in its series. */
+export interface EpisodeNumbers {
+  /** Its number in that season. */
+  number: number;
+  /** The season it is in. */
+  season: number;
+}
+
 /** What a fetch came to. */
 export type FetchOutcome = FetchOutcomeFetched | FetchOutcomeRehearsed | FetchOutcomeUnanswered;
 
@@ -106,9 +114,11 @@ export interface SubtitleProviderStateUnavailableUnavailable {
 
 /**
  * One title a curator files, named by the kind it files it as and the curator's own id
- * for it.
+ * for it, and from minor 2 one episode of it by its season and number.
  */
 export interface SubtitledItem {
+  /** The one episode of it meant, from minor 2; none for the whole title. */
+  episode?: EpisodeNumbers | null;
   /** The curator's own id for it. */
   id: number;
   /** The kind of video it is filed as. */

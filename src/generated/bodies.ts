@@ -54,6 +54,7 @@ export * from "./bodies/actions-settings-clear.js";
 export * from "./bodies/actions-settings-set.js";
 export * from "./bodies/actions-space.js";
 export * from "./bodies/actions-stop-seeding.js";
+export * from "./bodies/actions-subtitle-flag.js";
 export * from "./bodies/actions-subtitles-fetch.js";
 export * from "./bodies/actions-subtitles-prove.js";
 export * from "./bodies/actions-support.js";
