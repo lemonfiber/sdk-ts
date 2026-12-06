@@ -106,6 +106,7 @@ export * from "./kinds/stored.js";
 export * from "./kinds/stuck.js";
 export * from "./kinds/substitution.js";
 export * from "./kinds/subtitle-flag.js";
+export * from "./kinds/subtitle-languages.js";
 export * from "./kinds/subtitles.js";
 export * from "./kinds/title.js";
 export * from "./kinds/trace.js";
