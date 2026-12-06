@@ -96,6 +96,7 @@ export const ROUTES: readonly Route[] = [
   { method: "GET", path: "/api/stored", body: false, kinds: ["stored"] },
   { method: "GET", path: "/api/stuck", body: false, kinds: ["stuck"] },
   { method: "GET", path: "/api/subtitles", body: false, kinds: ["subtitles"] },
+  { method: "GET", path: "/api/subtitles/languages", body: false, kinds: ["subtitle-languages"] },
   { method: "GET", path: "/api/trace", body: false, kinds: ["trace"] },
   { method: "GET", path: "/api/uninstall", body: false, kinds: ["uninstall"] },
   { method: "GET", path: "/api/update", body: false, kinds: ["self-update", "update"] },

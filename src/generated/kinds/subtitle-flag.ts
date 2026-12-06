@@ -17,7 +17,10 @@ export interface SubtitleFlagReport {
   flagged: SubtitleFlagging;
   /** The title or episode, by the identifier the shelf lists it under. */
   id: string;
-  /** The subtitle's language, as an ISO 639-1 code. */
+  /**
+   * The subtitle's language as the flag named it: an ISO 639-1 code, or the name of one
+   * of the household's subtitle languages.
+   */
   language: string;
   /** Whether this was a rehearsal: what would have happened, with none of it done. */
   rehearsed: boolean;

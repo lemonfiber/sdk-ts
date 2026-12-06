@@ -37,6 +37,7 @@ export const READS = {
   "stuck": { path: "/api/stuck", segments: [], parameters: [], kinds: ["stuck"] },
   "automations": { path: "/api/automations", segments: [], parameters: [], kinds: ["automations"] },
   "subtitles": { path: "/api/subtitles", segments: [], parameters: [], kinds: ["subtitles"] },
+  "subtitles/languages": { path: "/api/subtitles/languages", segments: [], parameters: [], kinds: ["subtitle-languages"] },
   "boot": { path: "/api/boot", segments: [], parameters: [], kinds: ["boot"] },
   "watcher": { path: "/api/watcher", segments: [], parameters: [], kinds: ["watcher"] },
   "copying": { path: "/api/copying", segments: [], parameters: [], kinds: ["copying"] },
@@ -98,6 +99,7 @@ export interface ReadQuery {
   "stuck": Record<string, never>;
   "automations": Record<string, never>;
   "subtitles": Record<string, never>;
+  "subtitles/languages": Record<string, never>;
   "boot": Record<string, never>;
   "watcher": Record<string, never>;
   "copying": Record<string, never>;
