@@ -3,7 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Candidate } from "../shared/candidate.js";
-import type { Instant } from "../shared/instant.js";
+import type { Level, Volume } from "../shared/freshness.js";
 
 /** One line of the accounting. */
 export interface Consumption {
@@ -15,24 +15,6 @@ export interface Consumption {
   tally: Tally;
 }
 
-/** How much a reading can be relied on. */
-export type Freshness = FreshnessLive | FreshnessAsOf;
-
-/**
- * Read across a network share, which answers with what it was last told —
- * carrying the moment it was taken, so a figure nobody can refresh is at least
- * dated.
- */
-export interface FreshnessAsOf {
-  as: "as_of";
-  at: Instant;
-}
-
-/** Read off a local disk, so it is true as of now. */
-export interface FreshnessLive {
-  as: "live";
-}
-
 /** An import that stopped part-way, in the words of whatever stopped it. */
 export interface Interrupted {
   /** What the service calls it. */
@@ -42,9 +24,6 @@ export interface Interrupted {
   /** What the service said, verbatim. */
   said: string;
 }
-
-/** Where a volume stands. */
-export type Level = "unknown" | "ample" | "advisory" | "warning" | "critical" | "exhausted";
 
 /** One file far larger than the rest. */
 export interface Outsized {
@@ -124,9 +103,6 @@ export interface Reclaimed {
   rehearsed: boolean;
 }
 
-/** Which of the two volumes a reading is about. */
-export type Role = "data" | "services";
-
 /** What one line of the accounting is about. */
 export type SpaceCategory = SpaceCategoryTree | SpaceCategoryLanding | SpaceCategorySeeding | SpaceCategoryOrphaned | SpaceCategoryExtracted | SpaceCategoryServices | SpaceCategoryUnmanaged;
 
@@ -202,29 +178,4 @@ export interface Tally {
   physical: number;
   /** How many of those names pointed at a file already counted. */
   shared: number;
-}
-
-/** One volume, as one run measured it. */
-export interface Volume {
-  /** The path that was measured. */
-  at: string;
-  /** The bytes already committed to landing here. */
-  committed: number;
-  /** Bytes free, or nothing where the volume could not be read. */
-  free?: number | null;
-  /** Where it stands. */
-  level: Level;
-  /**
-   * The effective limit — the mount's own size, which on a dataset given a
-   * quota is the quota rather than the device beneath it.
-   */
-  limit?: number | null;
-  /** Where the volume holding it is mounted, which is what the limit belongs to. */
-  point: string;
-  /** What would be free once the committed content has landed. */
-  projected?: number | null;
-  /** What the reading is worth. */
-  reading: Freshness;
-  /** Which of the two this is. */
-  role: Role;
 }

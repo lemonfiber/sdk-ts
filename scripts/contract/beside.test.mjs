@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-const KINDS = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "generated", "kinds");
+const GENERATED = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "generated");
 
 const interfaceOf = (source, name) => {
   const start = source.indexOf(`export interface ${name} {`);
@@ -17,25 +17,25 @@ const interfaceOf = (source, name) => {
 describe("the fields beside a union", () => {
   it.each([
     [
-      "copying.ts",
+      "kinds/copying.ts",
       "RunningCopy",
       ["what: CopyWhat;", "scope: CopiedScope;", "part: string;"],
       { RunningCopyWorking: ['state: "working";'], RunningCopyPaced: ["limit: number;"], RunningCopyStalled: ["wrote: Instant;"] },
     ],
     [
-      "plugin-provenance.ts",
+      "shared/based.ts",
       "Vouch",
       ["digest: string;", "image: string;", "service: string;"],
       { VouchSigned: ["by: string;"], VouchUnproven: ['provenance: "unproven";'], VouchRefused: ['provenance: "refused";'] },
     ],
     [
-      "plugin-provenance.ts",
+      "shared/based.ts",
       "Based",
       ["image: string;", "release: string;"],
       { BasedRecorded: ["digests: string[];"], BasedUnproven: ['basis: "unproven";'], BasedRefused: ['basis: "refused";'] },
     ],
   ])("are carried in every branch of %s's %s", async (file, union, beside, branches) => {
-    const source = await readFile(join(KINDS, file), "utf8");
+    const source = await readFile(join(GENERATED, file), "utf8");
     expect(source).toContain(`export type ${union} = ${Object.keys(branches).join(" | ")};`);
     for (const [branch, own] of Object.entries(branches)) {
       const written = interfaceOf(source, branch);

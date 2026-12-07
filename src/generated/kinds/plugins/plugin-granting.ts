@@ -4,6 +4,7 @@
 
 import type { Contribution, Expect, PluginAsking, PluginBuiltOn, PluginDeclaration, PluginRecipe, PluginRequest, ServiceConstant } from "./expected.js";
 import type { PluginGrant } from "../../shared/action.js";
+import type { Vouch } from "../../shared/based.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginVerdict } from "../../shared/plugin-constraint.js";
 import type { PluginShape } from "../../shared/plugin-shape.js";
@@ -52,6 +53,11 @@ export interface PluginInstalled {
   from?: string;
   /** Each credential of another service the operator granted it, as a third-party plugin. */
   granted?: PluginGrant[];
+  /**
+   * What each image it pins was vouched for when it was installed: signed by a named
+   * key, or unproven and why. Empty where the record carries none.
+   */
+  images?: Vouch[];
   /**
    * When it was installed, as the record stamps every change: whole seconds since
    * the epoch.
@@ -344,19 +350,6 @@ export interface PluginRunProof {
   title: string;
   /** Why it is worth asserting. */
   why: string;
-}
-
-/**
- * An adapter that writes the files of the service it fronts, through that service's
- * whole configuration directory mounted into it.
- */
-export interface PluginSharing {
-  /** The adapter. */
-  adapter: string;
-  /** Where that service's configuration directory lands inside the adapter. */
-  at: string;
-  /** The service whose files it writes. */
-  upstream: string;
 }
 
 /**
