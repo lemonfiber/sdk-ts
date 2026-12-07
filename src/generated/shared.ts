@@ -53,6 +53,7 @@ export * from "./shared/scope.js";
 export * from "./shared/service.js";
 export * from "./shared/set-up.js";
 export * from "./shared/setting-report.js";
+export * from "./shared/signer.js";
 export * from "./shared/stack-edit.js";
 export * from "./shared/stack-move-taken.js";
 export * from "./shared/stage.js";
