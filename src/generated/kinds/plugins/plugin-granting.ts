@@ -202,7 +202,10 @@ export interface PluginPlaced {
   service: string;
   /** The privileged shape lemonfiber writes for it, where it took one. */
   shape?: PluginShape | null;
-  /** Each capability contract it answers as an adapter, as `capability@major`. */
+  /**
+   * Each capability contract it answers as an adapter, as its manifest names it:
+   * `capability@major`, or `capability@major.minor` where it declares a minor.
+   */
   speaks?: string[];
   /** The digest of the starting files kept for its run proofs, where it has any. */
   starting?: string | null;

@@ -18,6 +18,11 @@ export interface StackStanding {
    */
   plays_from?: PlayOrigin | null;
   /**
+   * Each operation a command asks that its contract gained after its first minor and
+   * the service asked for it declares, as `capability@major/operation`.
+   */
+  reaches: string[];
+  /**
    * The stack's own identifier, the one pairing material carries; absent where this
    * machine has nowhere to keep one.
    */
