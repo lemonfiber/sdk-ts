@@ -2,6 +2,8 @@
 // The body `/api/actions/plugin-update` takes, and the shapes only it carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Signer } from "../shared/signer.js";
+
 /** What the `plugin-update` action is posted with. */
 export interface ActionsPluginUpdateBody {
   /**
@@ -27,6 +29,13 @@ export interface ActionsPluginUpdateBody {
    * installed lists it under.
    */
   plugin?: string | null;
+  /**
+   * Who the operator names as signing a plugin's images: each a P-256 public key as
+   * `{"pem": …}`, or a keyless identity as `{"issuer": …, "subject": …}`. Checked for a
+   * source the operator names, and never applied to a plugin named from the catalogue
+   * or the bundle.
+   */
+  signers?: Signer[];
   /**
    * Where a plugin comes from: its name in the catalogue, its directory on this
    * machine or the `plugin.toml` inside it, or a git repository, at a branch, tag or
