@@ -10,7 +10,7 @@ import type { Instant } from "./instant.js";
  * Tagged by what it does rather than by the field it sits in, so a reader parsing
  * one branches on a word rather than on which keys are present.
  */
-export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnmoved | ActionRun | ActionUnsynced | ActionLeave;
+export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionLetIn | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnmoved | ActionRun | ActionUnsynced | ActionLeave;
 
 /** Remove a path that was created. */
 export interface ActionDelete {
@@ -41,6 +41,18 @@ export interface ActionLeave {
   does: "leave";
   /** The overlay. */
   path: string;
+}
+
+/**
+ * Leave a device a member let in as it stands.
+ *
+ * Worked out so the record of an approval has a reversal to name, and never carried
+ * out: the device holds its own session at the media server.
+ */
+export interface ActionLetIn {
+  does: "let-in";
+  /** The member, by the name they are known by. */
+  member: string;
 }
 
 /**

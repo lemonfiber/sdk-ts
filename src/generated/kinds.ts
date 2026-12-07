@@ -6,6 +6,7 @@ export * from "./kinds/admission.js";
 export * from "./kinds/adoption.js";
 export * from "./kinds/alert.js";
 export * from "./kinds/alerts.js";
+export * from "./kinds/approval.js";
 export * from "./kinds/archives.js";
 export * from "./kinds/askable.js";
 export * from "./kinds/askable-kinds.js";

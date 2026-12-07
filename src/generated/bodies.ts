@@ -10,6 +10,7 @@ export * from "./bodies/actions-bandwidth.js";
 export * from "./bodies/actions-companion-pair.js";
 export * from "./bodies/actions-config-set.js";
 export * from "./bodies/actions-credentials-revoke.js";
+export * from "./bodies/actions-device-approve.js";
 export * from "./bodies/actions-diagnose.js";
 export * from "./bodies/actions-down.js";
 export * from "./bodies/actions-downloads-pause.js";
