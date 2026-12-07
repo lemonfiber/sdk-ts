@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Notes } from "../shared/changelog-state.js";
+import type { Volume } from "../shared/freshness.js";
 import type { MoveOffered } from "../shared/move-offered.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
@@ -20,6 +21,26 @@ export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached";
  * work that does not.
  */
 export type Jump = "major" | "minor" | "patch" | "untellable";
+
+/** Where the container engine keeps what an update pulls, as read before it pulls. */
+export type Room = RoomMeasured | RoomUnverified;
+
+/** Measured on the volume the engine named as its own, with room to pull into. */
+export interface RoomMeasured {
+  found: "measured";
+  /** The volume, as measured. */
+  volume: Volume;
+}
+
+/**
+ * The engine could not say how much room it has, so nothing establishes there is
+ * enough.
+ */
+export interface RoomUnverified {
+  found: "unverified";
+  /** Why it could not be measured. */
+  reason: string;
+}
 
 /** What updating the stack would change, or what a run of it came to. */
 export interface StackUpdateReport {
@@ -75,6 +96,11 @@ export interface StackUpdateReport {
    * steps or is refused.
    */
   offer: string;
+  /**
+   * Where the container engine keeps what the run pulled, as read before the pull:
+   * nothing for a run that pulled nothing.
+   */
+  pulled_into?: Room | null;
   /**
    * Whether this was a rehearsal: what would have happened, with none of it done.
    *

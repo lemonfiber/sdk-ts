@@ -3,7 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { PluginChange, PluginChangedCheck, PluginDemand, PluginOverriding, PluginPlaceholder, PluginRecipeRan } from "./expected.js";
-import type { PluginGranting, PluginInstalled, PluginProving, PluginSharing } from "./plugin-granting.js";
+import type { PluginGranting, PluginInstalled, PluginProving } from "./plugin-granting.js";
 import type { UndoReversal } from "../../shared/action.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginEvidence } from "../../shared/plugin-constraint.js";
@@ -332,6 +332,19 @@ export interface PluginRestored {
   running: boolean;
   /** The version put back, which is the one the record still names. */
   version: string;
+}
+
+/**
+ * An adapter that writes the files of the service it fronts, through that service's
+ * whole configuration directory mounted into it.
+ */
+export interface PluginSharing {
+  /** The adapter. */
+  adapter: string;
+  /** Where that service's configuration directory lands inside the adapter. */
+  at: string;
+  /** The service whose files it writes. */
+  upstream: string;
 }
 
 /** Whether one installed plugin's source can still be fetched. */
