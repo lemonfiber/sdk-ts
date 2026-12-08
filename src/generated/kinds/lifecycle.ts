@@ -164,6 +164,11 @@ export interface LifecycleReport {
    */
   switched?: Switched | null;
   /**
+   * Each service declaring egress a start holds back because no egress can be written
+   * for it, in words naming it and why. Empty for every other action.
+   */
+  unegressed?: string[];
+  /**
    * Each fenced service a start holds back because no fence can be written for it, in
    * words naming it and why. Empty for every other action.
    */

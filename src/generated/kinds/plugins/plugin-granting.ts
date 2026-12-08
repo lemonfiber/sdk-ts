@@ -6,7 +6,6 @@ import type { Contribution, Expect, PluginAsking, PluginBuiltOn, PluginDeclarati
 import type { PluginGrant } from "../../shared/action.js";
 import type { Vouch } from "../../shared/based.js";
 import type { Instant } from "../../shared/instant.js";
-import type { PluginVerdict } from "../../shared/plugin-constraint.js";
 import type { PluginShape } from "../../shared/plugin-shape.js";
 
 /** One credential that would cross to a plugin, as the reading states it. */
@@ -220,36 +219,6 @@ export interface PluginPlaced {
   upstream?: { [key: string]: string };
 }
 
-/** One proof that has to hold before a plugin is reported installed. */
-export interface PluginProving {
-  /** What it asks, as the method and the path it is asked at. */
-  asks: string;
-  /**
-   * What asking it came to, or nothing where it was not asked.
-   *
-   * Absent on a rehearsal, which asks nothing. That is a different fact from a
-   * proof that was asked and established nothing, and the two must not read alike:
-   * one is an account of what would happen, the other is a service that did not
-   * answer.
-   */
-  came_to?: PluginVerdict | null;
-  /** What it establishes, in one line. */
-  establishes: string;
-  /**
-   * Which of the plugin's services it asks, where the manifest settles that.
-   *
-   * Nothing where it does not, which is a manifest the reader has already refused
-   * — carried as an absence rather than as a guess, so that a report built from a
-   * manifest nobody held to the reader says *this was not settled* instead of
-   * naming whichever service came first.
-   */
-  of?: string | null;
-  /** The proof's id, which its verdict is reported against. */
-  proof: string;
-  /** Why it is worth asserting. */
-  why: string;
-}
-
 /**
  * How an installed service is reached, where it is reached at all.
  *
@@ -385,6 +354,36 @@ export interface ServiceCertificate {
   names: string[];
 }
 
+/** The hosts outside the machine a service reaches, and the only ones. */
+export interface ServiceEgress {
+  /** The hosts it reaches whenever it runs. */
+  hosts: ServiceEgressHost[];
+  /** Each set of hosts it reaches only while one setting or the Plex link's mode opens it. */
+  opens?: ServiceEgressOpens[];
+  /** The version of the service whose source the hosts were read from. */
+  read_at?: string | null;
+}
+
+/** One host outside the machine, and where in the service's source it is reached. */
+export interface ServiceEgressHost {
+  /** The host, a lowercase DNS name of at least two labels. */
+  host: string;
+  /** Each `path:line` in the service's source where it is reached. */
+  read_from: string[];
+}
+
+/** Hosts reached only while one condition holds. */
+export interface ServiceEgressOpens {
+  /** The hosts it opens. */
+  hosts: ServiceEgressHost[];
+  /** The feature, in the terms the operator reads. */
+  name: string;
+  /** The Plex link mode it is open in. */
+  plex_link?: string | null;
+  /** The settings of the plugin's own, open where every one is `on`. */
+  settings?: string[];
+}
+
 /**
  * The container fields an install record keeps for a service, beyond those every
  * record already holds.
@@ -398,6 +397,11 @@ export interface ServiceFields {
   config_ro?: boolean;
   /** The name its container knows itself by, where it declares one. */
   container_hostname?: string | null;
+  /**
+   * The hosts outside the machine it reaches through the egress lemonfiber writes beside
+   * it, where it declares them.
+   */
+  egress?: ServiceEgress | null;
   /** Its environment. */
   env?: { [key: string]: ServiceValue };
   /** Its memory ceiling. */
