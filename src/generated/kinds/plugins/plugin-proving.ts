@@ -3,10 +3,10 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { PluginChange, PluginChangedCheck, PluginDemand, PluginOverriding, PluginPlaceholder, PluginRecipeRan } from "./expected.js";
-import type { PluginGranting, PluginInstalled, PluginProving } from "./plugin-granting.js";
+import type { PluginGranting, PluginInstalled } from "./plugin-granting.js";
 import type { UndoReversal } from "../../shared/action.js";
 import type { Instant } from "../../shared/instant.js";
-import type { PluginEvidence } from "../../shared/plugin-constraint.js";
+import type { PluginEvidence, PluginVerdict } from "../../shared/plugin-constraint.js";
 import type { PluginTaking } from "../../shared/plugin-shape.js";
 import type { Wired } from "../../shared/reaches.js";
 import type { StackMoveTaken } from "../../shared/stack-move-taken.js";
@@ -244,6 +244,36 @@ export interface PluginNonconforming {
   /** The plugin whose adapter answered. */
   plugin: string;
   /** What was outside the contract. */
+  why: string;
+}
+
+/** One proof that has to hold before a plugin is reported installed. */
+export interface PluginProving {
+  /** What it asks, as the method and the path it is asked at. */
+  asks: string;
+  /**
+   * What asking it came to, or nothing where it was not asked.
+   *
+   * Absent on a rehearsal, which asks nothing. That is a different fact from a
+   * proof that was asked and established nothing, and the two must not read alike:
+   * one is an account of what would happen, the other is a service that did not
+   * answer.
+   */
+  came_to?: PluginVerdict | null;
+  /** What it establishes, in one line. */
+  establishes: string;
+  /**
+   * Which of the plugin's services it asks, where the manifest settles that.
+   *
+   * Nothing where it does not, which is a manifest the reader has already refused
+   * — carried as an absence rather than as a guess, so that a report built from a
+   * manifest nobody held to the reader says *this was not settled* instead of
+   * naming whichever service came first.
+   */
+  of?: string | null;
+  /** The proof's id, which its verdict is reported against. */
+  proof: string;
+  /** Why it is worth asserting. */
   why: string;
 }
 
