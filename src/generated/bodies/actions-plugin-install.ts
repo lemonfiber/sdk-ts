@@ -26,9 +26,9 @@ export interface ActionsPluginInstallBody {
   offer?: string | null;
   /**
    * Who the operator names as signing a plugin's images: each a P-256 public key as
-   * `{"pem": …}`, or a keyless identity as `{"issuer": …, "subject": …}`. Checked for a
-   * source the operator names, and never applied to a plugin named from the catalogue
-   * or the bundle.
+   * `{"pem": …}`, or a keyless identity as `{"issuer": …, "subject": …, "repository": …}`.
+   * Checked for a source the operator names, and never applied to a plugin named from the
+   * catalogue or the bundle.
    */
   signers?: Signer[];
   /**
