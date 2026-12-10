@@ -391,7 +391,7 @@ listed code is read by its HTTP status alone.
 
 `REFUSAL_CODES` holds what the contract says about each code, and
 `isRefusalCode` tells a listed code from any other string. The codes are listed
-in [every error by code](https://docs.lemonfiber.app/fixing/every-error-by-code/).
+in [every error by code](https://lemonfiber.app/docs/fixing/every-error-by-code).
 
 ### What an integration key may call
 
@@ -408,7 +408,7 @@ The package has a semver version. The wire has `api_version`, a whole number tha
 only goes up. `CONTRACT_API_VERSION` is the one this package speaks, and many
 package versions can speak the same one. An answer in any other `api_version` is
 refused as a `version` problem that names both numbers. See
-[two version numbers](https://docs.lemonfiber.app/api/two-version-numbers/).
+[two version numbers](https://lemonfiber.app/docs/api/two-version-numbers).
 
 ## Where the types come from
 
