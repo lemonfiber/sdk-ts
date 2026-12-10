@@ -81,7 +81,7 @@ active [ 'library' ]
 
 That is the output with only the `library` form running and healthy. A form is a
 named part of the stack, such as `library` or `tv`; see
-[forms](https://docs.lemonfiber.app/running/forms-and-slices/).
+[forms](https://lemonfiber.app/docs/running/forms-and-slices).
 
 Nothing throws for an expected failure: every call returns either
 `{ ok: true, value }` or `{ ok: false, problem }`, and `problem.message` is a
@@ -91,9 +91,9 @@ sentence you can show a person.
 
 - [The guide](docs/guide.md): actions, files, the live event stream, every kind
   of problem, refusal codes and version handling.
-- [The web API](https://docs.lemonfiber.app/api/): the envelope every answer
+- [The web API](https://lemonfiber.app/docs/api): the envelope every answer
   arrives in, every payload kind and the field-by-field reference.
-- [The command reference](https://docs.lemonfiber.app/commands/every-command/):
+- [The command reference](https://lemonfiber.app/docs/commands/every-command):
   every read and action is a command, and takes the same arguments.
 
 ## Contributing
