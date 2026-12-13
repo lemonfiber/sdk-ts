@@ -39,6 +39,7 @@ export const READS = {
   "subtitles": { path: "/api/subtitles", segments: [], parameters: [], kinds: ["subtitles"] },
   "subtitles/languages": { path: "/api/subtitles/languages", segments: [], parameters: [], kinds: ["subtitle-languages"] },
   "boot": { path: "/api/boot", segments: [], parameters: [], kinds: ["boot"] },
+  "walkthrough/offer": { path: "/api/walkthrough/offer", segments: [], parameters: [], kinds: ["walkthrough-offer"] },
   "watcher": { path: "/api/watcher", segments: [], parameters: [], kinds: ["watcher"] },
   "copying": { path: "/api/copying", segments: [], parameters: [], kinds: ["copying"] },
   "queue": { path: "/api/queue", segments: [], parameters: [], kinds: ["queue"] },
@@ -101,6 +102,7 @@ export interface ReadQuery {
   "subtitles": Record<string, never>;
   "subtitles/languages": Record<string, never>;
   "boot": Record<string, never>;
+  "walkthrough/offer": Record<string, never>;
   "watcher": Record<string, never>;
   "copying": Record<string, never>;
   "queue": Record<string, never>;

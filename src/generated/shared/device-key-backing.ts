@@ -3,4 +3,4 @@
 // Regenerate with `npm run contract:generate`.
 
 /** Where a device key lives, as its attestation says. */
-export type DeviceKeyBacking = "strongbox" | "enclave" | "tee";
+export type DeviceKeyBacking = "strongbox" | "enclave" | "tee" | "security-key" | "platform";
