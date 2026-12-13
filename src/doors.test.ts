@@ -87,6 +87,70 @@ describe("the push endpoints", () => {
   });
 });
 
+describe("waking a browser", () => {
+  it("reads the key every wake is signed with, as a browser subscribes with it", async () => {
+    const seen: Seen[] = [];
+    const key = await open(answering(example("push-key"), seen)).pushEndpoints.key();
+
+    expect(asked(seen)).toStrictEqual([
+      ["GET", "http://127.0.0.1:7777/api/push-endpoints/key"],
+    ]);
+    expect(key.ok && key.value.data.public_key).toMatch(/^B[\w-]+$/u);
+  });
+
+  it("reads what one wake was sent to say, its id sent as one path segment", async () => {
+    const seen: Seen[] = [];
+    const client = open(answering(example("wake"), seen));
+    const read = await client.pushEndpoints.wake("c2VudC10by1hLXBob25l");
+    await client.pushEndpoints.wake("a/b");
+
+    expect(asked(seen)).toStrictEqual([
+      ["GET", "http://127.0.0.1:7777/api/wakes/c2VudC10by1hLXBob25l"],
+      ["GET", "http://127.0.0.1:7777/api/wakes/a%2Fb"],
+    ]);
+    expect(read.ok && read.value.data.says).toBe("Sonarr stopped answering");
+    expect(
+      await open(answering(example("push-key"), [])).pushEndpoints.wake("a"),
+    ).toStrictEqual({ ok: false, problem: unrecognised("push-key") });
+  });
+});
+
+describe("a browser's device key", () => {
+  it("is registered with a challenge asked for no device key in particular", async () => {
+    const seen: Seen[] = [];
+    const got = await open(
+      answering(example("device-challenge"), seen),
+    ).browserKeys.challenge();
+
+    expect(asked(seen)).toStrictEqual([
+      ["POST", "http://127.0.0.1:7777/api/device-keys/challenge"],
+    ]);
+    expect(seen[0]?.body).toBeUndefined();
+    expect(got.ok && got.value.data.challenge).toBe(
+      "YWJjZGVmZ2hpamtsbW5vcGFiY2RlZmdoaWprbG1ub3A",
+    );
+  });
+
+  it("is read by the authenticator metadata imported as it was downloaded, with the password", async () => {
+    const seen: Seen[] = [];
+    const importing = { metadata: "eyJhbGciOiJSUzI1NiJ9.e30.c2ln", password: "the operator's" };
+    const got = await open(
+      answering(example("device-key-metadata"), seen),
+    ).browserKeys.importMetadata(importing);
+
+    expect(asked(seen)).toStrictEqual([
+      ["POST", "http://127.0.0.1:7777/api/device-keys/metadata"],
+    ]);
+    expect(JSON.parse(seen[0]?.body ?? "")).toStrictEqual(importing);
+    expect(got.ok && got.value.data.serial).toBe(3);
+    expect(
+      await open(answering(example("device-challenge"), [])).browserKeys.importMetadata(
+        importing,
+      ),
+    ).toStrictEqual({ ok: false, problem: unrecognised("device-challenge") });
+  });
+});
+
 describe("a revocation", () => {
   it("is rehearsed with dry_run alone and carried out with no body, at each of the three", async () => {
     const seen: Seen[] = [];
@@ -203,6 +267,7 @@ describe("a name a caller hands over", () => {
       () => client.deviceKeyChallenge(name),
       () => client.revokeDeviceKey(name),
       () => client.pushEndpoints.remove(name),
+      () => client.pushEndpoints.wake(name),
       () => client.bundle(name),
     ];
     for (const call of calls) {

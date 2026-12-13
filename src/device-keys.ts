@@ -35,9 +35,10 @@ export interface Registering {
   */
   name: string;
   /**
-  The public half's `SubjectPublicKeyInfo` DER.
+  The public half's `SubjectPublicKeyInfo` DER. Left out of a browser's
+  registration, whose `webauthn` attestation carries it.
   */
-  publicKey: Uint8Array;
+  publicKey?: Uint8Array;
   /**
   The platform's attestation of where the key lives and which app made it.
   */
@@ -54,7 +55,9 @@ The body a registration is sent as.
 export function registrationBody(registering: Registering): string {
   return JSON.stringify({
     name: registering.name,
-    public_key: base64url(registering.publicKey),
+    ...(registering.publicKey !== undefined && {
+      public_key: base64url(registering.publicKey),
+    }),
     attestation: registering.attestation,
     password: registering.password,
   } satisfies DeviceKeysBody);

@@ -1,5 +1,5 @@
 /**
-What a client sends its requests through.
+What a client sends its requests through, and what it is opened with.
 
 Spec: 20-architecture/contracts/web-api.md
 */
@@ -42,3 +42,24 @@ export type Sending = (
 One reply, as `sending` handed it back.
 */
 export type Answer = Awaited<ReturnType<Sending>>;
+
+/**
+What a client is opened with: where lemonfiber listens, its token, what the
+requests go through, and how long a call may wait.
+*/
+export interface Talking {
+  /**
+  Where lemonfiber is listening, as it printed the address.
+  */
+  url: string;
+  /**
+  The token lemonfiber printed when it started serving.
+  */
+  token: string;
+  sending: Sending;
+  /**
+  The longest any one call waits for its answer, every attempt at it
+  included. `DEFAULT_TIMEOUT_MS` where none is given; a call may give its own.
+  */
+  timeoutMs?: number;
+}
