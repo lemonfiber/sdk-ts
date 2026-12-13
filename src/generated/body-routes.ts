@@ -2,10 +2,10 @@
 // Every route that takes a body, and the type of the body each takes.
 // Regenerate with `npm run contract:generate`.
 
-import type { ActionsAcceptBody, ActionsAdoptBody, ActionsAskBody, ActionsBackupBody, ActionsBandwidthBody, ActionsCompanionPairBody, ActionsConfigSetBody, ActionsCredentialsRevokeBody, ActionsDeviceApproveBody, ActionsDiagnoseBody, ActionsDownBody, ActionsDownloadsPauseBody, ActionsDownloadsResumeBody, ActionsForgetBody, ActionsGrantBody, ActionsHostingInstallBody, ActionsHostingRemoveBody, ActionsHouseholdAllowBody, ActionsHouseholdApproveBody, ActionsHouseholdDeclineBody, ActionsHouseholdHandoffBody, ActionsInternalCertificateReplaceBody, ActionsInviteBody, ActionsMigrateAdoptBody, ActionsMigrateBesideBody, ActionsMigrateImportBody, ActionsMigrateReplaceBody, ActionsNotifyChooseBody, ActionsPlayBody, ActionsPluginInstallBody, ActionsPluginProveBody, ActionsPluginRemoveBody, ActionsPluginRunBody, ActionsPluginUpdateBody, ActionsPullBody, ActionsPushWokenBody, ActionsQualityReapplyBody, ActionsQualitySetBody, ActionsQualitySyncBody, ActionsQualityUpgradeBody, ActionsReissueBody, ActionsRemoveBody, ActionsRepairBody, ActionsResetBody, ActionsRestartBody, ActionsRestoreBody, ActionsRunBody, ActionsSearchBody, ActionsSeedBody, ActionsSettingsClearBody, ActionsSettingsSetBody, ActionsSpaceBody, ActionsStopSeedingBody, ActionsSubtitleFlagBody, ActionsSubtitlesFetchBody, ActionsSubtitlesProveBody, ActionsSupportBody, ActionsSwitchBody, ActionsTuneBody, ActionsUndoBody, ActionsUninstallBody, ActionsUpBody, ActionsUpdateBody, ActionsWalkthroughBody, ActionsWatchBody, ActionsWatchedBody, ActionsWiringFillBody, DeviceKeysBody, DeviceKeysNameBody, KeysBody, KeysClaimBody, KeysNameBody, NotifyEventsBody, PushEndpointsBody, PushEndpointsNameBody, SessionBody, SessionCodeBody, SetupAnswerBody, SetupRecoverBody } from "./bodies.js";
+import type { ActionsAcceptBody, ActionsAdoptBody, ActionsAskBody, ActionsBackupBody, ActionsBandwidthBody, ActionsCompanionCertificateBody, ActionsCompanionPairBody, ActionsConfigSetBody, ActionsCredentialsRevokeBody, ActionsDeviceApproveBody, ActionsDiagnoseBody, ActionsDownBody, ActionsDownloadsPauseBody, ActionsDownloadsResumeBody, ActionsForgetBody, ActionsGrantBody, ActionsHostingInstallBody, ActionsHostingRemoveBody, ActionsHouseholdAllowBody, ActionsHouseholdApproveBody, ActionsHouseholdDeclineBody, ActionsHouseholdHandoffBody, ActionsInternalCertificateReplaceBody, ActionsInviteBody, ActionsLogsExportBody, ActionsMigrateAdoptBody, ActionsMigrateBesideBody, ActionsMigrateImportBody, ActionsMigrateReplaceBody, ActionsNotifyChooseBody, ActionsPlayBody, ActionsPluginInstallBody, ActionsPluginProveBody, ActionsPluginRemoveBody, ActionsPluginRunBody, ActionsPluginUpdateBody, ActionsPullBody, ActionsPushWokenBody, ActionsQualityReapplyBody, ActionsQualitySetBody, ActionsQualitySyncBody, ActionsQualityUpgradeBody, ActionsReissueBody, ActionsRemoveBody, ActionsRepairBody, ActionsResetBody, ActionsRestartBody, ActionsRestoreBody, ActionsRunBody, ActionsSearchBody, ActionsSeedBody, ActionsSettingsClearBody, ActionsSettingsSetBody, ActionsSpaceBody, ActionsStopSeedingBody, ActionsSubtitleFlagBody, ActionsSubtitlesFetchBody, ActionsSubtitlesProveBody, ActionsSupportBody, ActionsSwitchBody, ActionsTuneBody, ActionsUndoBody, ActionsUninstallBody, ActionsUpBody, ActionsUpdateBody, ActionsWalkthroughBody, ActionsWatchBody, ActionsWatchedBody, ActionsWiringFillBody, DeviceKeysBody, DeviceKeysMetadataBody, DeviceKeysNameBody, KeysBody, KeysClaimBody, KeysNameBody, NotifyEventsBody, PushEndpointsBody, PushEndpointsNameBody, SessionBody, SessionCodeBody, SetupAnswerBody, SetupRecoverBody } from "./bodies.js";
 
 /** Every route that takes a body. */
-export type BodyRoute = "/api/actions/accept" | "/api/actions/adopt" | "/api/actions/ask" | "/api/actions/backup" | "/api/actions/bandwidth" | "/api/actions/companion-pair" | "/api/actions/config-set" | "/api/actions/credentials-revoke" | "/api/actions/device-approve" | "/api/actions/diagnose" | "/api/actions/down" | "/api/actions/downloads-pause" | "/api/actions/downloads-resume" | "/api/actions/forget" | "/api/actions/grant" | "/api/actions/hosting-install" | "/api/actions/hosting-remove" | "/api/actions/household-allow" | "/api/actions/household-approve" | "/api/actions/household-decline" | "/api/actions/household-handoff" | "/api/actions/internal-certificate-replace" | "/api/actions/invite" | "/api/actions/migrate-adopt" | "/api/actions/migrate-beside" | "/api/actions/migrate-import" | "/api/actions/migrate-replace" | "/api/actions/notify-choose" | "/api/actions/play" | "/api/actions/plugin-install" | "/api/actions/plugin-prove" | "/api/actions/plugin-remove" | "/api/actions/plugin-run" | "/api/actions/plugin-update" | "/api/actions/pull" | "/api/actions/push-woken" | "/api/actions/quality-reapply" | "/api/actions/quality-set" | "/api/actions/quality-sync" | "/api/actions/quality-upgrade" | "/api/actions/reissue" | "/api/actions/remove" | "/api/actions/repair" | "/api/actions/reset" | "/api/actions/restart" | "/api/actions/restore" | "/api/actions/run" | "/api/actions/search" | "/api/actions/seed" | "/api/actions/settings-clear" | "/api/actions/settings-set" | "/api/actions/space" | "/api/actions/stop-seeding" | "/api/actions/subtitle-flag" | "/api/actions/subtitles-fetch" | "/api/actions/subtitles-prove" | "/api/actions/support" | "/api/actions/switch" | "/api/actions/tune" | "/api/actions/undo" | "/api/actions/uninstall" | "/api/actions/up" | "/api/actions/update" | "/api/actions/walkthrough" | "/api/actions/watch" | "/api/actions/watched" | "/api/actions/wiring-fill" | "/api/device-keys" | "/api/device-keys/{name}" | "/api/keys" | "/api/keys/claim" | "/api/keys/{name}" | "/api/notify/events" | "/api/push-endpoints" | "/api/push-endpoints/{name}" | "/api/session" | "/api/session/code" | "/api/setup/answer" | "/api/setup/recover";
+export type BodyRoute = "/api/actions/accept" | "/api/actions/adopt" | "/api/actions/ask" | "/api/actions/backup" | "/api/actions/bandwidth" | "/api/actions/companion-certificate" | "/api/actions/companion-pair" | "/api/actions/config-set" | "/api/actions/credentials-revoke" | "/api/actions/device-approve" | "/api/actions/diagnose" | "/api/actions/down" | "/api/actions/downloads-pause" | "/api/actions/downloads-resume" | "/api/actions/forget" | "/api/actions/grant" | "/api/actions/hosting-install" | "/api/actions/hosting-remove" | "/api/actions/household-allow" | "/api/actions/household-approve" | "/api/actions/household-decline" | "/api/actions/household-handoff" | "/api/actions/internal-certificate-replace" | "/api/actions/invite" | "/api/actions/logs-export" | "/api/actions/migrate-adopt" | "/api/actions/migrate-beside" | "/api/actions/migrate-import" | "/api/actions/migrate-replace" | "/api/actions/notify-choose" | "/api/actions/play" | "/api/actions/plugin-install" | "/api/actions/plugin-prove" | "/api/actions/plugin-remove" | "/api/actions/plugin-run" | "/api/actions/plugin-update" | "/api/actions/pull" | "/api/actions/push-woken" | "/api/actions/quality-reapply" | "/api/actions/quality-set" | "/api/actions/quality-sync" | "/api/actions/quality-upgrade" | "/api/actions/reissue" | "/api/actions/remove" | "/api/actions/repair" | "/api/actions/reset" | "/api/actions/restart" | "/api/actions/restore" | "/api/actions/run" | "/api/actions/search" | "/api/actions/seed" | "/api/actions/settings-clear" | "/api/actions/settings-set" | "/api/actions/space" | "/api/actions/stop-seeding" | "/api/actions/subtitle-flag" | "/api/actions/subtitles-fetch" | "/api/actions/subtitles-prove" | "/api/actions/support" | "/api/actions/switch" | "/api/actions/tune" | "/api/actions/undo" | "/api/actions/uninstall" | "/api/actions/up" | "/api/actions/update" | "/api/actions/walkthrough" | "/api/actions/watch" | "/api/actions/watched" | "/api/actions/wiring-fill" | "/api/device-keys" | "/api/device-keys/metadata" | "/api/device-keys/{name}" | "/api/keys" | "/api/keys/claim" | "/api/keys/{name}" | "/api/notify/events" | "/api/push-endpoints" | "/api/push-endpoints/{name}" | "/api/session" | "/api/session/code" | "/api/setup/answer" | "/api/setup/recover";
 
 /** Every route that takes a body, in path order. */
 export const BODY_ROUTES: readonly BodyRoute[] = [
@@ -14,6 +14,7 @@ export const BODY_ROUTES: readonly BodyRoute[] = [
   "/api/actions/ask",
   "/api/actions/backup",
   "/api/actions/bandwidth",
+  "/api/actions/companion-certificate",
   "/api/actions/companion-pair",
   "/api/actions/config-set",
   "/api/actions/credentials-revoke",
@@ -32,6 +33,7 @@ export const BODY_ROUTES: readonly BodyRoute[] = [
   "/api/actions/household-handoff",
   "/api/actions/internal-certificate-replace",
   "/api/actions/invite",
+  "/api/actions/logs-export",
   "/api/actions/migrate-adopt",
   "/api/actions/migrate-beside",
   "/api/actions/migrate-import",
@@ -77,6 +79,7 @@ export const BODY_ROUTES: readonly BodyRoute[] = [
   "/api/actions/watched",
   "/api/actions/wiring-fill",
   "/api/device-keys",
+  "/api/device-keys/metadata",
   "/api/device-keys/{name}",
   "/api/keys",
   "/api/keys/claim",
@@ -97,6 +100,7 @@ export interface BodyOf {
   "/api/actions/ask": ActionsAskBody;
   "/api/actions/backup": ActionsBackupBody;
   "/api/actions/bandwidth": ActionsBandwidthBody;
+  "/api/actions/companion-certificate": ActionsCompanionCertificateBody;
   "/api/actions/companion-pair": ActionsCompanionPairBody;
   "/api/actions/config-set": ActionsConfigSetBody;
   "/api/actions/credentials-revoke": ActionsCredentialsRevokeBody;
@@ -115,6 +119,7 @@ export interface BodyOf {
   "/api/actions/household-handoff": ActionsHouseholdHandoffBody;
   "/api/actions/internal-certificate-replace": ActionsInternalCertificateReplaceBody;
   "/api/actions/invite": ActionsInviteBody;
+  "/api/actions/logs-export": ActionsLogsExportBody;
   "/api/actions/migrate-adopt": ActionsMigrateAdoptBody;
   "/api/actions/migrate-beside": ActionsMigrateBesideBody;
   "/api/actions/migrate-import": ActionsMigrateImportBody;
@@ -160,6 +165,7 @@ export interface BodyOf {
   "/api/actions/watched": ActionsWatchedBody;
   "/api/actions/wiring-fill": ActionsWiringFillBody;
   "/api/device-keys": DeviceKeysBody;
+  "/api/device-keys/metadata": DeviceKeysMetadataBody;
   "/api/device-keys/{name}": DeviceKeysNameBody;
   "/api/keys": KeysBody;
   "/api/keys/claim": KeysClaimBody;

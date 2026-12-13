@@ -2,8 +2,27 @@
 // The body `/api/keys` takes, and the shapes only it carries.
 // Regenerate with `npm run contract:generate`.
 
+/** A browser's assertion, as a mint carries it. */
+export interface DeviceKeyAssertion {
+  /** The authenticator data, in base64url. */
+  authenticator_data: string;
+  /** The client data, as the browser wrote it, in base64url. */
+  client_data: string;
+  /**
+   * ECDSA P-256 over SHA-256, in DER, in base64url, of the authenticator data followed
+   * by the SHA-256 of the client data.
+   */
+  signature: string;
+}
+
 /** What a mint is asked with. */
 export interface KeysBody {
+  /**
+   * From a browser, in place of `signature`: its `WebAuthn` assertion, made at the
+   * console with the SHA-256 of those same lines as the challenge the browser is
+   * handed, so the client data carries that digest in base64url.
+   */
+  assertion?: DeviceKeyAssertion | null;
   /** The challenge the core issued for this device key, as it was handed over. */
   challenge?: string | null;
   /**

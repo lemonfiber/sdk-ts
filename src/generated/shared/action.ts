@@ -10,7 +10,7 @@ import type { Instant } from "./instant.js";
  * Tagged by what it does rather than by the field it sits in, so a reader parsing
  * one branches on a word rather than on which keys are present.
  */
-export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionLetIn | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnmoved | ActionRun | ActionUnsynced | ActionLeave;
+export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionKeepMetadata | ActionLetIn | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnrepinned | ActionUnmoved | ActionRun | ActionUnsynced | ActionLeave;
 
 /** Remove a path that was created. */
 export interface ActionDelete {
@@ -29,6 +29,18 @@ export interface ActionKeepCopy {
   to: string;
   /** The volume it was copied from. */
   volume: string;
+}
+
+/**
+ * Leave the authenticator metadata imported as it stands.
+ *
+ * Worked out so the record of an import has a reversal to name, and never carried
+ * out: an older file would bring back what the newer one changed.
+ */
+export interface ActionKeepMetadata {
+  does: "keep-metadata";
+  /** The serial number of the file imported. */
+  serial: number;
 }
 
 /**
@@ -325,6 +337,16 @@ export interface ActionUnmoved {
   does: "unmoved";
   /** The stack's own service the guard's plugin took the place of. */
   service: string;
+}
+
+/**
+ * Leave the certificate paired phones pin as it is.
+ *
+ * Worked out so the record of a replacement has a reversal to name, and never carried
+ * out: a phone paired against the one it replaced is paired again instead.
+ */
+export interface ActionUnrepinned {
+  does: "unrepinned";
 }
 
 /**

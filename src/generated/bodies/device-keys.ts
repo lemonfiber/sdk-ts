@@ -3,7 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 /** An attestation as a phone sends it, tagged by the platform that made it. */
-export type DeviceKeyAttestation = DeviceKeyAttestationAndroid | DeviceKeyAttestationIos;
+export type DeviceKeyAttestation = DeviceKeyAttestationAndroid | DeviceKeyAttestationIos | DeviceKeyAttestationWebauthn;
 
 /** An Android key attestation. */
 export interface DeviceKeyAttestationAndroid {
@@ -25,9 +25,24 @@ export interface DeviceKeyAttestationIos {
   platform: "ios";
 }
 
+/**
+ * A browser's `WebAuthn` registration, made with the registration challenge the core
+ * issued; the public half is read from it.
+ */
+export interface DeviceKeyAttestationWebauthn {
+  /** The attestation object's CBOR, in base64url. */
+  attestation_object: string;
+  /** The client data, as the browser wrote it, in base64url. */
+  client_data: string;
+  platform: "webauthn";
+}
+
 /** What a registration is asked with. */
 export interface DeviceKeysBody {
-  /** The platform's attestation of where the key lives. */
+  /**
+   * The platform's attestation of where the key lives: a browser's is its `WebAuthn`
+   * registration, made with the challenge `POST /api/device-keys/challenge` issued.
+   */
   attestation?: DeviceKeyAttestation | null;
   /** What to call it: lower-case letters, digits, dots, dashes and underscores. */
   name: string;
@@ -35,7 +50,8 @@ export interface DeviceKeysBody {
   password: string;
   /**
    * The public half of a P-256 key pair, as its `SubjectPublicKeyInfo` in base64url,
-   * its point uncompressed.
+   * its point uncompressed; left out of a browser's registration, whose attestation
+   * carries it.
    */
-  public_key: string;
+  public_key?: string | null;
 }

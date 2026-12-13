@@ -4,7 +4,10 @@
 
 /** Where an export went, or would have gone. */
 export interface LogsExported {
-  /** The file, named relative to the directory the viewer was run in. */
+  /**
+   * The file: named relative to the directory the viewer was run in for what a viewer
+   * showed, and beneath the stack's directory for the lines the core read.
+   */
   path: string;
   /** Whether it only said where it would have written. */
   rehearsed: boolean;

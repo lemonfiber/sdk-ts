@@ -16,7 +16,10 @@ export interface DeviceKeyEnvelope {
 
 /** A device key registered. */
 export interface RegisteredDeviceKey {
-  /** The app that made it, as `LEMONFIBER_DEVICE_KEY_APPS` spells an identity. */
+  /**
+   * What made it: the app, as `LEMONFIBER_DEVICE_KEY_APPS` spells an identity, or the
+   * authenticator model, as `authenticator:` and its AAGUID.
+   */
   app: string;
   /** Where it lives, as its attestation says. */
   backing: DeviceKeyBacking;
