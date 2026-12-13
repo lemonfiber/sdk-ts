@@ -40,8 +40,9 @@ import {
 } from "./device-keys.js";
 import { jobs, type Jobs } from "./jobs.js";
 import { KEYS, type Minting } from "./keys.js";
+import { browserKeys, type BrowserKeys } from "./browser-keys.js";
 import { pushEndpoints, type PushEndpoints } from "./push-endpoints.js";
-import type { Answer, Sending } from "./sending.js";
+import type { Answer, Sending, Talking } from "./sending.js";
 import {
   PICTURE_TYPES,
   pictureFrom,
@@ -54,24 +55,7 @@ import {
 import { unreachable, unrecognised, type Problem } from "./problem.js";
 import { filledIn, search, segmentOf } from "./query.js";
 
-export type { Sending } from "./sending.js";
-
-export interface Talking {
-  /**
-  Where lemonfiber is listening, as it printed the address.
-  */
-  url: string;
-  /**
-  The token lemonfiber printed when it started serving.
-  */
-  token: string;
-  sending: Sending;
-  /**
-  The longest any one call waits for its answer, every attempt at it
-  included. `DEFAULT_TIMEOUT_MS` where none is given; a call may give its own.
-  */
-  timeoutMs?: number;
-}
+export type { Sending, Talking } from "./sending.js";
 
 export type Opened = { ok: true; client: Client } | { ok: false; problem: Problem };
 
@@ -114,6 +98,11 @@ export class Client {
   */
   readonly jobs: Jobs;
 
+  /**
+  What a browser registers its key with, and the authenticator metadata it is read by.
+  */
+  readonly browserKeys: BrowserKeys;
+
   private constructor(base: string, token: string, sending: Sending, timeoutMs: number) {
     this.#base = base;
     this.#token = token;
@@ -122,6 +111,7 @@ export class Client {
     const ask = this.#ask.bind(this);
     this.pushEndpoints = pushEndpoints(ask);
     this.jobs = jobs(ask);
+    this.browserKeys = browserKeys(ask);
   }
 
   /**

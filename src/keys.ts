@@ -3,7 +3,7 @@ What integration keys are minted with, and where.
 
 Spec: 20-architecture/contracts/web-api.md
 */
-import type { KeyPurpose } from "./generated/index.js";
+import type { DeviceKeyAssertion, KeyPurpose } from "./generated/index.js";
 
 /**
 Where integration keys are listed, minted and revoked.
@@ -66,9 +66,29 @@ export interface DeviceProof {
 }
 
 /**
+A browser's `WebAuthn` assertion with a registered device key, made with the
+digest `assertionChallenge` gives for this mint and a challenge the stack
+issued for it.
+*/
+export interface BrowserProof {
+  /**
+  The device key's name.
+  */
+  device: string;
+  /**
+  The challenge, as the stack handed it over.
+  */
+  challenge: string;
+  /**
+  The authenticator data, client data and signature, each in base64url.
+  */
+  assertion: DeviceKeyAssertion;
+}
+
+/**
 What one integration key is minted with: the key, and the operator's proof.
 */
-export type Minting = Mint & (PasswordProof | DeviceProof);
+export type Minting = Mint & (PasswordProof | DeviceProof | BrowserProof);
 
 /**
 The text a device key signs to prove `mint` over `challenge`: the form, the
@@ -91,6 +111,22 @@ export function signedText(
   ];
   if (lines.some((line) => line.includes(LINE_END))) return undefined;
   return lines.map((line) => line + LINE_END).join("");
+}
+
+/**
+What a browser hands `WebAuthn` as the challenge to assert `mint` over
+`challenge`: the SHA-256 of the text `signedText` spells. Undefined where that
+text is.
+*/
+export async function assertionChallenge(
+  mint: Mint,
+  challenge: string,
+  isClaim: boolean,
+): Promise<Uint8Array | undefined> {
+  const text = signedText(mint, challenge, isClaim);
+  if (text === undefined) return undefined;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return new Uint8Array(digest);
 }
 
 /**

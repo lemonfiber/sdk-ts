@@ -236,6 +236,34 @@ A challenge is good for one mint from the same token within a minute.
 `deviceKeys` lists the device keys and `revokeDeviceKey` revokes one; the keys
 it proved stay, each naming it as `proved_by` in the keys listing.
 
+A browser's security key or platform authenticator registers through
+`WebAuthn` with a challenge `browserKeys.challenge` asks for, and its
+attestation in place of a public half; the stack reads the key from it. Where
+the stack keeps no authenticator metadata, or a registration is refused for
+want of it, `browserKeys.importMetadata` imports the file the FIDO Metadata
+Service publishes, as it was downloaded. A browser proves a mint with an
+assertion over the digest `assertionChallenge` gives, in place of a signature:
+
+```ts
+const asked = await client.browserKeys.challenge();
+if (asked.ok) {
+  const made = await browserRegisters(asked.value.data.challenge); // navigator.credentials.create
+  await client.registerDeviceKey({
+    name: "den-laptop",
+    attestation: { platform: "webauthn", ...made }, // attestation_object, client_data
+    password,
+  });
+}
+const challenged = await client.deviceKeyChallenge("den-laptop");
+if (challenged.ok) {
+  const mint = { name: "den", scope: "read", purpose: "mcp" } as const;
+  const challenge = challenged.value.data.challenge;
+  const digest = await assertionChallenge(mint, challenge, false);
+  const assertion = await browserAsserts(digest); // navigator.credentials.get
+  await client.mint({ ...mint, device: "den-laptop", challenge, assertion });
+}
+```
+
 ## What a stack can do
 
 `capabilities` reads every request the stack serves, by the path it is served
@@ -283,6 +311,11 @@ if (listed.ok)
     show(one.name, `${one.host} (${one.fingerprint})`);
 await client.pushEndpoints.remove("a-phone");
 ```
+
+A browser subscribes with the public half of the key every wake is signed with,
+which `pushEndpoints.key` reads, and registers that subscription like a phone.
+Woken, it reads what the wake was sent to say by the id it carried, with
+`pushEndpoints.wake`.
 
 ## Walking setup
 

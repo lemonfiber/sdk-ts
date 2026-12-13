@@ -12,9 +12,11 @@ export {
 } from "./asked.js";
 export { type Query } from "./query.js";
 export {
+  assertionChallenge,
   base64url,
   MINT_FORM,
   signedText,
+  type BrowserProof,
   type DeviceProof,
   type Mint,
   type Minting,
@@ -22,6 +24,7 @@ export {
 } from "./keys.js";
 export { type Registering } from "./device-keys.js";
 export { type Jobs } from "./jobs.js";
+export { type BrowserKeys } from "./browser-keys.js";
 export { type PushEndpoints } from "./push-endpoints.js";
 export { Client, type Opened, type Sending, type Talking, type Walked } from "./client.js";
 export {

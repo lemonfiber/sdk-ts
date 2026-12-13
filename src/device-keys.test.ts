@@ -1,9 +1,9 @@
-import { generateKeyPairSync, sign, verify } from "node:crypto";
+import { createHash, generateKeyPairSync, sign, verify } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { Client, type Sending } from "./client.js";
 import { TOKEN_HEADER } from "./credential.js";
 import { API_VERSION } from "./envelope.js";
-import { base64url, signedText, type Mint } from "./keys.js";
+import { assertionChallenge, base64url, signedText, type Mint } from "./keys.js";
 import { unrecognised } from "./problem.js";
 
 interface Seen {
@@ -62,6 +62,26 @@ describe("the device keys", () => {
     expect(got.ok).toBe(true);
   });
 
+  it("are registered from a browser with its WebAuthn attestation and no public half", async () => {
+    const seen: Seen[] = [];
+    const attestation = {
+      platform: "webauthn",
+      attestation_object: "o2NmbXQ",
+      client_data: "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIn0",
+    } as const;
+    await open(answering("device-key", {}, seen)).registerDeviceKey({
+      name: "den-laptop",
+      attestation,
+      password: "the operator's",
+    });
+
+    expect(JSON.parse(seen[0]?.body ?? "")).toStrictEqual({
+      name: "den-laptop",
+      attestation,
+      password: "the operator's",
+    });
+  });
+
   it("are listed, and say an answer of another kind is not theirs", async () => {
     const seen: Seen[] = [];
     const listed = await open(answering("device-keys", {}, seen)).deviceKeys();
@@ -109,6 +129,35 @@ describe("the device keys", () => {
         Buffer.from(String(sent["signature"]), "base64url"),
       ),
     ).toBe(true);
+  });
+
+  it("prove a mint from a browser with its assertion over the digest of that text", async () => {
+    const seen: Seen[] = [];
+    const digest = await assertionChallenge(mint, "a-challenge", false);
+    const assertion = {
+      authenticator_data: "SZYN5YgO",
+      client_data: "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0In0",
+      signature: "MEUCIQ",
+    };
+    await open(answering("minted-key", {}, seen)).mint({
+      ...mint,
+      device: "den-laptop",
+      challenge: "a-challenge",
+      assertion,
+    });
+    const sent = JSON.parse(seen[0]?.body ?? "") as Record<string, unknown>;
+
+    expect(digest).toStrictEqual(
+      new Uint8Array(
+        createHash("sha256")
+          .update("lemonfiber-mint/1\na-challenge\nden\nact\nmcp\nkey\n")
+          .digest(),
+      ),
+    );
+    expect(sent).not.toHaveProperty("password");
+    expect(sent).not.toHaveProperty("signature");
+    expect(sent).toMatchObject({ device: "den-laptop", challenge: "a-challenge", assertion });
+    expect(await assertionChallenge(mint, "a\nb", false)).toBeUndefined();
   });
 
   it("spell a key mint as key, and nothing for a part holding a line feed", () => {

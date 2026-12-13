@@ -1,6 +1,7 @@
 /**
-The phones that asked one running lemonfiber to wake them, listed, registered
-and removed.
+The phones and browsers that asked one running lemonfiber to wake them,
+listed, registered and removed, the key every wake is signed with, and what
+one wake was sent to say.
 
 Spec: 20-architecture/contracts/web-api-live-state.md
 */
@@ -47,6 +48,18 @@ export interface PushEndpoints {
   removing would come to.
   */
   remove(name: string, asking?: Revoking): Promise<Reading<ByKind["push-endpoints"]>>;
+
+  /**
+  The public half of the key pair every wake the stack sends is signed with,
+  as a browser subscribes with it.
+  */
+  key(asking?: Asking): Promise<Reading<ByKind["push-key"]>>;
+
+  /**
+  What one wake was sent to say, by the id it carried, as the browser it woke
+  shows it. The id is sent as one path segment.
+  */
+  wake(id: string, asking?: Asking): Promise<Reading<ByKind["wake"]>>;
 }
 
 /**
@@ -67,6 +80,19 @@ export function pushEndpoints(ask: Ask): PushEndpoints {
       return answeredAs(
         await ask("DELETE", `${PUSH_ENDPOINTS}/${one.value}`, asking, revokingBody(asking)),
         "push-endpoints",
+      );
+    },
+    key: async (asking = {}) =>
+      answeredAs(
+        await ask("GET", `${PUSH_ENDPOINTS}/key`, asking, undefined, true),
+        "push-key",
+      ),
+    wake: async (id, asking = {}) => {
+      const one = segmentOf(id);
+      if (!one.ok) return one;
+      return answeredAs(
+        await ask("GET", `/api/wakes/${one.value}`, asking, undefined, true),
+        "wake",
       );
     },
   };
