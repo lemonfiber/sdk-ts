@@ -20,6 +20,6 @@ jobs:
   gate:
     uses: lemonfiber/spec/.github/workflows/sonar-gate.yml@9336e7760d7f8cdec1ef7a3a41c5ae966bc2827a # v1.0.199
     with:
-      allowed-open: 1
+      allowed-open: 0
     secrets:
       sonar-token: ${{ secrets.SONAR_TOKEN }}
