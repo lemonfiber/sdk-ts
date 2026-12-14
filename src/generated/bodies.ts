@@ -4,6 +4,9 @@
 
 export * from "./bodies/actions-accept.js";
 export * from "./bodies/actions-adopt.js";
+export * from "./bodies/actions-announce-prove.js";
+export * from "./bodies/actions-announce-reload.js";
+export * from "./bodies/actions-announce-replay.js";
 export * from "./bodies/actions-ask.js";
 export * from "./bodies/actions-backup.js";
 export * from "./bodies/actions-bandwidth.js";
@@ -11,6 +14,8 @@ export * from "./bodies/actions-companion-certificate.js";
 export * from "./bodies/actions-companion-pair.js";
 export * from "./bodies/actions-config-set.js";
 export * from "./bodies/actions-credentials-revoke.js";
+export * from "./bodies/actions-cross-seed-prove.js";
+export * from "./bodies/actions-cross-seed-search.js";
 export * from "./bodies/actions-device-approve.js";
 export * from "./bodies/actions-diagnose.js";
 export * from "./bodies/actions-down.js";
