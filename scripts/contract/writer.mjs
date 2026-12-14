@@ -170,13 +170,13 @@ export class Writer {
   #shared = new Map();
   /** The definitions being written, innermost last. */
   #within = [];
+  owned = new Map(OWNED);
+  shapes = new Map();
+  kind = "";
+  definitions = {};
 
   constructor(users) {
     this.#users = users;
-    this.owned = new Map(OWNED);
-    this.shapes = new Map();
-    this.kind = "";
-    this.definitions = {};
   }
 
   /** The kinds carrying what is being written now: the innermost definition's, or the kind's own. */
