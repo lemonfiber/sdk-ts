@@ -62,8 +62,8 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@eslint/js": "^10.0.1",
-    "@microsoft/api-extractor": "^7.60.2",
-    "@types/node": "^26.6.11",
+    "@microsoft/api-extractor": "^7.61.0",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
@@ -71,10 +71,10 @@
     "eslint-plugin-unicorn": "^80.0.0",
     "git-cliff": "^2.14.2",
     "globals": "^17.15.0",
-    "knip": "^6.53.0",
+    "knip": "^6.55.0",
     "prettier": "^3.10.2",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.8",
+    "tsdown": "^0.23.10",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.0.0"
