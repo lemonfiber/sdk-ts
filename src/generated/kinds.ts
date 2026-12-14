@@ -98,6 +98,7 @@ export * from "./kinds/settings.js";
 export * from "./kinds/settled.js";
 export * from "./kinds/setup.js";
 export * from "./kinds/sign-in-code.js";
+export * from "./kinds/signed-out.js";
 export * from "./kinds/space.js";
 export * from "./kinds/stack.js";
 export * from "./kinds/standing.js";

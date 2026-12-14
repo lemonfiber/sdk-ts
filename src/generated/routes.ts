@@ -82,6 +82,7 @@ export const ROUTES: readonly Route[] = [
   { method: "GET", path: "/api/requests/{reference}/poster", body: false, kinds: [] },
   { method: "GET", path: "/api/served", body: false, kinds: ["served"] },
   { method: "GET", path: "/api/services", body: false, kinds: ["status"] },
+  { method: "DELETE", path: "/api/session", body: false, kinds: ["signed-out"] },
   { method: "POST", path: "/api/session", body: true, kinds: ["admission"] },
   { method: "POST", path: "/api/session/code", body: true, kinds: ["admission", "sign-in-code"] },
   { method: "GET", path: "/api/settings", body: false, kinds: ["settings"] },
