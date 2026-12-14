@@ -2,10 +2,7 @@
 // Some of the shapes only `plugins` carries; `kinds/plugins` gathers them all.
 // Regenerate with `npm run contract:generate`.
 
-import type { Contribution, Expect, PluginAsking, PluginBuiltOn, PluginDeclaration, PluginRecipe, PluginRequest, ServiceConstant } from "./expected.js";
-import type { PluginGrant } from "../../shared/action.js";
-import type { Vouch } from "../../shared/based.js";
-import type { Instant } from "../../shared/instant.js";
+import type { Expect, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant } from "./expected.js";
 import type { PluginShape } from "../../shared/plugin-shape.js";
 
 /** One credential that would cross to a plugin, as the reading states it. */
@@ -18,107 +15,6 @@ export interface PluginGranting {
   for: string;
   /** The service whose credential it is. */
   of: string;
-}
-
-/** One plugin's install, as it was decided. */
-export interface PluginInstalled {
-  /**
-   * Every row it adds to a register lemonfiber already runs, as the install settled
-   * them, so the doctor reads them off this record rather than off the plugin's files.
-   * Defaulted for a register written before this field existed.
-   */
-  contributions?: Contribution[];
-  /**
-   * What the plugin declared about itself: where it is published, whether it was
-   * reviewed, what it claims, what it may change, where it may reach and what it
-   * will hold.
-   */
-  declared?: PluginDeclaration;
-  /** What it does for the operator, in its author's words. Absent alike. */
-  description?: string | null;
-  /**
-   * The forms its manifest names its services join.
-   *
-   * Empty on a record written before they were kept, which joins every form, as such a
-   * plugin always ran.
-   */
-  forms?: string[];
-  /**
-   * The source it was installed from, as the operator named it.
-   *
-   * Empty for a record written before this was kept. A rehearsal's account carries
-   * the source it was asked about, because that is what it would record.
-   */
-  from?: string;
-  /** Each credential of another service the operator granted it, as a third-party plugin. */
-  granted?: PluginGrant[];
-  /**
-   * What each image it pins was vouched for when it was installed: signed by a named
-   * key, or unproven and why. Empty where the record carries none.
-   */
-  images?: Vouch[];
-  /**
-   * When it was installed, as the record stamps every change: whole seconds since
-   * the epoch.
-   *
-   * The install's own stamp, the one its changes are journalled under, so the
-   * listing and the history name the same moment. Absent where the record predates
-   * it, and on an offer's account of what installing would record, which is not yet
-   * stamped.
-   */
-  installed_at?: Instant | null;
-  /** The SHA-256 of the manifest it was installed from, in lower-case hexadecimal. */
-  manifest?: string;
-  /**
-   * What the plugin calls itself, for a person to read.
-   *
-   * Absent on a record written before it was kept, and never filled in from the id:
-   * a name is the author's, and one made up here would be lemonfiber's.
-   */
-  name?: string | null;
-  /** The plugin's id: the name it is installed and journalled under. */
-  plugin: string;
-  /**
-   * Every core capability its services fill, as the install settled them, core names
-   * only, which is what a removal reads to say what would go unfilled. Defaulted for a
-   * register written before the field existed, which reads as filling nothing.
-   */
-  provides?: string[];
-  /**
-   * Every recipe it declares: each call in order with the adapter it reaches through,
-   * and every value that could leave for somewhere else.
-   *
-   * Empty for a plugin that declares none and for a record written before these were
-   * kept, so a list is always there to read.
-   */
-  recipes?: PluginRecipe[];
-  /** Every proof it declares that asks one of its services a question. */
-  request_proofs?: PluginRequestProof[];
-  /**
-   * The commit it was installed at, where it came from a git source.
-   *
-   * The one commit the revision named at install resolved to, so what was installed
-   * can be told from whatever that source serves now. Empty for a plugin installed
-   * from a directory, which has no revision to name, and for a record written before
-   * this was kept.
-   */
-  revision?: string;
-  /** Every proof it declares that runs the image's own program. */
-  run_proofs?: PluginRunProof[];
-  /** What was placed, one entry per service the plugin declares. */
-  services: PluginPlaced[];
-  /**
-   * What signed it: the key the catalogue index it was resolved through verified
-   * against, named with its fingerprint; empty where nothing signed it.
-   */
-  signed?: string;
-  /**
-   * The digest of the plugin's tree it was installed from, `sha256:<hex>`; empty
-   * where the tree could not be read whole, or the record predates it.
-   */
-  tree?: string;
-  /** The plugin's own content version, as it stood when it was installed. */
-  version: string;
 }
 
 /** One service of an installed plugin, as it was placed. */
@@ -397,6 +293,8 @@ export interface ServiceFields {
   config_ro?: boolean;
   /** The name its container knows itself by, where it declares one. */
   container_hostname?: string | null;
+  /** Whether its data mount is read-only. */
+  data_ro?: boolean;
   /**
    * The hosts outside the machine it reaches through the egress lemonfiber writes beside
    * it, where it declares them.
@@ -416,6 +314,11 @@ export interface ServiceFields {
   publish?: ServicePublish[];
   /** The paths beneath its configuration directory it rebuilds when they are missing. */
   rebuilt?: string[];
+  /**
+   * The sibling it configures as its upstream's rehearsal instance, and where that
+   * sibling's configuration directory lands in it.
+   */
+  rehearsal?: ServiceRehearsal | null;
   /** When it runs, where it runs to completion on a schedule rather than for good. */
   schedule?: Schedule | null;
   /** Where the whole configuration directory of the service it fronts lands in it. */
@@ -477,6 +380,17 @@ export interface ServicePublish {
   listens?: number | null;
   /** Where it is published on the host. */
   port: number;
+}
+
+/**
+ * A sibling of an adapter's plugin standing in as its upstream's rehearsal instance, and
+ * where the adapter finds its whole configuration directory.
+ */
+export interface ServiceRehearsal {
+  /** The absolute path inside the adapter its configuration directory lands at. */
+  at: string;
+  /** The sibling service, by id. */
+  service: string;
 }
 
 /** A secret the manifest declares. */

@@ -38,6 +38,8 @@ export const READS = {
   "automations": { path: "/api/automations", segments: [], parameters: [], kinds: ["automations"] },
   "subtitles": { path: "/api/subtitles", segments: [], parameters: [], kinds: ["subtitles"] },
   "subtitles/languages": { path: "/api/subtitles/languages", segments: [], parameters: [], kinds: ["subtitle-languages"] },
+  "cross-seed": { path: "/api/cross-seed", segments: [], parameters: [], kinds: ["cross-seed"] },
+  "announce": { path: "/api/announce", segments: [], parameters: [], kinds: ["announce"] },
   "boot": { path: "/api/boot", segments: [], parameters: [], kinds: ["boot"] },
   "walkthrough/offer": { path: "/api/walkthrough/offer", segments: [], parameters: [], kinds: ["walkthrough-offer"] },
   "watcher": { path: "/api/watcher", segments: [], parameters: [], kinds: ["watcher"] },
@@ -101,6 +103,8 @@ export interface ReadQuery {
   "automations": Record<string, never>;
   "subtitles": Record<string, never>;
   "subtitles/languages": Record<string, never>;
+  "cross-seed": Record<string, never>;
+  "announce": Record<string, never>;
   "boot": Record<string, never>;
   "walkthrough/offer": Record<string, never>;
   "watcher": Record<string, never>;

@@ -22,7 +22,10 @@ export interface ActionsBandwidthBody {
   dry_run?: boolean;
   /** What is to happen when that cap is reached, decided in advance. */
   exceeded?: string | null;
-  /** What the line carries, as `<down>/<up>`, where the operator knows. */
+  /**
+   * What the household's line carries, as `<down>/<up>`, where the operator knows; or the
+   * announce line a replay decides, as the channel delivered it.
+   */
   line?: string | null;
   /** How many minutes to lift the limits for, and no longer. */
   unrestricted_for?: number | null;

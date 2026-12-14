@@ -2,15 +2,14 @@
 // Some of the shapes only `plugins` carries; `kinds/plugins` gathers them all.
 // Regenerate with `npm run contract:generate`.
 
-import type { PluginChange, PluginChangedCheck, PluginDemand, PluginOverriding, PluginPlaceholder, PluginRecipeRan } from "./expected.js";
-import type { PluginGranting, PluginInstalled } from "./plugin-granting.js";
-import type { UndoReversal } from "../../shared/action.js";
+import type { Contribution, PluginChange, PluginChangedCheck, PluginDeclaration, PluginOverriding, PluginPlaceholder, PluginRecipe, PluginRecipeRan } from "./expected.js";
+import type { PluginGranting, PluginPlaced, PluginRequestProof, PluginRunProof } from "./plugin-granting.js";
+import type { PluginGrant, UndoReversal } from "../../shared/action.js";
+import type { Vouch } from "../../shared/based.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginEvidence, PluginVerdict } from "../../shared/plugin-constraint.js";
 import type { PluginTaking } from "../../shared/plugin-shape.js";
 import type { Wired } from "../../shared/reaches.js";
-import type { StackMoveTaken } from "../../shared/stack-move-taken.js";
-import type { Unvetted } from "../../shared/unvetted.js";
 import type { Waiting } from "../../shared/waiting.js";
 
 /**
@@ -124,113 +123,105 @@ export interface PluginInstall {
   would: PluginInstalled;
 }
 
-/**
- * What is installed, and what installing one came to.
- *
- * One answer for the reading and for the verb, because they are one question: an
- * operator who has just installed something wants to see it among what they had, and
- * a rehearsal that showed only the new entry would not say what it is joining.
- */
-export interface PluginInstalls {
+/** One plugin's install, as it was decided. */
+export interface PluginInstalled {
   /**
-   * What this run's reading names itself, so an answer to it can say which reading
-   * it answered; nothing on the reading of what is installed, which offers nothing.
+   * Every row it adds to a register lemonfiber already runs, as the install settled
+   * them, so the doctor reads them off this record rather than off the plugin's files.
+   * Defaulted for a register written before this field existed.
+   */
+  contributions?: Contribution[];
+  /**
+   * What the plugin declared about itself: where it is published, whether it was
+   * reviewed, what it claims, what it may change, where it may reach and what it
+   * will hold.
+   */
+  declared?: PluginDeclaration;
+  /** What it does for the operator, in its author's words. Absent alike. */
+  description?: string | null;
+  /**
+   * The forms its manifest names its services join.
    *
-   * Named part by part, so an answer refused because something moved is told which
-   * part did.
+   * Empty on a record written before they were kept, which joins every form, as such a
+   * plugin always ran.
    */
-  agreement?: string | null;
+  forms?: string[];
   /**
-   * What asking for one of a plugin's demand recipes came to, or nothing where none
-   * was asked for.
+   * The source it was installed from, as the operator named it.
    *
-   * Boxed for the reason the install is: it carries a whole recipe, and every other
-   * run's report would otherwise be as large as the one run that asks for one.
+   * Empty for a record written before this was kept. A rehearsal's account carries
+   * the source it was asked about, because that is what it would record.
    */
-  demand?: PluginDemand | null;
+  from?: string;
+  /** Each credential of another service the operator granted it, as a third-party plugin. */
+  granted?: PluginGrant[];
   /**
-   * Each of lemonfiber's own guards this run moved onto its plugin after its own
-   * change, or on a reading would move, for good and with no yes of its own; one it
-   * could not move stays on offer and says why.
+   * What each image it pins was vouched for when it was installed: signed by a named
+   * key, or unproven and why. Empty where the record carries none.
    */
-  guards?: StackMoveTaken[];
+  images?: Vouch[];
   /**
-   * What this run's install came to, or nothing where it only read.
+   * When it was installed, as the record stamps every change: whole seconds since
+   * the epoch.
    *
-   * Boxed for the reason the update is: it carries a whole account, and every other
-   * run's report would otherwise be as large as the one run that installs.
+   * The install's own stamp, the one its changes are journalled under, so the
+   * listing and the history name the same moment. Absent where the record predates
+   * it, and on an offer's account of what installing would record, which is not yet
+   * stamped.
    */
-  install?: PluginInstall | null;
+  installed_at?: Instant | null;
+  /** The SHA-256 of the manifest it was installed from, in lower-case hexadecimal. */
+  manifest?: string;
   /**
-   * Every plugin the record holds.
+   * What the plugin calls itself, for a person to read.
    *
-   * What it holds, rather than what it would hold: a rehearsal wrote nothing, so
-   * what it settled is in `install` and not here. A listing that counted it
-   * would report an install that did not happen.
+   * Absent on a record written before it was kept, and never filled in from the id:
+   * a name is the author's, and one made up here would be lemonfiber's.
    */
-  installed: PluginInstalled[];
+  name?: string | null;
+  /** The plugin's id: the name it is installed and journalled under. */
+  plugin: string;
   /**
-   * Every answer an installed plugin's adapter gave outside its contract, kept until a
-   * proof it passes clears it: the plugin fills none of those capabilities meanwhile.
+   * Every core capability its services fill, as the install settled them, core names
+   * only, which is what a removal reads to say what would go unfilled. Defaulted for a
+   * register written before the field existed, which reads as filling nothing.
+   */
+  provides?: string[];
+  /**
+   * Every recipe it declares: each call in order with the adapter it reaches through,
+   * and every value that could leave for somewhere else.
    *
-   * Filled on the reading of what is installed, as `substituted` is.
+   * Empty for a plugin that declares none and for a record written before these were
+   * kept, so a list is always there to read.
    */
-  nonconforming?: PluginNonconforming[];
-  /** What proving a plugin again came to, or nothing where nothing was proved. */
-  proof?: PluginReproof | null;
+  recipes?: PluginRecipe[];
+  /** Every proof it declares that asks one of its services a question. */
+  request_proofs?: PluginRequestProof[];
   /**
-   * Whether this was a rehearsal: what would have happened, with none of it done.
+   * The commit it was installed at, where it came from a git source.
    *
-   * Said in a field of its own so that a rehearsal is never told from the real run by
-   * its wording alone.
+   * The one commit the revision named at install resolved to, so what was installed
+   * can be told from whatever that source serves now. Empty for a plugin installed
+   * from a directory, which has no revision to name, and for a record written before
+   * this was kept.
    */
-  rehearsed: boolean;
+  revision?: string;
+  /** Every proof it declares that runs the image's own program. */
+  run_proofs?: PluginRunProof[];
+  /** What was placed, one entry per service the plugin declares. */
+  services: PluginPlaced[];
   /**
-   * What this run's removal came to, or nothing where it removed nothing.
-   *
-   * Beside the install rather than in place of it, and never both at once: an
-   * install and a removal are two verbs with two accounts, and a field that held
-   * whichever happened would make a reader ask which one this was before they could
-   * read it.
+   * What signed it: the key the catalogue index it was resolved through verified
+   * against, named with its fingerprint; empty where nothing signed it.
    */
-  removal?: PluginRemoval | null;
+  signed?: string;
   /**
-   * Whether each installed plugin's source can still be fetched, asked now.
-   *
-   * Filled on the reading of what is installed and nowhere else, for the reason
-   * `substituted` is: it is the one read an operator makes of what each plugin is
-   * doing, and the one moment this machine asks anybody where a plugin came from. A
-   * run that installs, updates or removes one leaves it empty.
+   * The digest of the plugin's tree it was installed from, `sha256:<hex>`; empty
+   * where the tree could not be read whole, or the record predates it.
    */
-  sources?: PluginSource[];
-  /**
-   * Every capability the operator chose an installed plugin's service to fill.
-   *
-   * Filled on the reading of what is installed, which is the one read of what each
-   * plugin is doing; a run that installs, updates or removes one leaves it empty,
-   * because none of them changes a choice.
-   */
-  substituted?: PluginSubstituted[];
-  /**
-   * Whether the stack runs no proxy, so a proxied service is reached on this machine
-   * alone.
-   */
-  unproxied?: boolean;
-  /**
-   * The operator's overlay and every service it changes, where there is one: merged
-   * over the project this run would start, and held to nothing lemonfiber vets.
-   */
-  unvetted?: Unvetted | null;
-  /**
-   * What this run's update came to, or nothing where it updated nothing.
-   *
-   * A third field rather than an install and a removal filled in together, for the
-   * reason those two are apart: an update is one operation with one account.
-   *
-   * Boxed because it carries a whole install's account beside the reversal, and
-   * every other run's report would otherwise be as large as the one run that updates.
-   */
-  update?: PluginUpdate | null;
+  tree?: string;
+  /** The plugin's own content version, as it stood when it was installed. */
+  version: string;
 }
 
 /** One answer a plugin's adapter gave outside a contract it speaks. */
@@ -365,8 +356,9 @@ export interface PluginRestored {
 }
 
 /**
- * An adapter that writes the files of the service it fronts, through that service's
- * whole configuration directory mounted into it.
+ * An adapter that writes the files of another service of its plugin, the one it fronts or
+ * that one's rehearsal sibling, through that service's whole configuration directory
+ * mounted into it.
  */
 export interface PluginSharing {
   /** The adapter. */
@@ -524,15 +516,6 @@ export interface PluginVerification {
    * they had is the thing that went.
    */
   unsettled: PluginChangedCheck[];
-}
-
-/** The envelope carrying `plugins`. */
-export interface PluginsEnvelope {
-  api_version: number;
-  data: PluginInstalls;
-  host?: string | null;
-  job?: string | null;
-  kind: "plugins";
 }
 
 /**

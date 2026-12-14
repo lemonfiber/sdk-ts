@@ -2,10 +2,10 @@
 // Every action the web API takes, and what the contract says of each.
 // Regenerate with `npm run contract:generate`.
 
-import type { ActionsAcceptBody, ActionsAdoptBody, ActionsAskBody, ActionsBackupBody, ActionsBandwidthBody, ActionsCompanionCertificateBody, ActionsCompanionPairBody, ActionsConfigSetBody, ActionsCredentialsRevokeBody, ActionsDeviceApproveBody, ActionsDiagnoseBody, ActionsDownBody, ActionsDownloadsPauseBody, ActionsDownloadsResumeBody, ActionsForgetBody, ActionsGrantBody, ActionsHostingInstallBody, ActionsHostingRemoveBody, ActionsHouseholdAllowBody, ActionsHouseholdApproveBody, ActionsHouseholdDeclineBody, ActionsHouseholdHandoffBody, ActionsInternalCertificateReplaceBody, ActionsInviteBody, ActionsLogsExportBody, ActionsMigrateAdoptBody, ActionsMigrateBesideBody, ActionsMigrateImportBody, ActionsMigrateReplaceBody, ActionsNotifyChooseBody, ActionsPlayBody, ActionsPluginInstallBody, ActionsPluginProveBody, ActionsPluginRemoveBody, ActionsPluginRunBody, ActionsPluginUpdateBody, ActionsPullBody, ActionsPushWokenBody, ActionsQualityReapplyBody, ActionsQualitySetBody, ActionsQualitySyncBody, ActionsQualityUpgradeBody, ActionsReissueBody, ActionsRemoveBody, ActionsRepairBody, ActionsResetBody, ActionsRestartBody, ActionsRestoreBody, ActionsRunBody, ActionsSearchBody, ActionsSeedBody, ActionsSettingsClearBody, ActionsSettingsSetBody, ActionsSpaceBody, ActionsStopSeedingBody, ActionsSubtitleFlagBody, ActionsSubtitlesFetchBody, ActionsSubtitlesProveBody, ActionsSupportBody, ActionsSwitchBody, ActionsTuneBody, ActionsUndoBody, ActionsUninstallBody, ActionsUpBody, ActionsUpdateBody, ActionsWalkthroughBody, ActionsWatchBody, ActionsWatchedBody, ActionsWiringFillBody } from "./bodies.js";
+import type { ActionsAcceptBody, ActionsAdoptBody, ActionsAnnounceProveBody, ActionsAnnounceReloadBody, ActionsAnnounceReplayBody, ActionsAskBody, ActionsBackupBody, ActionsBandwidthBody, ActionsCompanionCertificateBody, ActionsCompanionPairBody, ActionsConfigSetBody, ActionsCredentialsRevokeBody, ActionsCrossSeedProveBody, ActionsCrossSeedSearchBody, ActionsDeviceApproveBody, ActionsDiagnoseBody, ActionsDownBody, ActionsDownloadsPauseBody, ActionsDownloadsResumeBody, ActionsForgetBody, ActionsGrantBody, ActionsHostingInstallBody, ActionsHostingRemoveBody, ActionsHouseholdAllowBody, ActionsHouseholdApproveBody, ActionsHouseholdDeclineBody, ActionsHouseholdHandoffBody, ActionsInternalCertificateReplaceBody, ActionsInviteBody, ActionsLogsExportBody, ActionsMigrateAdoptBody, ActionsMigrateBesideBody, ActionsMigrateImportBody, ActionsMigrateReplaceBody, ActionsNotifyChooseBody, ActionsPlayBody, ActionsPluginInstallBody, ActionsPluginProveBody, ActionsPluginRemoveBody, ActionsPluginRunBody, ActionsPluginUpdateBody, ActionsPullBody, ActionsPushWokenBody, ActionsQualityReapplyBody, ActionsQualitySetBody, ActionsQualitySyncBody, ActionsQualityUpgradeBody, ActionsReissueBody, ActionsRemoveBody, ActionsRepairBody, ActionsResetBody, ActionsRestartBody, ActionsRestoreBody, ActionsRunBody, ActionsSearchBody, ActionsSeedBody, ActionsSettingsClearBody, ActionsSettingsSetBody, ActionsSpaceBody, ActionsStopSeedingBody, ActionsSubtitleFlagBody, ActionsSubtitlesFetchBody, ActionsSubtitlesProveBody, ActionsSupportBody, ActionsSwitchBody, ActionsTuneBody, ActionsUndoBody, ActionsUninstallBody, ActionsUpBody, ActionsUpdateBody, ActionsWalkthroughBody, ActionsWatchBody, ActionsWatchedBody, ActionsWiringFillBody } from "./bodies.js";
 
 /** Every action the web API takes, by the name it is posted to under `/api/actions/`. */
-export type ActionName = "accept" | "adopt" | "ask" | "backup" | "bandwidth" | "companion-certificate" | "companion-pair" | "config-set" | "credentials-revoke" | "device-approve" | "diagnose" | "down" | "downloads-pause" | "downloads-resume" | "forget" | "grant" | "hosting-install" | "hosting-remove" | "household-allow" | "household-approve" | "household-decline" | "household-handoff" | "internal-certificate-replace" | "invite" | "logs-export" | "migrate-adopt" | "migrate-beside" | "migrate-import" | "migrate-replace" | "notify-choose" | "play" | "plugin-install" | "plugin-prove" | "plugin-remove" | "plugin-run" | "plugin-update" | "pull" | "push-woken" | "quality-reapply" | "quality-set" | "quality-sync" | "quality-upgrade" | "reissue" | "remove" | "repair" | "reset" | "restart" | "restore" | "run" | "search" | "seed" | "settings-clear" | "settings-set" | "space" | "stop-seeding" | "subtitle-flag" | "subtitles-fetch" | "subtitles-prove" | "support" | "switch" | "tune" | "undo" | "uninstall" | "up" | "update" | "walkthrough" | "watch" | "watched" | "wiring-fill";
+export type ActionName = "accept" | "adopt" | "announce-prove" | "announce-reload" | "announce-replay" | "ask" | "backup" | "bandwidth" | "companion-certificate" | "companion-pair" | "config-set" | "credentials-revoke" | "cross-seed-prove" | "cross-seed-search" | "device-approve" | "diagnose" | "down" | "downloads-pause" | "downloads-resume" | "forget" | "grant" | "hosting-install" | "hosting-remove" | "household-allow" | "household-approve" | "household-decline" | "household-handoff" | "internal-certificate-replace" | "invite" | "logs-export" | "migrate-adopt" | "migrate-beside" | "migrate-import" | "migrate-replace" | "notify-choose" | "play" | "plugin-install" | "plugin-prove" | "plugin-remove" | "plugin-run" | "plugin-update" | "pull" | "push-woken" | "quality-reapply" | "quality-set" | "quality-sync" | "quality-upgrade" | "reissue" | "remove" | "repair" | "reset" | "restart" | "restore" | "run" | "search" | "seed" | "settings-clear" | "settings-set" | "space" | "stop-seeding" | "subtitle-flag" | "subtitles-fetch" | "subtitles-prove" | "support" | "switch" | "tune" | "undo" | "uninstall" | "up" | "update" | "walkthrough" | "watch" | "watched" | "wiring-fill";
 
 /** What the contract says of one action. */
 export interface ActionDescribed {
@@ -21,6 +21,9 @@ export interface ActionDescribed {
 export const ACTIONS: Readonly<Record<ActionName, ActionDescribed>> = {
   "accept": { arguments: ["check","disruptive"], consent: [], rehearsal: false },
   "adopt": { arguments: [], consent: [], rehearsal: true },
+  "announce-prove": { arguments: [], consent: [], rehearsal: true },
+  "announce-reload": { arguments: [], consent: [], rehearsal: true },
+  "announce-replay": { arguments: ["line","tracker","filter"], consent: [], rehearsal: true },
   "ask": { arguments: ["name","id","kind","seasons","unit","found"], consent: [], rehearsal: true },
   "backup": { arguments: ["service"], consent: [], rehearsal: true },
   "bandwidth": { arguments: ["down","up","active","line","cap","exceeded","unrestricted_for"], consent: [], rehearsal: true },
@@ -28,6 +31,8 @@ export const ACTIONS: Readonly<Record<ActionName, ActionDescribed>> = {
   "companion-pair": { arguments: [], consent: [], rehearsal: false },
   "config-set": { arguments: ["wait","key","value","confirm"], consent: ["confirm"], rehearsal: true },
   "credentials-revoke": { arguments: ["offer","plugin","credential"], consent: ["offer"], rehearsal: true },
+  "cross-seed-prove": { arguments: [], consent: [], rehearsal: true },
+  "cross-seed-search": { arguments: [], consent: [], rehearsal: true },
   "device-approve": { arguments: ["code"], consent: [], rehearsal: true },
   "diagnose": { arguments: ["only","disruptive"], consent: [], rehearsal: false },
   "down": { arguments: ["forms","services","wait"], consent: [], rehearsal: true },
@@ -98,6 +103,9 @@ export const isActionName = (value: string): value is ActionName =>
 export interface ArgumentsOf {
   "accept": ActionsAcceptBody;
   "adopt": ActionsAdoptBody;
+  "announce-prove": ActionsAnnounceProveBody;
+  "announce-reload": ActionsAnnounceReloadBody;
+  "announce-replay": ActionsAnnounceReplayBody;
   "ask": ActionsAskBody;
   "backup": ActionsBackupBody;
   "bandwidth": ActionsBandwidthBody;
@@ -105,6 +113,8 @@ export interface ArgumentsOf {
   "companion-pair": ActionsCompanionPairBody;
   "config-set": ActionsConfigSetBody;
   "credentials-revoke": ActionsCredentialsRevokeBody;
+  "cross-seed-prove": ActionsCrossSeedProveBody;
+  "cross-seed-search": ActionsCrossSeedSearchBody;
   "device-approve": ActionsDeviceApproveBody;
   "diagnose": ActionsDiagnoseBody;
   "down": ActionsDownBody;
