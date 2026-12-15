@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `bandwidth` and `pausing` both carry.
+// The shapes `bandwidth`, `pausing` and `upkeep` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /**

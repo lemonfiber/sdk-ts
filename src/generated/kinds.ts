@@ -122,6 +122,7 @@ export * from "./kinds/uninstall.js";
 export * from "./kinds/untuned.js";
 export * from "./kinds/update.js";
 export * from "./kinds/upgrade.js";
+export * from "./kinds/upkeep.js";
 export * from "./kinds/version.js";
 export * from "./kinds/wake.js";
 export * from "./kinds/walkthrough.js";
