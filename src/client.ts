@@ -54,6 +54,7 @@ import {
 } from "./picture.js";
 import { unreachable, unrecognised, type Problem } from "./problem.js";
 import { filledIn, search, segmentOf } from "./query.js";
+import { SESSION } from "./session.js";
 
 export type { Sending, Talking } from "./sending.js";
 
@@ -193,6 +194,15 @@ export class Client {
       await this.#ask("GET", CAPABILITIES, asking, undefined, true),
       "capabilities",
     );
+  }
+
+  /**
+  Ends the session this client's token is, answered with whether one was
+  ended. A token that is no session this run holds, an expired one's included,
+  ends nothing and is answered with `ended` false.
+  */
+  async signOut(asking: Asking = {}): Promise<Reading<ByKind["signed-out"]>> {
+    return answeredAs(await this.#ask("DELETE", SESSION, asking), "signed-out");
   }
 
   /**

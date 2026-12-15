@@ -277,6 +277,18 @@ if (can.ok && can.value.data.capabilities["/api/actions/restart"] === "available
   offerRestart();
 ```
 
+## Signing out
+
+`signOut` ends the session the client's token is. The answer's `ended` is true
+where a session this run held was ended. It is false where the token is no
+session this run holds: a run's key, or a session that has expired or was
+already ended. Signing out twice is not an error:
+
+```ts
+const out = await client.signOut();
+if (out.ok) forgetTheToken();
+```
+
 ## Work already begun
 
 An action that runs for minutes is answered with a job's name. `jobs.about`
