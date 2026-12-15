@@ -5,6 +5,7 @@
 export * from "./shared/action.js";
 export * from "./shared/address.js";
 export * from "./shared/alert.js";
+export * from "./shared/answer.js";
 export * from "./shared/apis.js";
 export * from "./shared/asking-standing.js";
 export * from "./shared/based.js";
@@ -26,6 +27,7 @@ export * from "./shared/estimate.js";
 export * from "./shared/filtered.js";
 export * from "./shared/forwarded.js";
 export * from "./shared/freshness.js";
+export * from "./shared/installed.js";
 export * from "./shared/instant.js";
 export * from "./shared/key-purpose.js";
 export * from "./shared/line.js";
