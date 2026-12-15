@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { CredentialTaken } from "../shared/credential-taken.js";
+import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
 
 /** Whether the torrent client takes the cross-seed tool's credential. */
@@ -52,12 +53,12 @@ export interface CrossSeedMatch {
 export interface CrossSeedPass {
   /** Whether it was a dry run. */
   dry_run: boolean;
-  /** When it ended, in whole Unix seconds, or none while it runs. */
-  ended?: number | null;
+  /** When it ended, or none while it runs. */
+  ended?: Instant | null;
   /** Each indexer it asked. */
   indexers: CrossSeedIndexer[];
-  /** When it started, in whole Unix seconds. */
-  started: number;
+  /** When it started. */
+  started: Instant;
 }
 
 /** Cross-seeding, and what a cross-seed command did with it. */

@@ -3,12 +3,13 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { CredentialTaken } from "../shared/credential-taken.js";
+import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
 
 /** One announce channel. */
 export interface AnnounceChannel {
-  /** When it last delivered a line, in whole Unix seconds, or none. */
-  last_line?: number | null;
+  /** When it last delivered a line, or none. */
+  last_line?: Instant | null;
   /** Its name. */
   name: string;
   /** The network it is on. */
@@ -88,8 +89,8 @@ export interface FilterRead {
   enabled: boolean;
   /** The grabs inside the window now. */
   grabs: number;
-  /** When it last matched, in whole Unix seconds, or none. */
-  last_matched?: number | null;
+  /** When it last matched, or none. */
+  last_matched?: Instant | null;
   /** Its name. */
   name: string;
   /** Whether it is enabled and matched nothing over the silence window. */
