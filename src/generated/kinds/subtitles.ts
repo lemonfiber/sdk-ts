@@ -2,6 +2,7 @@
 // The `subtitles` envelope, and the shapes only `subtitles` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
 
 /** Where one episode falls in its series. */
@@ -88,8 +89,8 @@ export interface SubtitleProviderStateRateLimited {
 }
 
 export interface SubtitleProviderStateRateLimitedRateLimited {
-  /** When it may be asked again, in whole Unix seconds. */
-  until: number;
+  /** When it may be asked again. */
+  until: Instant;
 }
 
 /** It does not take the credential the finder holds for it. */
