@@ -10,7 +10,7 @@ import type { Instant } from "./instant.js";
  * Tagged by what it does rather than by the field it sits in, so a reader parsing
  * one branches on a word rather than on which keys are present.
  */
-export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionKeepMetadata | ActionLetIn | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnrepinned | ActionUnmoved | ActionRun | ActionUnsynced | ActionLeave;
+export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionKeepMetadata | ActionLetIn | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnrepinned | ActionUnmoved | ActionRun | ActionUnrouted | ActionUnsynced | ActionLeave;
 
 /** Remove a path that was created. */
 export interface ActionDelete {
@@ -358,6 +358,18 @@ export interface ActionUnrepinned {
 export interface ActionUnreplaced {
   does: "unreplaced";
   /** The media server's service. */
+  service: string;
+}
+
+/**
+ * Leave a service's way out of the machine as an apply handed it.
+ *
+ * Worked out so the record of handing it has a reversal to name, and never carried
+ * out: the next apply hands it the route the stack comes to.
+ */
+export interface ActionUnrouted {
+  does: "unrouted";
+  /** The service. */
   service: string;
 }
 
