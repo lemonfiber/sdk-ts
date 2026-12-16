@@ -23,6 +23,7 @@ export * from "./shared/device-key-backing.js";
 export * from "./shared/disposition.js";
 export * from "./shared/disruptive.js";
 export * from "./shared/dropped.js";
+export * from "./shared/episode-numbers.js";
 export * from "./shared/estimate.js";
 export * from "./shared/filtered.js";
 export * from "./shared/forwarded.js";

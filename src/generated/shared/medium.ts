@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `held`, `part-way`, `playing` and `title` all carry.
+// The shapes `held`, `part-way`, `playing`, `title` and `viewing-history` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /**
