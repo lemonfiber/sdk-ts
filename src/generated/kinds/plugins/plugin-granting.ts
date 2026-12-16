@@ -304,6 +304,8 @@ export interface ServiceFields {
   env?: { [key: string]: ServiceValue };
   /** Its memory ceiling. */
   mem_limit_mib?: number | null;
+  /** The exporter it is scraped through, where it declares one. */
+  metrics?: ServiceMetrics | null;
   /** Its further mounts. */
   mount?: ServiceMount[];
   /** The network it runs inside. */
@@ -335,6 +337,16 @@ export interface ServiceIdVariables {
   gid_env: string;
   /** The variable it reads the operator's uid from. */
   uid_env: string;
+}
+
+/** The exporter a service is scraped through. */
+export interface ServiceMetrics {
+  /** The path its exporter answers at, from `/`. */
+  path: string;
+  /** The port its exporter answers on inside the stack. */
+  port: number;
+  /** Each series it is expected to emit. */
+  series: string[];
 }
 
 /** A further path mounted from the service's own mount tree. */
