@@ -2,10 +2,10 @@
 // Every action the web API takes, and what the contract says of each.
 // Regenerate with `npm run contract:generate`.
 
-import type { ActionsAcceptBody, ActionsAdoptBody, ActionsAnnounceProveBody, ActionsAnnounceReloadBody, ActionsAnnounceReplayBody, ActionsAskBody, ActionsBackupBody, ActionsBandwidthBody, ActionsCompanionCertificateBody, ActionsCompanionPairBody, ActionsConfigSetBody, ActionsCredentialsRevokeBody, ActionsCrossSeedProveBody, ActionsCrossSeedSearchBody, ActionsDeviceApproveBody, ActionsDiagnoseBody, ActionsDownBody, ActionsDownloadsPauseBody, ActionsDownloadsResumeBody, ActionsForgetBody, ActionsGrantBody, ActionsHostingInstallBody, ActionsHostingRemoveBody, ActionsHouseholdAllowBody, ActionsHouseholdApproveBody, ActionsHouseholdDeclineBody, ActionsHouseholdHandoffBody, ActionsInternalCertificateReplaceBody, ActionsInviteBody, ActionsLogsExportBody, ActionsMigrateAdoptBody, ActionsMigrateBesideBody, ActionsMigrateImportBody, ActionsMigrateReplaceBody, ActionsNotifyChooseBody, ActionsPlayBody, ActionsPluginInstallBody, ActionsPluginProveBody, ActionsPluginRemoveBody, ActionsPluginRunBody, ActionsPluginUpdateBody, ActionsPullBody, ActionsPushWokenBody, ActionsQualityReapplyBody, ActionsQualitySetBody, ActionsQualitySyncBody, ActionsQualityUpgradeBody, ActionsReissueBody, ActionsRemoveBody, ActionsRepairBody, ActionsResetBody, ActionsRestartBody, ActionsRestoreBody, ActionsRunBody, ActionsSearchBody, ActionsSeedBody, ActionsSettingsClearBody, ActionsSettingsSetBody, ActionsSpaceBody, ActionsSpokeBody, ActionsStopSeedingBody, ActionsSubtitleFlagBody, ActionsSubtitlesFetchBody, ActionsSubtitlesProveBody, ActionsSupportBody, ActionsSwitchBody, ActionsTuneBody, ActionsUndoBody, ActionsUninstallBody, ActionsUpBody, ActionsUpdateBody, ActionsWalkthroughBody, ActionsWatchBody, ActionsWatchedBody, ActionsWiringFillBody } from "./bodies.js";
+import type { ActionsAcceptBody, ActionsAdoptBody, ActionsAnnounceProveBody, ActionsAnnounceReloadBody, ActionsAnnounceReplayBody, ActionsAskBody, ActionsBackupBody, ActionsBandwidthBody, ActionsCompanionCertificateBody, ActionsCompanionPairBody, ActionsConfigSetBody, ActionsCredentialsRevokeBody, ActionsCrossSeedProveBody, ActionsCrossSeedSearchBody, ActionsDeviceApproveBody, ActionsDiagnoseBody, ActionsDownBody, ActionsDownloadsPauseBody, ActionsDownloadsResumeBody, ActionsForgetBody, ActionsGrantBody, ActionsHostingInstallBody, ActionsHostingRemoveBody, ActionsHouseholdAllowBody, ActionsHouseholdApproveBody, ActionsHouseholdDeclineBody, ActionsHouseholdHandoffBody, ActionsInternalCertificateReplaceBody, ActionsInviteBody, ActionsLogsExportBody, ActionsMigrateAdoptBody, ActionsMigrateBesideBody, ActionsMigrateImportBody, ActionsMigrateReplaceBody, ActionsNotifyChooseBody, ActionsPlayBody, ActionsPlaybackStatsBackfillBody, ActionsPlaybackStatsProveBody, ActionsPluginInstallBody, ActionsPluginProveBody, ActionsPluginRemoveBody, ActionsPluginRunBody, ActionsPluginUpdateBody, ActionsPullBody, ActionsPushWokenBody, ActionsQualityReapplyBody, ActionsQualitySetBody, ActionsQualitySyncBody, ActionsQualityUpgradeBody, ActionsReissueBody, ActionsRemoveBody, ActionsRepairBody, ActionsResetBody, ActionsRestartBody, ActionsRestoreBody, ActionsRunBody, ActionsSearchBody, ActionsSeedBody, ActionsSettingsClearBody, ActionsSettingsSetBody, ActionsSpaceBody, ActionsSpokeBody, ActionsStopSeedingBody, ActionsSubtitleFlagBody, ActionsSubtitlesFetchBody, ActionsSubtitlesProveBody, ActionsSupportBody, ActionsSwitchBody, ActionsTuneBody, ActionsUndoBody, ActionsUninstallBody, ActionsUpBody, ActionsUpdateBody, ActionsWalkthroughBody, ActionsWatchBody, ActionsWatchedBody, ActionsWatchedHideBody, ActionsWiringFillBody } from "./bodies.js";
 
 /** Every action the web API takes, by the name it is posted to under `/api/actions/`. */
-export type ActionName = "accept" | "adopt" | "announce-prove" | "announce-reload" | "announce-replay" | "ask" | "backup" | "bandwidth" | "companion-certificate" | "companion-pair" | "config-set" | "credentials-revoke" | "cross-seed-prove" | "cross-seed-search" | "device-approve" | "diagnose" | "down" | "downloads-pause" | "downloads-resume" | "forget" | "grant" | "hosting-install" | "hosting-remove" | "household-allow" | "household-approve" | "household-decline" | "household-handoff" | "internal-certificate-replace" | "invite" | "logs-export" | "migrate-adopt" | "migrate-beside" | "migrate-import" | "migrate-replace" | "notify-choose" | "play" | "plugin-install" | "plugin-prove" | "plugin-remove" | "plugin-run" | "plugin-update" | "pull" | "push-woken" | "quality-reapply" | "quality-set" | "quality-sync" | "quality-upgrade" | "reissue" | "remove" | "repair" | "reset" | "restart" | "restore" | "run" | "search" | "seed" | "settings-clear" | "settings-set" | "space" | "spoke" | "stop-seeding" | "subtitle-flag" | "subtitles-fetch" | "subtitles-prove" | "support" | "switch" | "tune" | "undo" | "uninstall" | "up" | "update" | "walkthrough" | "watch" | "watched" | "wiring-fill";
+export type ActionName = "accept" | "adopt" | "announce-prove" | "announce-reload" | "announce-replay" | "ask" | "backup" | "bandwidth" | "companion-certificate" | "companion-pair" | "config-set" | "credentials-revoke" | "cross-seed-prove" | "cross-seed-search" | "device-approve" | "diagnose" | "down" | "downloads-pause" | "downloads-resume" | "forget" | "grant" | "hosting-install" | "hosting-remove" | "household-allow" | "household-approve" | "household-decline" | "household-handoff" | "internal-certificate-replace" | "invite" | "logs-export" | "migrate-adopt" | "migrate-beside" | "migrate-import" | "migrate-replace" | "notify-choose" | "play" | "playback-stats-backfill" | "playback-stats-prove" | "plugin-install" | "plugin-prove" | "plugin-remove" | "plugin-run" | "plugin-update" | "pull" | "push-woken" | "quality-reapply" | "quality-set" | "quality-sync" | "quality-upgrade" | "reissue" | "remove" | "repair" | "reset" | "restart" | "restore" | "run" | "search" | "seed" | "settings-clear" | "settings-set" | "space" | "spoke" | "stop-seeding" | "subtitle-flag" | "subtitles-fetch" | "subtitles-prove" | "support" | "switch" | "tune" | "undo" | "uninstall" | "up" | "update" | "walkthrough" | "watch" | "watched" | "watched-hide" | "wiring-fill";
 
 /** What the contract says of one action. */
 export interface ActionDescribed {
@@ -55,6 +55,8 @@ export const ACTIONS: Readonly<Record<ActionName, ActionDescribed>> = {
   "migrate-replace": { arguments: ["offer"], consent: ["offer"], rehearsal: true },
   "notify-choose": { arguments: ["backends"], consent: [], rehearsal: true },
   "play": { arguments: ["device","id","pass"], consent: [], rehearsal: true },
+  "playback-stats-backfill": { arguments: [], consent: [], rehearsal: true },
+  "playback-stats-prove": { arguments: [], consent: [], rehearsal: true },
   "plugin-install": { arguments: ["offer","source","signers","approved","inputs"], consent: ["offer","approved"], rehearsal: true },
   "plugin-prove": { arguments: ["offer","plugin"], consent: ["offer"], rehearsal: true },
   "plugin-remove": { arguments: ["offer","plugin"], consent: ["offer"], rehearsal: true },
@@ -93,6 +95,7 @@ export const ACTIONS: Readonly<Record<ActionName, ActionDescribed>> = {
   "walkthrough": { arguments: ["item"], consent: [], rehearsal: false },
   "watch": { arguments: ["forms"], consent: [], rehearsal: true },
   "watched": { arguments: ["name","id","position","ended"], consent: [], rehearsal: true },
+  "watched-hide": { arguments: ["hidden"], consent: [], rehearsal: true },
   "wiring-fill": { arguments: ["service","offer","reason","capability"], consent: ["offer"], rehearsal: true },
 };
 
@@ -138,6 +141,8 @@ export interface ArgumentsOf {
   "migrate-replace": ActionsMigrateReplaceBody;
   "notify-choose": ActionsNotifyChooseBody;
   "play": ActionsPlayBody;
+  "playback-stats-backfill": ActionsPlaybackStatsBackfillBody;
+  "playback-stats-prove": ActionsPlaybackStatsProveBody;
   "plugin-install": ActionsPluginInstallBody;
   "plugin-prove": ActionsPluginProveBody;
   "plugin-remove": ActionsPluginRemoveBody;
@@ -176,5 +181,6 @@ export interface ArgumentsOf {
   "walkthrough": ActionsWalkthroughBody;
   "watch": ActionsWatchBody;
   "watched": ActionsWatchedBody;
+  "watched-hide": ActionsWatchedHideBody;
   "wiring-fill": ActionsWiringFillBody;
 }

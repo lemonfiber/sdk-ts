@@ -40,6 +40,8 @@ export const READS = {
   "subtitles/languages": { path: "/api/subtitles/languages", segments: [], parameters: [], kinds: ["subtitle-languages"] },
   "cross-seed": { path: "/api/cross-seed", segments: [], parameters: [], kinds: ["cross-seed"] },
   "announce": { path: "/api/announce", segments: [], parameters: [], kinds: ["announce"] },
+  "playback-stats": { path: "/api/playback-stats", segments: [], parameters: [], kinds: ["playback-stats"] },
+  "watched": { path: "/api/watched", segments: [], parameters: [{ name: "member", repeatable: false }], kinds: ["viewing-history"] },
   "boot": { path: "/api/boot", segments: [], parameters: [], kinds: ["boot"] },
   "walkthrough/offer": { path: "/api/walkthrough/offer", segments: [], parameters: [], kinds: ["walkthrough-offer"] },
   "watcher": { path: "/api/watcher", segments: [], parameters: [], kinds: ["watcher"] },
@@ -105,6 +107,8 @@ export interface ReadQuery {
   "subtitles/languages": Record<string, never>;
   "cross-seed": Record<string, never>;
   "announce": Record<string, never>;
+  "playback-stats": Record<string, never>;
+  "watched": { member?: Scalar | undefined };
   "boot": Record<string, never>;
   "walkthrough/offer": Record<string, never>;
   "watcher": Record<string, never>;

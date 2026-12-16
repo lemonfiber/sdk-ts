@@ -2,13 +2,13 @@
 // Every kind the server may send, and the envelope each one carries.
 // Regenerate with `npm run contract:generate`.
 
-import type { AdmissionEnvelope, AdoptionEnvelope, AlertEnvelope, AlertsEnvelope, AnnounceEnvelope, ApprovalEnvelope, ArchivesEnvelope, AskableEnvelope, AskableKindsEnvelope, AskedEnvelope, AutomationsEnvelope, BackupEnvelope, BandwidthEnvelope, BesideEnvelope, BootEnvelope, BundleEnvelope, CallerEnvelope, CapabilitiesEnvelope, CatalogueEnvelope, CertificateEnvelope, ChannelsEnvelope, ClientsEnvelope, ConfigEnvelope, CopyingEnvelope, CredentialsEnvelope, CrossSeedEnvelope, DashboardEnvelope, DeviceChallengeEnvelope, DeviceKeyEnvelope, DeviceKeyMetadataEnvelope, DeviceKeysEnvelope, DoctorEnvelope, EndedEnvelope, ErrorEnvelope, FormsEnvelope, FrontDoorEnvelope, GlossaryEnvelope, GrantEnvelope, GuideEnvelope, HandoffEnvelope, HeldEnvelope, HistoryEnvelope, HostingEnvelope, HouseholdEnvelope, ImportEnvelope, InFlightEnvelope, InvitationEnvelope, JobEnvelope, KeyClaimEnvelope, KeysEnvelope, LifecycleEnvelope, LogEnvelope, LogsEnvelope, LogsExportedEnvelope, MigrationEnvelope, MintedKeyEnvelope, MusicEnvelope, NewsEnvelope, NewsItemsEnvelope, NotifyEnvelope, NotifyHeardEnvelope, NotifyMineEnvelope, OutboundEnvelope, PairingEnvelope, PartWayEnvelope, PasswordEnvelope, PausingEnvelope, PlayEnvelope, PlayingEnvelope, PluginCatalogueEnvelope, PluginClaimsEnvelope, PluginConformanceEnvelope, PluginProvenanceEnvelope, PluginRecordingEnvelope, PluginsEnvelope, PreviewEnvelope, ProvenanceEnvelope, PullEnvelope, PushEndpointEnvelope, PushEndpointsEnvelope, PushKeyEnvelope, QualityEnvelope, QueueEnvelope, RanEnvelope, RemovalEnvelope, RenewedEnvelope, RepairEnvelope, ReplacementEnvelope, ReplayEnvelope, ResetEnvelope, RestoreEnvelope, SeedEnvelope, SelfUpdateEnvelope, ServedEnvelope, SettingsEnvelope, SettledEnvelope, SetupEnvelope, SignInCodeEnvelope, SignedOutEnvelope, SpaceEnvelope, StackEnvelope, StandingEnvelope, StartEnvelope, StatusEnvelope, StepEnvelope, StopSeedingEnvelope, StoredEnvelope, StuckEnvelope, SubstitutionEnvelope, SubtitleFlagEnvelope, SubtitleLanguagesEnvelope, SubtitlesEnvelope, TitleEnvelope, TraceEnvelope, TunedEnvelope, UndoEnvelope, UninstallEnvelope, UntunedEnvelope, UpdateEnvelope, UpgradeEnvelope, UpkeepEnvelope, VersionEnvelope, WakeEnvelope, WalkthroughEnvelope, WalkthroughOfferEnvelope, WatchEnvelope, WatchedEnvelope, WatcherEnvelope, WiringEnvelope, WizardEnvelope, WordEnvelope } from "./kinds.js";
+import type { AdmissionEnvelope, AdoptionEnvelope, AlertEnvelope, AlertsEnvelope, AnnounceEnvelope, ApprovalEnvelope, ArchivesEnvelope, AskableEnvelope, AskableKindsEnvelope, AskedEnvelope, AutomationsEnvelope, BackupEnvelope, BandwidthEnvelope, BesideEnvelope, BootEnvelope, BundleEnvelope, CallerEnvelope, CapabilitiesEnvelope, CatalogueEnvelope, CertificateEnvelope, ChannelsEnvelope, ClientsEnvelope, ConfigEnvelope, CopyingEnvelope, CredentialsEnvelope, CrossSeedEnvelope, DashboardEnvelope, DeviceChallengeEnvelope, DeviceKeyEnvelope, DeviceKeyMetadataEnvelope, DeviceKeysEnvelope, DoctorEnvelope, EndedEnvelope, ErrorEnvelope, FormsEnvelope, FrontDoorEnvelope, GlossaryEnvelope, GrantEnvelope, GuideEnvelope, HandoffEnvelope, HeldEnvelope, HistoryEnvelope, HostingEnvelope, HouseholdEnvelope, ImportEnvelope, InFlightEnvelope, InvitationEnvelope, JobEnvelope, KeyClaimEnvelope, KeysEnvelope, LifecycleEnvelope, LogEnvelope, LogsEnvelope, LogsExportedEnvelope, MigrationEnvelope, MintedKeyEnvelope, MusicEnvelope, NewsEnvelope, NewsItemsEnvelope, NotifyEnvelope, NotifyHeardEnvelope, NotifyMineEnvelope, OutboundEnvelope, PairingEnvelope, PartWayEnvelope, PasswordEnvelope, PausingEnvelope, PlayEnvelope, PlaybackStatsEnvelope, PlayingEnvelope, PluginCatalogueEnvelope, PluginClaimsEnvelope, PluginConformanceEnvelope, PluginProvenanceEnvelope, PluginRecordingEnvelope, PluginsEnvelope, PreviewEnvelope, ProvenanceEnvelope, PullEnvelope, PushEndpointEnvelope, PushEndpointsEnvelope, PushKeyEnvelope, QualityEnvelope, QueueEnvelope, RanEnvelope, RemovalEnvelope, RenewedEnvelope, RepairEnvelope, ReplacementEnvelope, ReplayEnvelope, ResetEnvelope, RestoreEnvelope, SeedEnvelope, SelfUpdateEnvelope, ServedEnvelope, SettingsEnvelope, SettledEnvelope, SetupEnvelope, SignInCodeEnvelope, SignedOutEnvelope, SpaceEnvelope, StackEnvelope, StandingEnvelope, StartEnvelope, StatusEnvelope, StepEnvelope, StopSeedingEnvelope, StoredEnvelope, StuckEnvelope, SubstitutionEnvelope, SubtitleFlagEnvelope, SubtitleLanguagesEnvelope, SubtitlesEnvelope, TitleEnvelope, TraceEnvelope, TunedEnvelope, UndoEnvelope, UninstallEnvelope, UntunedEnvelope, UpdateEnvelope, UpgradeEnvelope, UpkeepEnvelope, VersionEnvelope, ViewingHistoryEnvelope, WakeEnvelope, WalkthroughEnvelope, WalkthroughOfferEnvelope, WatchEnvelope, WatchedEnvelope, WatcherEnvelope, WiringEnvelope, WizardEnvelope, WordEnvelope } from "./kinds.js";
 
 /** The wire version these types were generated for. */
 export const CONTRACT_API_VERSION = 1;
 
 /** Every kind the server may send. */
-export type Kind = "admission" | "adoption" | "alert" | "alerts" | "announce" | "approval" | "archives" | "askable" | "askable-kinds" | "asked" | "automations" | "backup" | "bandwidth" | "beside" | "boot" | "bundle" | "caller" | "capabilities" | "catalogue" | "certificate" | "channels" | "clients" | "config" | "copying" | "credentials" | "cross-seed" | "dashboard" | "device-challenge" | "device-key" | "device-key-metadata" | "device-keys" | "doctor" | "ended" | "error" | "forms" | "front-door" | "glossary" | "grant" | "guide" | "handoff" | "held" | "history" | "hosting" | "household" | "import" | "in-flight" | "invitation" | "job" | "key-claim" | "keys" | "lifecycle" | "log" | "logs" | "logs-exported" | "migration" | "minted-key" | "music" | "news" | "news-items" | "notify" | "notify-heard" | "notify-mine" | "outbound" | "pairing" | "part-way" | "password" | "pausing" | "play" | "playing" | "plugin-catalogue" | "plugin-claims" | "plugin-conformance" | "plugin-provenance" | "plugin-recording" | "plugins" | "preview" | "provenance" | "pull" | "push-endpoint" | "push-endpoints" | "push-key" | "quality" | "queue" | "ran" | "removal" | "renewed" | "repair" | "replacement" | "replay" | "reset" | "restore" | "seed" | "self-update" | "served" | "settings" | "settled" | "setup" | "sign-in-code" | "signed-out" | "space" | "stack" | "standing" | "start" | "status" | "step" | "stop-seeding" | "stored" | "stuck" | "substitution" | "subtitle-flag" | "subtitle-languages" | "subtitles" | "title" | "trace" | "tuned" | "undo" | "uninstall" | "untuned" | "update" | "upgrade" | "upkeep" | "version" | "wake" | "walkthrough" | "walkthrough-offer" | "watch" | "watched" | "watcher" | "wiring" | "wizard" | "word";
+export type Kind = "admission" | "adoption" | "alert" | "alerts" | "announce" | "approval" | "archives" | "askable" | "askable-kinds" | "asked" | "automations" | "backup" | "bandwidth" | "beside" | "boot" | "bundle" | "caller" | "capabilities" | "catalogue" | "certificate" | "channels" | "clients" | "config" | "copying" | "credentials" | "cross-seed" | "dashboard" | "device-challenge" | "device-key" | "device-key-metadata" | "device-keys" | "doctor" | "ended" | "error" | "forms" | "front-door" | "glossary" | "grant" | "guide" | "handoff" | "held" | "history" | "hosting" | "household" | "import" | "in-flight" | "invitation" | "job" | "key-claim" | "keys" | "lifecycle" | "log" | "logs" | "logs-exported" | "migration" | "minted-key" | "music" | "news" | "news-items" | "notify" | "notify-heard" | "notify-mine" | "outbound" | "pairing" | "part-way" | "password" | "pausing" | "play" | "playback-stats" | "playing" | "plugin-catalogue" | "plugin-claims" | "plugin-conformance" | "plugin-provenance" | "plugin-recording" | "plugins" | "preview" | "provenance" | "pull" | "push-endpoint" | "push-endpoints" | "push-key" | "quality" | "queue" | "ran" | "removal" | "renewed" | "repair" | "replacement" | "replay" | "reset" | "restore" | "seed" | "self-update" | "served" | "settings" | "settled" | "setup" | "sign-in-code" | "signed-out" | "space" | "stack" | "standing" | "start" | "status" | "step" | "stop-seeding" | "stored" | "stuck" | "substitution" | "subtitle-flag" | "subtitle-languages" | "subtitles" | "title" | "trace" | "tuned" | "undo" | "uninstall" | "untuned" | "update" | "upgrade" | "upkeep" | "version" | "viewing-history" | "wake" | "walkthrough" | "walkthrough-offer" | "watch" | "watched" | "watcher" | "wiring" | "wizard" | "word";
 
 /** Every kind the server may send, in name order. */
 export const KINDS: readonly Kind[] = [
@@ -80,6 +80,7 @@ export const KINDS: readonly Kind[] = [
   "password",
   "pausing",
   "play",
+  "playback-stats",
   "playing",
   "plugin-catalogue",
   "plugin-claims",
@@ -134,6 +135,7 @@ export const KINDS: readonly Kind[] = [
   "upgrade",
   "upkeep",
   "version",
+  "viewing-history",
   "wake",
   "walkthrough",
   "walkthrough-offer",
@@ -218,6 +220,7 @@ export interface ByKind {
   "password": PasswordEnvelope;
   "pausing": PausingEnvelope;
   "play": PlayEnvelope;
+  "playback-stats": PlaybackStatsEnvelope;
   "playing": PlayingEnvelope;
   "plugin-catalogue": PluginCatalogueEnvelope;
   "plugin-claims": PluginClaimsEnvelope;
@@ -272,6 +275,7 @@ export interface ByKind {
   "upgrade": UpgradeEnvelope;
   "upkeep": UpkeepEnvelope;
   "version": VersionEnvelope;
+  "viewing-history": ViewingHistoryEnvelope;
   "wake": WakeEnvelope;
   "walkthrough": WalkthroughEnvelope;
   "walkthrough-offer": WalkthroughOfferEnvelope;
