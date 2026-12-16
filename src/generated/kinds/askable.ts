@@ -7,6 +7,12 @@ import type { TitleKind, TitleUnit } from "../shared/title-kind.js";
 
 /** One title a member's search found. */
 export interface Askable {
+  /**
+   * Whether its curator put it together from what the search found rather than holding
+   * it as itself, so what it is called and where it stands are only as complete as the
+   * search; left out where not.
+   */
+  approximate?: boolean;
   /** Its artist or author, where it is music or books and one is known. */
   by?: string | null;
   /** Where its cover is published, where it is music or books and has one. */

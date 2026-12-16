@@ -2,16 +2,9 @@
 // The `subtitles` envelope, and the shapes only `subtitles` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { EpisodeNumbers } from "../shared/episode-numbers.js";
 import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
-
-/** Where one episode falls in its series. */
-export interface EpisodeNumbers {
-  /** Its number in that season. */
-  number: number;
-  /** The season it is in. */
-  season: number;
-}
 
 /** What a fetch came to. */
 export type FetchOutcome = FetchOutcomeFetched | FetchOutcomeRehearsed | FetchOutcomeUnanswered;
