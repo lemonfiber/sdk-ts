@@ -10,7 +10,7 @@ import type { Instant } from "./instant.js";
  * Tagged by what it does rather than by the field it sits in, so a reader parsing
  * one branches on a word rather than on which keys are present.
  */
-export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionKeepMetadata | ActionLetIn | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnrepinned | ActionUnmoved | ActionRun | ActionUnrouted | ActionUnsynced | ActionLeave;
+export type Action = ActionRemove | ActionRestore | ActionDelete | ActionWithdraw | ActionRewind | ActionReseed | ActionMoveBack | ActionRenameBack | ActionKeepCopy | ActionRepin | ActionReconfigure | ActionRevoke | ActionReinstate | ActionRevokeDevice | ActionReinstateDevice | ActionPushEndpoint | ActionKeepMetadata | ActionLetIn | ActionLeaveCleaned | ActionResettle | ActionRegrab | ActionUnask | ActionRegrant | ActionRehold | ActionUnreplaced | ActionUnrepinned | ActionUnmoved | ActionRun | ActionUnrouted | ActionUnsynced | ActionLeave;
 
 /** Remove a path that was created. */
 export interface ActionDelete {
@@ -52,6 +52,18 @@ export interface ActionKeepMetadata {
 export interface ActionLeave {
   does: "leave";
   /** The overlay. */
+  path: string;
+}
+
+/**
+ * Leave a file library cleanup deleted as it stands.
+ *
+ * Worked out so the record of a cleanup has a reversal to name, and never carried out:
+ * a fresh request fetches the title again.
+ */
+export interface ActionLeaveCleaned {
+  does: "leave-cleaned";
+  /** Where the file was. */
   path: string;
 }
 

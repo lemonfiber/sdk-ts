@@ -4,6 +4,7 @@
 
 import type { EpisodeNumbers } from "../shared/episode-numbers.js";
 import type { Instant } from "../shared/instant.js";
+import type { MediaKind } from "../shared/media-kind.js";
 import type { Proof } from "../shared/proof.js";
 
 /** What a fetch came to. */
@@ -37,9 +38,6 @@ export interface ItemFetched {
   /** What the fetch came to. */
   outcome: FetchOutcome;
 }
-
-/** The two kinds of video a household files by resolution. */
-export type MediaKind = "tv" | "movies";
 
 /** One tracked item that lacks a wanted language. */
 export interface MissingSubtitles {
