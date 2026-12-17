@@ -64,6 +64,7 @@ export const ROUTES: readonly Route[] = [
   { method: "POST", path: "/api/keys/claim", body: true, kinds: ["minted-key"] },
   { method: "DELETE", path: "/api/keys/{name}", body: true, kinds: ["keys"] },
   { method: "GET", path: "/api/logs", body: false, kinds: ["job", "log"] },
+  { method: "GET", path: "/api/metrics", body: false, kinds: ["metrics"] },
   { method: "GET", path: "/api/migration", body: false, kinds: ["migration"] },
   { method: "GET", path: "/api/news", body: false, kinds: ["news-items"] },
   { method: "GET", path: "/api/notify", body: false, kinds: ["notify"] },
