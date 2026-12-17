@@ -147,6 +147,30 @@ describe("reading a list in a file for each part", () => {
     expect(await refused(await parted(refusals, files))).toBe(said);
   });
 
+  const ROUTES = [
+    { method: "GET", path: "/api/keys/{name}", body: false, kinds: ["a"] },
+    { method: "DELETE", path: "/api/keys/{name}", body: true, kinds: ["a"] },
+    { method: "GET", path: "/api/bundle/{name}", body: false, kinds: [] },
+  ];
+
+  it("gathers the routes listed a file per path into the one list, in the index's order", async () => {
+    const files = directory({ ...artefact({ a: kind({ type: "string" }) }), routes: ROUTES });
+    expect(files.get("index.json").routes).toEqual({
+      "/api/keys/{name}": "routes/keys-name.json",
+      "/api/bundle/{name}": "routes/bundle-name.json",
+    });
+    const { artefact: whole } = await readArtefact(await held({ ...artefact({ a: kind({ type: "string" }) }), routes: ROUTES }));
+    expect(whole.routes).toEqual(ROUTES);
+  });
+
+  it("refuses a file of routes that is not a list, naming it", async () => {
+    const root = await held({ ...artefact({ a: kind({ type: "string" }) }), routes: ROUTES });
+    await laidOut(root, new Map([["routes/bundle-name.json", {}]]));
+    expect(await refused(root)).toBe(
+      "contract/web-api/routes/bundle-name.json holds the routes at `/api/bundle/{name}`, and it is not a JSON list.",
+    );
+  });
+
   it("refuses a part it cannot read, naming it", async () => {
     const root = await parted({ ADMIT: "refusals/ADMIT.json", GONE: "refusals/GONE.json" }, []);
     expect(await refused(root)).toMatch(/^contract\/web-api\/refusals\/GONE\.json could not be read: /);

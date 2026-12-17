@@ -6,7 +6,8 @@
  * `web-api/` holds an index naming every other file, one file per kind, one per
  * request body, one per list or per part of a list, and one per definition
  * under `defs/`, each `$ref` a path resolved against the file it appears in.
- * The parts of a list are gathered into the one object the single file holds. Read, each kind and each body
+ * The parts of a list are gathered into the one object the single file holds,
+ * and the routes, listed a file per path, into the one list. Read, each kind and each body
  * carries the definitions it reaches as its own `$defs`, every reference
  * spelled `#/$defs/<Name>`, which is the single file's shape, so both layouts
  * of one contract generate the same files.
@@ -43,6 +44,9 @@ const ACTIONS = "actions";
 
 /** The lists the index names a file for, or a file for each part of, each under the key the single document carries it by. */
 export const LISTS = ["key_callable", "reads", "refusals", "routes", "household_words"];
+
+/** The lists whose parts each hold a list of entries rather than entries by key, gathered in the index's order. */
+const ROWS = new Set(["routes"]);
 
 /** What the generated files say they came from when the pin is missing. */
 const UNKNOWN = "unknown";
@@ -153,6 +157,7 @@ class Directory {
    */
   list(list, files) {
     if (!isRecord(files)) return this.read(files);
+    if (ROWS.has(list)) return this.#rows(list, files);
     const gathered = {};
     for (const [part, file] of Object.entries(files)) {
       const entries = this.read(file);
@@ -161,6 +166,17 @@ class Directory {
         if (Object.hasOwn(gathered, key)) refuse(`${shown(file)} lists \`${key}\`, which another file of the ${list} lists too.`);
         gathered[key] = entry;
       }
+    }
+    return gathered;
+  }
+
+  /** A list the index names a file for each part of, each part a list, gathered in the index's order. */
+  #rows(list, files) {
+    const gathered = [];
+    for (const [part, file] of Object.entries(files)) {
+      const entries = this.read(file);
+      if (!Array.isArray(entries)) refuse(`${shown(file)} holds the ${list} at \`${part}\`, and it is not a JSON list.`);
+      gathered.push(...entries);
     }
     return gathered;
   }

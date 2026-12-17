@@ -88,12 +88,22 @@ export function directory(whole) {
   for (const [list, file] of [
     ["key_callable", "key-callable.json"],
     ["reads", "reads.json"],
-    ["routes", "routes.json"],
     ["household_words", "household-words.json"],
   ]) {
     if (!Object.hasOwn(whole, list)) continue;
     index[list] = file;
     files.set(file, whole[list]);
+  }
+  if (Array.isArray(whole.routes)) {
+    index.routes = {};
+    for (const route of whole.routes) {
+      const path = isRecord(route) ? String(route.path) : String(route);
+      index.routes[path] = `routes/${path.slice("/api/".length).replaceAll("/", "-").replaceAll(/[{}]/g, "")}.json`;
+      files.set(index.routes[path], [...(files.get(index.routes[path]) ?? []), route]);
+    }
+  } else if (Object.hasOwn(whole, "routes")) {
+    index.routes = "routes.json";
+    files.set("routes.json", whole.routes);
   }
   if (isRecord(whole.refusals)) {
     index.refusals = {};

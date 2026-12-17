@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `subtitles` and `viewing-history` both carry.
+// The shapes `cleanup`, `subtitles` and `viewing-history` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /** Where one episode falls in its series. */

@@ -23,6 +23,7 @@ export * from "./kinds/capabilities.js";
 export * from "./kinds/catalogue.js";
 export * from "./kinds/certificate.js";
 export * from "./kinds/channels.js";
+export * from "./kinds/cleanup.js";
 export * from "./kinds/clients.js";
 export * from "./kinds/config.js";
 export * from "./kinds/copying.js";
