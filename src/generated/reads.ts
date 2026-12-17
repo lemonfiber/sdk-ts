@@ -41,6 +41,7 @@ export const READS = {
   "cross-seed": { path: "/api/cross-seed", segments: [], parameters: [], kinds: ["cross-seed"] },
   "announce": { path: "/api/announce", segments: [], parameters: [], kinds: ["announce"] },
   "playback-stats": { path: "/api/playback-stats", segments: [], parameters: [], kinds: ["playback-stats"] },
+  "metrics": { path: "/api/metrics", segments: [], parameters: [], kinds: ["metrics"] },
   "watched": { path: "/api/watched", segments: [], parameters: [{ name: "member", repeatable: false }], kinds: ["viewing-history"] },
   "boot": { path: "/api/boot", segments: [], parameters: [], kinds: ["boot"] },
   "walkthrough/offer": { path: "/api/walkthrough/offer", segments: [], parameters: [], kinds: ["walkthrough-offer"] },
@@ -108,6 +109,7 @@ export interface ReadQuery {
   "cross-seed": Record<string, never>;
   "announce": Record<string, never>;
   "playback-stats": Record<string, never>;
+  "metrics": Record<string, never>;
   "watched": { member?: Scalar | undefined };
   "boot": Record<string, never>;
   "walkthrough/offer": Record<string, never>;
