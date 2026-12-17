@@ -48,6 +48,36 @@ const respelled = (node, spell) =>
     key === "$ref" && typeof value === "string" && value.startsWith("#/$defs/") ? spell(value.slice("#/$defs/".length)) : value,
   );
 
+/** The routes of `whole` laid as a file for each path, or as the one file where they are not a list. */
+function routesLaid(whole, index, files) {
+  if (Array.isArray(whole.routes)) {
+    index.routes = {};
+    for (const route of whole.routes) {
+      const path = isRecord(route) ? String(route.path) : String(route);
+      index.routes[path] = `routes/${path.slice("/api/".length).replaceAll("/", "-").replaceAll(/[{}]/g, "")}.json`;
+      files.set(index.routes[path], [...(files.get(index.routes[path]) ?? []), route]);
+    }
+  } else if (Object.hasOwn(whole, "routes")) {
+    index.routes = "routes.json";
+    files.set("routes.json", whole.routes);
+  }
+}
+
+/** The refusals of `whole` laid as a file for each family, or as the one file where they are no record. */
+function refusalsLaid(whole, index, files) {
+  if (isRecord(whole.refusals)) {
+    index.refusals = {};
+    for (const [code, entry] of Object.entries(whole.refusals)) {
+      const family = code.slice(0, code.lastIndexOf("-"));
+      index.refusals[family] = `refusals/${family}.json`;
+      files.set(index.refusals[family], { ...files.get(index.refusals[family]), [code]: entry });
+    }
+  } else if (Object.hasOwn(whole, "refusals")) {
+    index.refusals = "refusals.json";
+    files.set("refusals.json", whole.refusals);
+  }
+}
+
 /**
  * An artefact as the files of the directory layout, by path under `contract/web-api/`.
  *
@@ -94,28 +124,8 @@ export function directory(whole) {
     index[list] = file;
     files.set(file, whole[list]);
   }
-  if (Array.isArray(whole.routes)) {
-    index.routes = {};
-    for (const route of whole.routes) {
-      const path = isRecord(route) ? String(route.path) : String(route);
-      index.routes[path] = `routes/${path.slice("/api/".length).replaceAll("/", "-").replaceAll(/[{}]/g, "")}.json`;
-      files.set(index.routes[path], [...(files.get(index.routes[path]) ?? []), route]);
-    }
-  } else if (Object.hasOwn(whole, "routes")) {
-    index.routes = "routes.json";
-    files.set("routes.json", whole.routes);
-  }
-  if (isRecord(whole.refusals)) {
-    index.refusals = {};
-    for (const [code, entry] of Object.entries(whole.refusals)) {
-      const family = code.slice(0, code.lastIndexOf("-"));
-      index.refusals[family] = `refusals/${family}.json`;
-      files.set(index.refusals[family], { ...files.get(index.refusals[family]), [code]: entry });
-    }
-  } else if (Object.hasOwn(whole, "refusals")) {
-    index.refusals = "refusals.json";
-    files.set("refusals.json", whole.refusals);
-  }
+  routesLaid(whole, index, files);
+  refusalsLaid(whole, index, files);
   files.set("index.json", index);
   return files;
 }
