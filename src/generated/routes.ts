@@ -66,7 +66,7 @@ export const ROUTES: readonly Route[] = [
   { method: "DELETE", path: "/api/keys/{name}", body: true, kinds: ["keys"] },
   { method: "GET", path: "/api/logs", body: false, kinds: ["job", "log"] },
   { method: "GET", path: "/api/metrics", body: false, kinds: ["metrics"] },
-  { method: "GET", path: "/api/metrics/dashboards/{name}", body: false, kinds: ["metrics"] },
+  { method: "GET", path: "/api/metrics/dashboards/{name}", body: false, kinds: ["metrics-dashboard"] },
   { method: "GET", path: "/api/metrics/query/api/v1/label/{name}/values", body: false, kinds: [] },
   { method: "GET", path: "/api/metrics/query/api/v1/labels", body: false, kinds: [] },
   { method: "GET", path: "/api/metrics/query/api/v1/query", body: false, kinds: [] },
