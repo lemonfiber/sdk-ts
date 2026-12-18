@@ -18,7 +18,7 @@ export const READS = {
   "requests": { path: "/api/requests", segments: [], parameters: [{ name: "member", repeatable: false }, { name: "defaults", repeatable: false }], kinds: ["household"] },
   "held": { path: "/api/held", segments: [], parameters: [{ name: "member", repeatable: false }, { name: "defaults", repeatable: false }, { name: "most", repeatable: false }], kinds: ["held"] },
   "held/{id}": { path: "/api/held/{id}", segments: ["id"], parameters: [{ name: "member", repeatable: false }, { name: "defaults", repeatable: false }], kinds: ["title"] },
-  "metrics/dashboards/{name}": { path: "/api/metrics/dashboards/{name}", segments: ["name"], parameters: [{ name: "range", repeatable: false }], kinds: ["metrics"] },
+  "metrics/dashboards/{name}": { path: "/api/metrics/dashboards/{name}", segments: ["name"], parameters: [{ name: "range", repeatable: false }], kinds: ["metrics-dashboard"] },
   "watching": { path: "/api/watching", segments: [], parameters: [{ name: "member", repeatable: false }, { name: "most", repeatable: false }], kinds: ["part-way"] },
   "channels": { path: "/api/channels", segments: [], parameters: [{ name: "member", repeatable: false }], kinds: ["channels"] },
   "guide": { path: "/api/guide", segments: [], parameters: [{ name: "member", repeatable: false }], kinds: ["guide"] },

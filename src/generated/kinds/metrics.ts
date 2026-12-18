@@ -7,6 +7,12 @@ import type { Proof } from "../shared/proof.js";
 
 /** One dashboard generated from the stack, as it stands. */
 export interface MetricsDashboardStanding {
+  /**
+   * Where the web surface draws it, opened as it is: the address pairing material
+   * carries, then `/metrics/<name>`. Absent where the surface has not been served
+   * encrypted on the household network.
+   */
+  address?: string | null;
   /** Whether its file was changed by hand, or is gone, since it was last written. */
   drifted: boolean;
   /** Each of its panels that draws nothing from the store, by its title. */
@@ -62,6 +68,8 @@ export interface MetricsReport {
   state: MetricsState;
   /** Each service in the stack, scraped or unmonitored. */
   targets: MetricsTarget[];
+  /** Why no dashboard carries an address, and how to serve the web surface so each does. */
+  unaddressed?: string | null;
 }
 
 /** Where the metrics pipeline stands. */
