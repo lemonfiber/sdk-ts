@@ -36,6 +36,8 @@ export * from "./bodies/actions-household-handoff.js";
 export * from "./bodies/actions-internal-certificate-replace.js";
 export * from "./bodies/actions-invite.js";
 export * from "./bodies/actions-logs-export.js";
+export * from "./bodies/actions-metrics-prove.js";
+export * from "./bodies/actions-metrics-regenerate.js";
 export * from "./bodies/actions-migrate-adopt.js";
 export * from "./bodies/actions-migrate-beside.js";
 export * from "./bodies/actions-migrate-import.js";

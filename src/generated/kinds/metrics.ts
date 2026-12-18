@@ -3,6 +3,19 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "../shared/instant.js";
+import type { Proof } from "../shared/proof.js";
+
+/** One dashboard generated from the stack, as it stands. */
+export interface MetricsDashboardStanding {
+  /** Whether its file was changed by hand, or is gone, since it was last written. */
+  drifted: boolean;
+  /** Each of its panels that draws nothing from the store, by its title. */
+  empty?: string[];
+  /** What it is named by. */
+  name: string;
+  /** What it is titled. */
+  title: string;
+}
 
 /** The envelope carrying `metrics`. */
 export interface MetricsEnvelope {
@@ -13,10 +26,23 @@ export interface MetricsEnvelope {
   kind: "metrics";
 }
 
+/** The renderer settled in the stack. */
+export interface MetricsRenderer {
+  /**
+   * Each dashboard it held outside the generated ones, changed from them, or did not hold,
+   * as its last proof found, by its name.
+   */
+  drifted?: string[];
+  /** The plugin filling `metrics.render`, by its id. */
+  service: string;
+}
+
 /** Where the metrics pipeline stands, and what a metrics command did with it. */
 export interface MetricsReport {
   /** The bytes the store holds. */
   bytes: number;
+  /** Each dashboard generated from the stack. */
+  dashboards: MetricsDashboardStanding[];
   /** Whether this machine runs the scraper. */
   hosted: boolean;
   /** How many days are kept. */
@@ -26,8 +52,12 @@ export interface MetricsReport {
    * over the days kept.
    */
   projected_bytes: number;
+  /** Whether the pipeline works, as its last proof found. */
+  proof: Proof;
   /** Whether this was a rehearsal: a scrape asked for scrapes nothing. */
   rehearsed: boolean;
+  /** The renderer, where one is settled. */
+  renderer?: MetricsRenderer | null;
   /** Where it stands. */
   state: MetricsState;
   /** Each service in the stack, scraped or unmonitored. */
