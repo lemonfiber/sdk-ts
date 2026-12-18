@@ -12,6 +12,12 @@ export interface ActionsPluginUpdateBody {
    * plugin, as `setting@plugin`, exactly as the reading lists them.
    */
   approved?: string[];
+  /**
+   * Every credential of another service a plugin's reading names that the operator
+   * declines, as `setting@plugin`, exactly as the reading lists it: it does not cross,
+   * and the install or update goes on without it.
+   */
+  declined?: string[];
   /** Whether to rehearse: write nothing, and answer with what the action would do. */
   dry_run?: boolean;
   /**

@@ -16,6 +16,8 @@ export * from "./shared/choosable.js";
 export * from "./shared/code.js";
 export * from "./shared/condition.js";
 export * from "./shared/conflict-report.js";
+export * from "./shared/credential-grant-ended.js";
+export * from "./shared/credential-grant-state.js";
 export * from "./shared/credential-taken.js";
 export * from "./shared/criticality.js";
 export * from "./shared/dashboard-protocol.js";

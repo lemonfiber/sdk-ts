@@ -19,6 +19,13 @@ describe("writing every route", () => {
     );
   });
 
+  it("lists a route whose fixed segment joins its words with an underscore", () => {
+    const listed = [routed("GET", "/api/metrics/query/api/v1/query_range", { kinds: [] })];
+    expect(sources({ ...artefact(PULL), routes: listed }).get("routes.ts")).toContain(
+      '{ method: "GET", path: "/api/metrics/query/api/v1/query_range", body: false, kinds: [] }',
+    );
+  });
+
   it("lists none from a contract older than the list", () => {
     expect(sources(artefact(PULL)).get("routes.ts")).toContain("export const ROUTES: readonly Route[] = [];");
   });

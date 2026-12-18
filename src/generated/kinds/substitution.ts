@@ -2,6 +2,7 @@
 // The `substitution` envelope, and the shapes only `substitution` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { CredentialGrantEnded } from "../shared/credential-grant-ended.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unfilled } from "../shared/unfilled.js";
 import type { Unvetted } from "../shared/unvetted.js";
@@ -89,6 +90,12 @@ export interface SubstitutionReport {
    * which flags it passed.
    */
   applied: boolean;
+  /**
+   * Every grant to a third-party plugin of the credential of a service the change passes
+   * over, ended by it or on a reading that it would end; each says the plugin may still
+   * hold the credential.
+   */
+  ended?: CredentialGrantEnded[];
   /**
    * Each of lemonfiber's own guards this act moved onto its plugin after its own
    * change, or on a reading would move, for good and with no yes of its own; one it

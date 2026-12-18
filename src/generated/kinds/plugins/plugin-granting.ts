@@ -7,11 +7,19 @@ import type { PluginShape } from "../../shared/plugin-shape.js";
 
 /** One credential that would cross to a plugin, as the reading states it. */
 export interface PluginGranting {
-  /** What approving it is written as, apart from the offer. */
+  /** What approving it, or declining it, is written as, apart from the offer. */
   approval: string;
+  /**
+   * The plugin's service whose ask a connection would carry it for; absent on a grant
+   * a secret asks.
+   */
+  asks?: string | null;
   /** The setting the credential is held under, as the credentials read names it. */
   credential: string;
-  /** The capability of the plugin's own it would be granted to fill. */
+  /**
+   * The capability of the plugin's own it would be granted to fill, or the capability
+   * the plugin's service asks for.
+   */
   for: string;
   /** The service whose credential it is. */
   of: string;
@@ -360,8 +368,8 @@ export interface ServiceMount {
 }
 
 /**
- * The network a service runs inside instead of its own, its filler's or a fence's, or the
- * sibling it carries out of the machine.
+ * The network a service runs inside instead of its own, its filler's, a fence's or the
+ * egress guard's it fronts, or the sibling it carries out of the machine.
  */
 export interface ServiceNetwork {
   /**
@@ -374,6 +382,11 @@ export interface ServiceNetwork {
    * refuses every private address.
    */
   fenced?: boolean;
+  /**
+   * Whether it runs inside the network of the egress guard it fronts, with none of its
+   * own.
+   */
+  fronted?: boolean;
   /**
    * Whether it is held inside the stack, behind a fence passing only what is inside its
    * own networks.
