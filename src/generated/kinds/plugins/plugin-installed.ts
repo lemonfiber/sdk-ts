@@ -6,6 +6,7 @@ import type { Contribution, PluginChange, PluginChangedCheck, PluginDeclaration,
 import type { PluginGranting, PluginPlaced, PluginRequestProof, PluginRunProof } from "./plugin-granting.js";
 import type { PluginGrant, UndoReversal } from "../../shared/action.js";
 import type { Vouch } from "../../shared/based.js";
+import type { CredentialGrantEnded } from "../../shared/credential-grant-ended.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginEvidence, PluginVerdict } from "../../shared/plugin-constraint.js";
 import type { PluginTaking } from "../../shared/plugin-shape.js";
@@ -55,6 +56,13 @@ export interface PluginInstall {
    * a change to what the stack does, and stated with the rest before it happens.
    */
   contests: WiringContest[];
+  /**
+   * Every grant the act ended, or would end: of an update, one for what the new version
+   * no longer asks or the operator declined; of either, one of any plugin whose service
+   * is gone or passed over once it is made. Each says the plugin may still hold the
+   * credential.
+   */
+  ended?: CredentialGrantEnded[];
   /**
    * Every credential of another service that would cross to the plugin, each approved
    * apart from the offer as its `approval` names it.
@@ -137,6 +145,11 @@ export interface PluginInstalled {
    * will hold.
    */
   declared?: PluginDeclaration;
+  /**
+   * Each credential of another service the operator declined to grant it, which waits
+   * on the credentials read until it is granted.
+   */
+  declined?: PluginGrant[];
   /** What it does for the operator, in its author's words. Absent alike. */
   description?: string | null;
   /**
@@ -270,6 +283,12 @@ export interface PluginProving {
 
 /** What taking a plugin off the machine came to, or would come to. */
 export interface PluginRemoval {
+  /**
+   * Every grant the removal ends, or would end: the plugin's own, and each another
+   * plugin holds of a credential of one of its services; each says the plugin may still
+   * hold the credential.
+   */
+  ended?: CredentialGrantEnded[];
   /**
    * Every service that stops when it goes, named before any of them does.
    *
@@ -437,64 +456,6 @@ export interface PluginUnfilled {
    * not say that.
    */
   filled_by: string;
-}
-
-/**
- * What updating a plugin came to, or would come to, as one account.
- *
- * **One account, because it is one operation.** An update is the version installed
- * going back and another coming on, and a report that gave those as a removal and an
- * install side by side would invite reading them as two things that might each have
- * happened. What an operator has to be able to read off this is which version the
- * machine is on, and there are exactly two answers: the new one, where
- * `install.recorded` is true, or the one it replaced, which `restored` says the state
- * of.
- */
-export interface PluginUpdate {
-  /** The version the record named before this run. */
-  from: string;
-  /**
-   * The new version's own account: what it writes, what it has to prove, what it
-   * proved and what the stack's checks made of it — the same one an install gives,
-   * because it is the same work. `recorded` is whether the update holds.
-   */
-  install: PluginInstall;
-  /**
-   * Every service of the installed version that stops, named before any of them
-   * does.
-   */
-  interrupts: string[];
-  /** The plugin this is about. */
-  plugin: string;
-  /**
-   * Each starting file whose placeholders the new version changes, as the installed
-   * version shipped it and as the new one ships it. The file on the machine is left as
-   * it is, so this is what it was seeded from set against what the new version would
-   * seed it from.
-   */
-  reshipped: PluginReshipped[];
-  /**
-   * Where the update did not hold, what putting the version it replaced back came
-   * to. Absent on a rehearsal and on an update that held.
-   */
-  restored?: PluginRestored | null;
-  /**
-   * What stopped the new version before its proofs could be asked, where something
-   * did: a write that would not land, a container that would not start, or a record
-   * that could not be written. A proof or a check that did not hold is in `install`.
-   */
-  stopped?: string | null;
-  /** The version this run installs, or would. */
-  to: string;
-  /**
-   * What putting the installed version's changes back came to, or would come to.
-   *
-   * Where the plugin's own configuration directory holds what its service wrote, it
-   * is named here as still standing, which on an update is the point: the new
-   * version is started against the same directory, and an update that took it would
-   * be a reinstall that lost everything the old one knew.
-   */
-  went_back: UndoReversal;
 }
 
 /** What the stack's own checks made of an install. */

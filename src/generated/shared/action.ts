@@ -433,13 +433,21 @@ export type MusicUnit = "album" | "artist";
  */
 export interface PluginGrant {
   /**
+   * The plugin's service whose ask a connection carries the credential for; absent on
+   * a grant a secret asks.
+   */
+  asks?: string | null;
+  /**
    * When the operator approved it, as the record stamps every change.
    * Absent on an offer's account of a grant, which nobody has approved yet.
    */
   at?: Instant | null;
   /** The setting the credential is held under, as the credentials read names it. */
   credential: string;
-  /** The capability of the plugin's own it was granted to fill. */
+  /**
+   * The capability of the plugin's own it was granted to fill, or on a grant an ask
+   * carries, the capability the plugin's service asks for.
+   */
   for: string;
   /** The service whose credential it is. */
   of: string;

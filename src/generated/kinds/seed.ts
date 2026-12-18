@@ -67,7 +67,7 @@ export interface SeedSeverityWarning {
 }
 
 /** How one connection turned out after a seed pass. */
-export type SeedState = SeedStateWired | SeedStateRestarted | SeedStateAlreadyWired | SeedStateDrifted | SeedStateKept | SeedStateStale | SeedStateConflicted | SeedStateAdopted | SeedStateUnmanaged | SeedStateWouldWire | SeedStateWouldAdopt | SeedStateTakenBack | SeedStateWouldTakeBack | SeedStateObserved | SeedStateUnmatched | SeedStateSkipped | SeedStateFailed | SeedStateRefused;
+export type SeedState = SeedStateWired | SeedStateRestarted | SeedStateAlreadyWired | SeedStateDrifted | SeedStateKept | SeedStateStale | SeedStateConflicted | SeedStateAdopted | SeedStateUnmanaged | SeedStateWouldWire | SeedStateWouldAdopt | SeedStateTakenBack | SeedStateWouldTakeBack | SeedStateObserved | SeedStateUnmatched | SeedStateNotGranted | SeedStateSkipped | SeedStateFailed | SeedStateRefused;
 
 /**
  * An operator's edit adopted as the accepted state, kept across seeds and
@@ -125,6 +125,22 @@ export interface SeedStateKept {
   /** The edited configuration, as its upstream's configuration directory names it. */
   path: string;
   state: "kept";
+}
+
+/**
+ * A third-party plugin's service asks for what another service fills, and the
+ * connection would carry that service's credential, which the operator has not
+ * granted the plugin: declined, or never asked of them because the filler came after
+ * the plugin's install or replaced the one its grant was given for.
+ *
+ * Settled, because no run changes it: the operator's grant does.
+ */
+export interface SeedStateNotGranted {
+  /** The setting the credential is held under, never its value. */
+  credential: string;
+  /** The command that grants it. */
+  cure: string;
+  state: "not-granted";
 }
 
 /**

@@ -16,6 +16,12 @@ const KIND = /^[a-z][a-z0-9_-]*$/;
 /** A route, as the core spells one: segments under `/api`, a `{name}` segment standing for one the caller fills. */
 const ROUTE = /^\/api(?:\/(?:[a-z][a-z0-9-]*|\{[a-z]+\}))+$/;
 
+/**
+ * A path the route list may carry: one under `/api` whose fixed segments may also join
+ * their words with `_`, as a path a client of another protocol asks for is spelled.
+ */
+const ROUTED = /^\/api(?:\/(?:[a-z][a-z0-9_-]*|\{[a-z]+\}))+$/;
+
 /** What every route a body is sent to begins with, which its module name leaves out. */
 const API = "/api/";
 
@@ -487,7 +493,7 @@ function* wrongWithRoute(entry, at, kinds) {
   }
   for (const field of Object.keys(entry)) if (!ROUTE_FIELDS.has(field)) yield `${where}: carries ${field}, which this generator does not read`;
   if (!METHODS.includes(entry.method)) yield `${where}: method ${JSON.stringify(entry.method)} is not one of ${METHODS.join(", ")}`;
-  if (typeof entry.path !== "string" || !ROUTE.test(entry.path)) yield `${where}: path ${JSON.stringify(entry.path)} is not one under /api`;
+  if (typeof entry.path !== "string" || !ROUTED.test(entry.path)) yield `${where}: path ${JSON.stringify(entry.path)} is not one under /api`;
   if (typeof entry.body !== "boolean") yield `${where}: body ${JSON.stringify(entry.body)} is not true or false`;
   if (!Array.isArray(entry.kinds) || !entry.kinds.every((kind) => typeof kind === "string")) {
     yield `${where}: kinds ${JSON.stringify(entry.kinds)} is not a list of kinds`;

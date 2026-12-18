@@ -2,24 +2,21 @@
 // The `credentials` envelope, and the shapes only `credentials` carries.
 // Regenerate with `npm run contract:generate`.
 
-import type { Instant } from "../shared/instant.js";
+import type { CredentialGranted } from "../shared/credential-grant-state.js";
 import type { ValueOrigin } from "../shared/value-origin.js";
 
-/**
- * A credential of another service granted to a third-party plugin, named by the setting it
- * is held under and never by its value.
- */
-export interface CredentialGranted {
-  /** When the operator approved it, where the record says. */
-  at?: Instant | null;
-  /** The setting the credential is held under, as the inventory names it. */
-  credential: string;
-  /** The capability of the plugin's own it was granted to fill. */
-  for: string;
-  /** The service whose credential it is. */
-  of: string;
-  /** The plugin it is granted to. */
-  plugin: string;
+/** What granting one credential waiting for a grant came to, or would come to. */
+export interface CredentialGiven {
+  /** The name this reading goes by, which the grant takes as its yes. */
+  agreement: string;
+  /** Whether the grant was given, rather than read or rehearsed. */
+  given: boolean;
+  /** The grant it gives. */
+  grant: CredentialGranted;
+  /** The plugin's services that read the credential, restarted once it is handed over. */
+  restarts: string[];
+  /** Why its services did not restart, where they did not. */
+  unrestarted?: string | null;
 }
 
 /**
@@ -101,8 +98,12 @@ export interface CredentialRevoked {
   ended: boolean;
   /** The grant it ends. */
   grant: CredentialGranted;
+  /** Whether the plugin may still hold the credential, which it always may. */
+  held: boolean;
   /** The plugin's services that read the credential, restarted once it is withdrawn. */
   restarts: string[];
+  /** The command that replaces the credential, taking back any copy the plugin kept. */
+  rotate: string;
   /** Why its services did not restart, where they did not. */
   unrestarted?: string | null;
 }
@@ -135,7 +136,12 @@ export interface CredentialsEnvelope {
  * against one.
  */
 export interface Inventory {
-  /** Every credential granted to a third-party plugin. */
+  /** What became of granting a credential waiting for a grant, where one was asked for. */
+  granted?: CredentialGiven | null;
+  /**
+   * Every credential granted to a third-party plugin, then every one waiting for a
+   * grant.
+   */
   grants: CredentialGranted[];
   /** Every credential, whether or not it is present. */
   held: CredentialHeld[];

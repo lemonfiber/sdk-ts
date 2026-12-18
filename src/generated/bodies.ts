@@ -16,6 +16,7 @@ export * from "./bodies/actions-cleanup-prove.js";
 export * from "./bodies/actions-companion-certificate.js";
 export * from "./bodies/actions-companion-pair.js";
 export * from "./bodies/actions-config-set.js";
+export * from "./bodies/actions-credentials-grant.js";
 export * from "./bodies/actions-credentials-revoke.js";
 export * from "./bodies/actions-cross-seed-prove.js";
 export * from "./bodies/actions-cross-seed-search.js";
