@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `announce`, `automations`, `cleanup`, `cross-seed`, `playback-stats`, `quality` and `subtitles` all carry.
+// The shapes `announce`, `automations`, `cleanup`, `cross-seed`, `metrics`, `playback-stats`, `quality` and `subtitles` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /** Whether an automation works, in the one shape every automation's read carries it. */

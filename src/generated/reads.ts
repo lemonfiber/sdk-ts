@@ -18,6 +18,7 @@ export const READS = {
   "requests": { path: "/api/requests", segments: [], parameters: [{ name: "member", repeatable: false }, { name: "defaults", repeatable: false }], kinds: ["household"] },
   "held": { path: "/api/held", segments: [], parameters: [{ name: "member", repeatable: false }, { name: "defaults", repeatable: false }, { name: "most", repeatable: false }], kinds: ["held"] },
   "held/{id}": { path: "/api/held/{id}", segments: ["id"], parameters: [{ name: "member", repeatable: false }, { name: "defaults", repeatable: false }], kinds: ["title"] },
+  "metrics/dashboards/{name}": { path: "/api/metrics/dashboards/{name}", segments: ["name"], parameters: [{ name: "range", repeatable: false }], kinds: ["metrics"] },
   "watching": { path: "/api/watching", segments: [], parameters: [{ name: "member", repeatable: false }, { name: "most", repeatable: false }], kinds: ["part-way"] },
   "channels": { path: "/api/channels", segments: [], parameters: [{ name: "member", repeatable: false }], kinds: ["channels"] },
   "guide": { path: "/api/guide", segments: [], parameters: [{ name: "member", repeatable: false }], kinds: ["guide"] },
@@ -87,6 +88,7 @@ export interface ReadQuery {
   "requests": { member?: Scalar | undefined; defaults?: Scalar | undefined };
   "held": { member?: Scalar | undefined; defaults?: Scalar | undefined; most?: Scalar | undefined };
   "held/{id}": { id: Scalar; member?: Scalar | undefined; defaults?: Scalar | undefined };
+  "metrics/dashboards/{name}": { name: Scalar; range?: Scalar | undefined };
   "watching": { member?: Scalar | undefined; most?: Scalar | undefined };
   "channels": { member?: Scalar | undefined };
   "guide": { member?: Scalar | undefined };
