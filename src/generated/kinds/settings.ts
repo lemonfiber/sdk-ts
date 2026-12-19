@@ -152,6 +152,8 @@ export interface SettingRead {
    * that holds anything then; a service's setting has its manifest's on each reader.
    */
   default?: string | null;
+  /** What it is for, where its manifest, or the core for one of its own, says. */
+  description?: string | null;
   /** The environment file's key it is held under, where it is held there. */
   environment?: string | null;
   /** Its name. */

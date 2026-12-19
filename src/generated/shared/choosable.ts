@@ -4,6 +4,8 @@
 
 /** One value a setting accepts. */
 export interface Choosable {
+  /** What choosing it means, where its manifest, or the core for one of its own, says. */
+  description?: string | null;
   /**
    * The values of other settings under which it is a choice: each setting with the
    * values it has to hold one of, and none where it always is.
