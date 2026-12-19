@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `credentials`, `plugins` and `substitution` all carry.
+// The shapes `credentials`, `plugins`, `substitution` and `undo` all carry.
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "./instant.js";

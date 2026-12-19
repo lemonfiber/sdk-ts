@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `plugins` and `substitution` both carry.
+// The shapes `plugins`, `substitution` and `undo` all carry.
 // Regenerate with `npm run contract:generate`.
 
 import type { CredentialGranted } from "./credential-grant-state.js";
