@@ -310,6 +310,8 @@ export interface ServiceFields {
   egress?: ServiceEgress | null;
   /** Its environment. */
   env?: { [key: string]: ServiceValue };
+  /** The other services of its plugin it shares the plugin's one network with. */
+  joins?: string[];
   /** Its memory ceiling. */
   mem_limit_mib?: number | null;
   /** The exporter it is scraped through, where it declares one. */
