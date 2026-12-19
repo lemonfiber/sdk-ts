@@ -31,6 +31,8 @@ export interface WantedService {
 export interface WantedSetting {
   /** The values it accepts, where it declares choices. */
   choices?: string[] | null;
+  /** What it is for, where its manifest says. */
+  description?: string | null;
   kind: "setting";
   /** The setting. */
   setting: string;

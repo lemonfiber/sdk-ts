@@ -435,6 +435,8 @@ export interface ServiceSecretOf {
 export interface ServiceSetting {
   /** What is written while the operator has recorded no value. */
   default: ServiceConstant;
+  /** What the setting is for, in the operator's words, where this reference says. */
+  description?: string | null;
   /** The values of other settings under which it is written. */
   needs?: { [key: string]: ServiceConstant[] };
   /** The values its service accepts, where it says. */
@@ -476,7 +478,20 @@ export type ServiceUserModeWritten = ServiceUserMode | ServiceIdVariables;
 export type ServiceValue = ServiceConstant | ServiceSetting | ServiceUrlOf | ServiceSecretOf;
 
 /** One value a setting accepts. */
-export type SettingChoice = ServiceConstant | SettingChoiceNeeding;
+export type SettingChoice = ServiceConstant | SettingChoiceNeeding | SettingChoiceDescribed;
+
+/**
+ * One value that says what it is for, a choice only where `needs` is met where it names
+ * any setting.
+ */
+export interface SettingChoiceDescribed {
+  /** What choosing it means, in the operator's words. */
+  description: string;
+  /** What it is a choice under; nothing where it always is. */
+  needs?: { [key: string]: ServiceConstant[] };
+  /** The value. */
+  value: ServiceConstant;
+}
 
 /**
  * Values that are choices only where the other settings `needs` names hold one of the

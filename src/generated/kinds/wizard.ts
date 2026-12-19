@@ -22,6 +22,8 @@ export interface GuardQuestionChoice {
   choices: Choosable[];
   /** What it holds where it is left unanswered. */
   default?: string | null;
+  /** What it is for, where its manifest says. */
+  description?: string | null;
   /** The setting. */
   setting: string;
 }
@@ -40,6 +42,8 @@ export interface GuardQuestionSecret {
 /** A setting's value, which only the operator holds. */
 export interface GuardQuestionValue {
   asks: "value";
+  /** What it is for, where its manifest says. */
+  description?: string | null;
   /** The values of other settings under which it is asked. */
   needs: { [key: string]: string[] };
   /** The setting. */
