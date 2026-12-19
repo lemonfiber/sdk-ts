@@ -424,6 +424,11 @@ export interface ServiceRehearsal {
 export interface ServiceSecretOf {
   /** The declared secret's name. */
   secret: string;
+  /**
+   * The URL the secret is written into, at the one `{secret}` in its user or password,
+   * where the service reads it only inside a URL.
+   */
+  within?: string | null;
 }
 
 /** An operator setting, with what is written while none is recorded. */

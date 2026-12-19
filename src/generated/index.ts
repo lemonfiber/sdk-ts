@@ -1,6 +1,6 @@
 // Generated from the lemonfiber contract. Do not edit.
 // The lemonfiber contract's types.
-// Source: 1b3784f00c955c8ad37266c256bdc5f8e6782485  ·  api_version 1
+// Source: 26970550117077e0d21413630e3f8318c52ef45a  ·  api_version 1
 // Regenerate with `npm run contract:generate`.
 
 export * from "./actions.js";
