@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { CredentialGranted } from "../shared/credential-grant-state.js";
+import type { Propagation } from "../shared/credential-reach.js";
 import type { ValueOrigin } from "../shared/value-origin.js";
 
 /** What granting one credential waiting for a grant came to, or would come to. */
@@ -58,36 +59,6 @@ export interface CredentialHeld {
   setting: string;
   /** Where it stands. */
   state: CredentialState;
-}
-
-/** How far a rotation reached one consumer. */
-export type CredentialReach = CredentialReachUpdated | CredentialReachPending | CredentialReachFailed;
-
-/**
- * It could not be updated. Named rather than dropped, because a consumer left
- * holding the old value is the failure this list exists to surface.
- */
-export interface CredentialReachFailed {
-  /** Why it could not be. */
-  detail: string;
-  reach: "failed";
-}
-
-/**
- * It will hold the replacement once one more thing happens, and that thing is
- * named. A consumer reading the value out of a container's environment has it
- * fixed at the moment the container was created, so recording a new one is
- * only half of reaching it.
- */
-export interface CredentialReachPending {
-  /** What still has to happen, written as the command that does it. */
-  detail: string;
-  reach: "pending";
-}
-
-/** It now holds the replacement. */
-export interface CredentialReachUpdated {
-  reach: "updated";
 }
 
 /** What revoking one grant came to, or would come to. */
@@ -164,14 +135,6 @@ export interface Inventory {
 
 /** Who produced a credential, which decides what can be done about it. */
 export type Origin = "operator" | "service" | "lemonfiber";
-
-/** One consumer, and how far the rotation reached it. */
-export interface Propagation {
-  /** What authenticates with the credential. */
-  consumer: string;
-  /** How far the rotation reached it. */
-  reach: CredentialReach;
-}
 
 /**
  * The honest account of what the credential store protects against.
