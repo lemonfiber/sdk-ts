@@ -512,4 +512,9 @@ export interface Vpn {
   exit_ip: string;
   /** The port the provider forwards, where forwarding is on. */
   forwarded_port?: number | null;
+  /**
+   * Why the egress guard could not be asked whether its tunnel is up, where it could
+   * not: the exit above was then read without its answer.
+   */
+  guard_unasked?: string | null;
 }
