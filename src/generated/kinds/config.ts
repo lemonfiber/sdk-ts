@@ -2,6 +2,7 @@
 // The `config` envelope, and the shapes only `config` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Propagation } from "../shared/credential-reach.js";
 import type { SettingReport, Validation } from "../shared/setting-report.js";
 import type { Stance } from "../shared/stance.js";
 
@@ -58,6 +59,11 @@ export interface ConfigReport {
    * Absent for a read, and for a change to a setting nobody catalogued a cost for.
    */
   consequence?: string | null;
+  /**
+   * Every consumer of the credential a landed change replaced, and how far the change
+   * reached it. Empty where the change replaced no credential that is handed on.
+   */
+  consumers?: Propagation[];
   /**
    * Every answer setup writes, in the catalogue's order, whether or not anything holds
    * it. Never a value: a value is read where it is held, withheld there as it is.

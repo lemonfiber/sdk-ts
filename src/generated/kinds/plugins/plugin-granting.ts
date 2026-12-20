@@ -258,6 +258,17 @@ export interface ServiceCertificate {
   names: string[];
 }
 
+/**
+ * The command the engine runs inside a service's container to say it is up, and how
+ * long a failing run does not count against it once it starts.
+ */
+export interface ServiceChecked {
+  /** The program inside its image, then each argument, each a literal. */
+  command: string[];
+  /** How long, in seconds, a failing run does not count against it once it starts. */
+  start_s: number;
+}
+
 /** The hosts outside the machine a service reaches, and the only ones. */
 export interface ServiceEgress {
   /** The hosts it reaches whenever it runs. */
@@ -297,6 +308,8 @@ export interface ServiceFields {
   args?: string[];
   /** The certificate lemonfiber makes for it, where it declares one. */
   certificate?: ServiceCertificate | null;
+  /** The command the engine runs inside it to say it is up, where its health is one. */
+  checked?: ServiceChecked | null;
   /** Whether its configuration directory is read-only. */
   config_ro?: boolean;
   /** The name its container knows itself by, where it declares one. */
