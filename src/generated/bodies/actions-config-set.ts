@@ -10,7 +10,10 @@ export interface ActionsConfigSetBody {
   dry_run?: boolean;
   /** The configuration key to change. */
   key?: string | null;
-  /** What to change the key to, written as exactly itself. */
+  /**
+   * What to change the key to, or the value a secret is entered with, written as
+   * exactly itself and never where it is debugged.
+   */
   value?: string | null;
   /** Whether anything still downloading is let finish before the stop. */
   wait?: boolean;
