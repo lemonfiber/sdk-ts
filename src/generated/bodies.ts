@@ -67,6 +67,7 @@ export * from "./bodies/actions-run.js";
 export * from "./bodies/actions-search.js";
 export * from "./bodies/actions-seed.js";
 export * from "./bodies/actions-settings-clear.js";
+export * from "./bodies/actions-settings-secret.js";
 export * from "./bodies/actions-settings-set.js";
 export * from "./bodies/actions-space.js";
 export * from "./bodies/actions-spoke.js";

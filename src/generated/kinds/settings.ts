@@ -54,6 +54,22 @@ export interface ReaderDefault {
   variable: string;
 }
 
+/** A secret the operator entered for a service waiting for it, never with its value. */
+export interface SecretEntered {
+  /** Whether a value is held now: false only on a rehearsal, which keeps nothing. */
+  held: boolean;
+  /** Every running service that reads it, restarted to read it. */
+  restarts: string[];
+  /** The secret, as the settings read names it. */
+  secret: string;
+  /** Every service held back that it starts, having given the last thing it waited for. */
+  starts: string[];
+  /** Why the services it restarts or starts were not, where they were not. */
+  unrestarted?: string | null;
+  /** Whose it is. */
+  whose: Owner;
+}
+
 /** Where a secret's value came from. */
 export type SecretFrom = "operator" | "recipe" | "granted" | "minted";
 
@@ -179,6 +195,11 @@ export interface SettingsEnvelope {
 export interface SettingsReport {
   /** The change asked for, where one was. */
   change?: SettingChange | null;
+  /**
+   * The secret the operator entered, where this answers one entered, never with its
+   * value.
+   */
+  entered?: SecretEntered | null;
   /**
    * Each of lemonfiber's own guards this act moved onto its plugin after its own
    * change, or on a reading would move, for good and with no yes of its own; one it
