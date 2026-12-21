@@ -2,7 +2,8 @@
 // The `plugin-claims` envelope, and the shapes only `plugin-claims` carries.
 // Regenerate with `npm run contract:generate`.
 
-import type { PluginEvidence, PluginVerdict } from "../shared/plugin-constraint.js";
+import type { PluginVerdict } from "../shared/plugin-constraint.js";
+import type { PluginEvidence } from "../shared/plugin-evidence.js";
 import type { Violation } from "../shared/violation.js";
 
 /** One assertion that is not a probe, and what its recording came to. */

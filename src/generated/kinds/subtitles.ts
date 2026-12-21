@@ -111,8 +111,8 @@ export interface SubtitleProviderStateUnavailableUnavailable {
 export interface SubtitledItem {
   /** The one episode of it meant, from minor 2; none for the whole title. */
   episode?: EpisodeNumbers | null;
-  /** The curator's own id for it. */
-  id: number;
+  /** The curator's own id for it, as text from minor 3. */
+  id: string | number;
   /** The kind of video it is filed as. */
   which: MediaKind;
 }

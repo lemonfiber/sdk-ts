@@ -154,6 +154,11 @@ export interface TraceReport {
   stages: TraceStage[];
   /** Why it stopped, where it plainly has — or absent where it is progressing or done. */
   stall?: string | null;
+  /**
+   * Each curator, by its name, whose library could not be read, so the item could not
+   * be traced through it: an item none of the others holds may still be one of these.
+   */
+  untraced?: string[];
 }
 
 /**
