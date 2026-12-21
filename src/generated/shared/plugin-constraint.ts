@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `plugin-claims` and `plugins` both carry.
+// The shapes `plugin-claims`, `plugins` and `settings` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /**
@@ -11,20 +11,6 @@
  * that fails there.
  */
 export type PluginConstraint = "status" | "json" | "json_has_keys" | "json_types" | "json_at_least" | "json_array_min" | "json_is_absent" | "content_type" | "body_starts_with" | "exit" | "stdout_starts_with";
-
-/**
- * What the verdicts in a report were reached against.
- *
- * One value, because one is all this build can produce: nothing here asks a service
- * anything. It is a field rather than a sentence for the reason a verdict is one — a
- * reader handed `demonstrated` has nothing else in the document to tell a recording
- * that answered from a service that did, and the weaker of those two claims must not
- * be readable as the stronger. The prose says it on the page; this says it to
- * whatever consumes the report: an author's own CI, a catalogue, anything counting
- * passes. Naming the axis now is what made the second kind of evidence a change the
- * compiler walked somebody through rather than one they had to remember.
- */
-export type PluginEvidence = "recordings" | "service";
 
 /** One recording an assertion fails on as its manifest declares. */
 export interface PluginFailingAsDeclared {

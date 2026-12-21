@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Choosable } from "../shared/choosable.js";
+import type { PluginProving } from "../shared/plugin-proving.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
@@ -58,14 +59,31 @@ export interface ReaderDefault {
 export interface SecretEntered {
   /** Whether a value is held now: false only on a rehearsal, which keeps nothing. */
   held: boolean;
+  /** Each proof owed a service it starts, with what asking it came to. */
+  proved: PluginProving[];
   /** Every running service that reads it, restarted to read it. */
   restarts: string[];
   /** The secret, as the settings read names it. */
   secret: string;
   /** Every service held back that it starts, having given the last thing it waited for. */
   starts: string[];
+  /**
+   * Every service it started that was stopped again because a proof owed it did not
+   * hold.
+   */
+  stopped: string[];
+  /**
+   * Why the proofs owed the services it started could not be asked, or what they came to
+   * could not be kept, where it could not.
+   */
+  unasked?: string | null;
   /** Why the services it restarts or starts were not, where they were not. */
   unrestarted?: string | null;
+  /**
+   * Every service it started that a proof owed it did not hold for and that could not
+   * be stopped again, each with why.
+   */
+  unstopped: Unstopped[];
   /** Whose it is. */
   whose: Owner;
 }
@@ -93,6 +111,8 @@ export interface SettingChange {
   agreement: string;
   /** Whether it was written. */
   applied: boolean;
+  /** Each proof owed a service it starts, with what asking it came to. */
+  proved: PluginProving[];
   /** Every service whose entry the change regenerates. */
   regenerates: string[];
   /** Every running service the change restarts. */
@@ -104,8 +124,23 @@ export interface SettingChange {
    * waited for.
    */
   starts: string[];
+  /**
+   * Every service it started that was stopped again because a proof owed it did not
+   * hold.
+   */
+  stopped: string[];
+  /**
+   * Why the proofs owed the services it started could not be asked, or what they came to
+   * could not be kept, where it could not.
+   */
+  unasked?: string | null;
   /** Why the services it restarts were not restarted, where they were not. */
   unrestarted?: string | null;
+  /**
+   * Every service it started that a proof owed it did not hold for and that could not
+   * be stopped again, each with why.
+   */
+  unstopped: Unstopped[];
   /** The services held back once the change is made, each with what it waits for. */
   waiting: Waiting[];
 }
@@ -222,4 +257,15 @@ export interface SettingsReport {
    * with what it waits for, as status names them.
    */
   waiting: Waiting[];
+}
+
+/**
+ * A service an act started that a proof owed it did not hold for, left running because it
+ * could not be stopped again.
+ */
+export interface Unstopped {
+  /** Why it could not be stopped. */
+  because: string;
+  /** The service. */
+  service: string;
 }

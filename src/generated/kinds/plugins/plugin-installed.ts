@@ -8,7 +8,8 @@ import type { PluginGrant, UndoReversal } from "../../shared/action.js";
 import type { Vouch } from "../../shared/based.js";
 import type { CredentialGrantEnded } from "../../shared/credential-grant-ended.js";
 import type { Instant } from "../../shared/instant.js";
-import type { PluginEvidence, PluginVerdict } from "../../shared/plugin-constraint.js";
+import type { PluginEvidence } from "../../shared/plugin-evidence.js";
+import type { PluginProving } from "../../shared/plugin-proving.js";
 import type { PluginTaking } from "../../shared/plugin-shape.js";
 import type { Wired } from "../../shared/reaches.js";
 import type { Waiting } from "../../shared/waiting.js";
@@ -192,6 +193,12 @@ export interface PluginInstalled {
    * a name is the author's, and one made up here would be lemonfiber's.
    */
   name?: string | null;
+  /**
+   * Each of its proofs, by its id, asked of a service held back until the operator gives
+   * what it needs when it was installed or updated: asked by the act that gives the last
+   * of that and starts it, and owed until one asks it and it holds.
+   */
+  owed?: string[];
   /** The plugin's id: the name it is installed and journalled under. */
   plugin: string;
   /**
@@ -248,36 +255,6 @@ export interface PluginNonconforming {
   /** The plugin whose adapter answered. */
   plugin: string;
   /** What was outside the contract. */
-  why: string;
-}
-
-/** One proof that has to hold before a plugin is reported installed. */
-export interface PluginProving {
-  /** What it asks, as the method and the path it is asked at. */
-  asks: string;
-  /**
-   * What asking it came to, or nothing where it was not asked.
-   *
-   * Absent on a rehearsal, which asks nothing. That is a different fact from a
-   * proof that was asked and established nothing, and the two must not read alike:
-   * one is an account of what would happen, the other is a service that did not
-   * answer.
-   */
-  came_to?: PluginVerdict | null;
-  /** What it establishes, in one line. */
-  establishes: string;
-  /**
-   * Which of the plugin's services it asks, where the manifest settles that.
-   *
-   * Nothing where it does not, which is a manifest the reader has already refused
-   * — carried as an absence rather than as a guess, so that a report built from a
-   * manifest nobody held to the reader says *this was not settled* instead of
-   * naming whichever service came first.
-   */
-  of?: string | null;
-  /** The proof's id, which its verdict is reported against. */
-  proof: string;
-  /** Why it is worth asserting. */
   why: string;
 }
 
@@ -456,6 +433,64 @@ export interface PluginUnfilled {
    * not say that.
    */
   filled_by: string;
+}
+
+/**
+ * What updating a plugin came to, or would come to, as one account.
+ *
+ * **One account, because it is one operation.** An update is the version installed
+ * going back and another coming on, and a report that gave those as a removal and an
+ * install side by side would invite reading them as two things that might each have
+ * happened. What an operator has to be able to read off this is which version the
+ * machine is on, and there are exactly two answers: the new one, where
+ * `install.recorded` is true, or the one it replaced, which `restored` says the state
+ * of.
+ */
+export interface PluginUpdate {
+  /** The version the record named before this run. */
+  from: string;
+  /**
+   * The new version's own account: what it writes, what it has to prove, what it
+   * proved and what the stack's checks made of it — the same one an install gives,
+   * because it is the same work. `recorded` is whether the update holds.
+   */
+  install: PluginInstall;
+  /**
+   * Every service of the installed version that stops, named before any of them
+   * does.
+   */
+  interrupts: string[];
+  /** The plugin this is about. */
+  plugin: string;
+  /**
+   * Each starting file whose placeholders the new version changes, as the installed
+   * version shipped it and as the new one ships it. The file on the machine is left as
+   * it is, so this is what it was seeded from set against what the new version would
+   * seed it from.
+   */
+  reshipped: PluginReshipped[];
+  /**
+   * Where the update did not hold, what putting the version it replaced back came
+   * to. Absent on a rehearsal and on an update that held.
+   */
+  restored?: PluginRestored | null;
+  /**
+   * What stopped the new version before its proofs could be asked, where something
+   * did: a write that would not land, a container that would not start, or a record
+   * that could not be written. A proof or a check that did not hold is in `install`.
+   */
+  stopped?: string | null;
+  /** The version this run installs, or would. */
+  to: string;
+  /**
+   * What putting the installed version's changes back came to, or would come to.
+   *
+   * Where the plugin's own configuration directory holds what its service wrote, it
+   * is named here as still standing, which on an update is the point: the new
+   * version is started against the same directory, and an update that took it would
+   * be a reinstall that lost everything the old one knew.
+   */
+  went_back: UndoReversal;
 }
 
 /** What the stack's own checks made of an install. */

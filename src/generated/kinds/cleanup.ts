@@ -2,6 +2,7 @@
 // The `cleanup` envelope, and the shapes only `cleanup` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { CuratorId } from "../shared/curator-id.js";
 import type { EpisodeNumbers } from "../shared/episode-numbers.js";
 import type { Instant } from "../shared/instant.js";
 import type { MediaKind } from "../shared/media-kind.js";
@@ -66,7 +67,7 @@ export interface CleanupEvidence {
 /** One file a candidate removes. */
 export interface CleanupFile {
   /** The curator's id for it. */
-  id: number;
+  id: CuratorId;
   /** Where it is, as the curator holds it. */
   path: string;
   /** How large it is, in bytes. */
@@ -127,7 +128,7 @@ export interface CleanupTitle {
   /** The curator filing it, by its service id. */
   curator: string;
   /** The curator's id for it. */
-  id: number;
+  id: CuratorId;
   /** The kind of media it is. */
   kind: MediaKind;
   /** What it is called, as the curator holds it. */

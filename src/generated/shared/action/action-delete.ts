@@ -2,6 +2,7 @@
 // Some of the shapes `plugins` and `undo` both carry; `shared/action` gathers them all.
 // Regenerate with `npm run contract:generate`.
 
+import type { CuratorId } from "../curator-id.js";
 import type { Instant } from "../instant.js";
 
 /**
@@ -134,7 +135,7 @@ export interface ActionRegrab {
   /** The release's fingerprint. */
   release: string;
   /** The curator's id for the title. */
-  title: number;
+  title: CuratorId;
 }
 
 /** Give a grant back to a plugin, or end one it was given. */
