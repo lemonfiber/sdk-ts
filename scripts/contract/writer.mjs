@@ -2,8 +2,9 @@
  * Turns the artefact's schemas into TypeScript declarations, each held by the
  * kinds and the routes' bodies that carry it.
  */
-import { ANNOTATIONS, bodyName, byCodePoint, isRecord, rootOf } from "./artefact.mjs";
+import { ANNOTATIONS, SECRET, bodyName, byCodePoint, isRecord, rootOf } from "./artefact.mjs";
 import { refuse } from "./refused.mjs";
+import { marksIn } from "./secrets.mjs";
 import { comment, literal, pascal, property } from "./spelling.mjs";
 
 /** Keywords that narrow a value without changing the TypeScript type it is. */
@@ -92,6 +93,9 @@ const OWNED = new Map([
   ["BodyOf", "the body each route takes"],
   ["Route", "one route the web API serves"],
   ["ROUTES", "every route the web API serves"],
+  ["SecretReach", "where a value may hold one the contract marks secret"],
+  ["Secrets", "where every kind, body and shape holds a value the contract marks secret"],
+  ["SECRETS", "every value the contract marks secret, by where it is held"],
 ]);
 
 /** A string literal inside an annotation, which names a value rather than a type. */
@@ -170,8 +174,14 @@ export class Writer {
   #shared = new Map();
   /** The definitions being written, innermost last. */
   #within = [];
+  /** Where each value being annotated may hold a secret, innermost last. */
+  #reaching = [];
   owned = new Map(OWNED);
   shapes = new Map();
+  /** Where each declaration written may hold a value the contract marks secret, by its name. */
+  secrets = new Map();
+  /** Every schema whose mark was read, as the artefact holds it. */
+  marksRead = new Set();
   kind = "";
   definitions = {};
 
@@ -184,6 +194,25 @@ export class Writer {
     return this.#within.length > 0
       ? this.#users.get(this.#within.at(-1))
       : new Set([this.kind]);
+  }
+
+  /** Notes that the value being annotated may be `one`. */
+  #reach(one) {
+    this.#reaching.at(-1)?.push(one);
+  }
+
+  /** What `write` annotates, and where the value it annotates may hold a secret. */
+  #gathering(write) {
+    this.#reaching.push([]);
+    const annotation = write();
+    return { annotation, reaches: this.#reaching.pop() };
+  }
+
+  /** Where an object holds a secret: each field marked secret, or reaching one. */
+  #holding(name, fields) {
+    const held = fields.filter((field) => field.secret || field.reaches.length > 0);
+    const reaches = held.length === 0 ? [] : [{ fields: Object.fromEntries(held.map((field) => [field.key, field.secret || field.reaches])) }];
+    this.secrets.set(name, reaches);
   }
 
   /** Records one declaration, refusing a name something else holds. */
@@ -219,6 +248,7 @@ export class Writer {
             "shapes, and one name would have to describe both.",
         );
       }
+      for (const [, marked] of marksIn(schema)) this.marksRead.add(marked);
       return name;
     }
     this.#shared.set(name, { kind: this.kind, canonical });
@@ -235,7 +265,8 @@ export class Writer {
       this.#interface(name, node, origin);
       return;
     }
-    const annotation = this.#annotation(node, name, origin);
+    const { annotation, reaches } = this.#gathering(() => this.#annotation(node, name, origin));
+    this.secrets.set(name, reaches);
     const lines = typeof node.description === "string" ? comment(node.description, "") : [];
     lines.push(`export type ${name} = ${annotation};`);
     this.#claim(name, origin, lines, [annotation]);
@@ -246,6 +277,9 @@ export class Writer {
     if (!isRecord(schema)) {
       refuse(`${origin} is ${JSON.stringify(schema)}, which is not a schema this generator reads.`);
     }
+    if (Object.hasOwn(schema, SECRET)) {
+      refuse(`${origin} carries ${SECRET}, which is read only on a property of an object an envelope or a body carries.`);
+    }
     const unread = Object.keys(schema)
       .filter((key) => !UNDERSTOOD.has(key))
       .toSorted(byCodePoint);
@@ -255,9 +289,19 @@ export class Writer {
     return joined(schema, origin);
   }
 
+  /** A property's schema, and whether it is marked secret, refusing a mark that is not true or false. */
+  #property(schema, origin) {
+    if (!isRecord(schema) || !Object.hasOwn(schema, SECRET)) return { node: this.#node(schema, origin), secret: false };
+    const { [SECRET]: mark, ...rest } = schema;
+    if (typeof mark !== "boolean") refuse(`${origin} marks a secret with ${JSON.stringify(mark)}, which is not true or false.`);
+    this.marksRead.add(schema);
+    return { node: this.#node(rest, origin), secret: mark };
+  }
+
   /** Writes an object schema as an interface. */
   #interface(name, node, origin) {
     const fields = this.#fieldsOf(name, node, origin);
+    this.#holding(name, fields);
     const description = typeof node.description === "string" ? node.description : undefined;
     this.#claim(
       name,
@@ -274,12 +318,15 @@ export class Writer {
       .toSorted(byCodePoint)
       .map((key) => {
         const where = `${origin} property \`${key}\``;
-        const prop = this.#node(node.properties[key], where);
+        const { node: prop, secret } = this.#property(node.properties[key], where);
+        const { annotation, reaches } = this.#gathering(() => this.#annotation(prop, name + pascal(key), where));
         return {
           key,
-          annotation: this.#annotation(prop, name + pascal(key), where),
+          annotation,
           needed: required.has(key),
           description: typeof prop.description === "string" ? prop.description : undefined,
+          secret,
+          reaches,
         };
       });
   }
@@ -292,7 +339,9 @@ export class Writer {
       if (!Object.hasOwn(this.definitions, matched[1])) {
         refuse(`${origin} refers to ${node.$ref}, which \`${this.kind}\` does not define.`);
       }
-      return this.definition(matched[1]);
+      const defined = this.definition(matched[1]);
+      this.#reach(defined);
+      return defined;
     }
     if ("const" in node) return literal(node.const);
     if ("enum" in node) return node.enum.map((value) => literal(value)).join(" | ");
@@ -310,24 +359,32 @@ export class Writer {
   #oneType(one, node, name, origin) {
     if (PRIMITIVES.has(one)) return PRIMITIVES.get(one);
     if (one === "array") {
-      if (node.prefixItems !== undefined) return this.#tuple(node, name, origin);
+      if (node.prefixItems !== undefined) return this.#each(() => this.#tuple(node, name, origin));
       if (node.items === undefined) refuse(`${origin} is an array that says nothing of its items.`);
       const where = `${origin} items`;
-      return asItems(this.#annotation(this.#node(node.items, where), `${name}Item`, where));
+      return asItems(this.#each(() => this.#annotation(this.#node(node.items, where), `${name}Item`, where)));
     }
     if (one === "object") {
       if ("properties" in node) {
         this.#interface(name, node, origin);
+        this.#reach(name);
         return name;
       }
       if (isRecord(node.additionalProperties)) {
         const where = `${origin} values`;
-        const value = this.#annotation(this.#node(node.additionalProperties, where), `${name}Value`, where);
+        const value = this.#each(() => this.#annotation(this.#node(node.additionalProperties, where), `${name}Value`, where));
         return `{ [key: string]: ${value} }`;
       }
       refuse(`${origin} is an object that says nothing of its fields.`);
     }
     return refuse(`${origin} is of type ${JSON.stringify(one)}, which this generator does not read.`);
+  }
+
+  /** What `write` annotates as each item or value a list or a map holds, noting where any of them may hold a secret. */
+  #each(write) {
+    const { annotation, reaches } = this.#gathering(write);
+    if (reaches.length > 0) this.#reach({ each: reaches });
+    return annotation;
   }
 
   /**
@@ -389,19 +446,16 @@ export class Writer {
     }
     const fields = Object.keys(properties)
       .toSorted(byCodePoint)
-      .map((key) => ({
-        key,
-        annotation:
+      .map((key) => {
+        const where = `${origin} property \`${key}\``;
+        const { annotation, reaches } = this.#gathering(() =>
           key === "kind"
             ? JSON.stringify(this.kind)
-            : this.#annotation(
-                this.#node(properties[key], `${origin} property \`${key}\``),
-                pascal(this.kind) + pascal(key),
-                `${origin} property \`${key}\``,
-              ),
-        needed: required.has(key),
-        description: undefined,
-      }));
+            : this.#annotation(this.#node(properties[key], where), pascal(this.kind) + pascal(key), where),
+        );
+        return { key, annotation, needed: required.has(key), description: undefined, secret: false, reaches };
+      });
+    this.#holding(name, fields);
     this.shapes.set(name, {
       name,
       origin,

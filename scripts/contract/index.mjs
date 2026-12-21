@@ -41,6 +41,7 @@ import {
   routesModule,
   refusalsModule,
 } from "./tables.mjs";
+import { everyMarkRead, secretsModule } from "./secrets.mjs";
 import { readArtefact } from "./vendored.mjs";
 import { Writer } from "./writer.mjs";
 
@@ -58,9 +59,10 @@ Each kind's envelope and the types only it carries are one module under
 \`kinds/\`, each route's body and the types only it carries one module under
 \`bodies/\`, the types several kinds or bodies carry are one module per set of
 them under \`shared/\`, and \`envelope.ts\`, \`reads.ts\`, \`body-routes.ts\`,
-\`actions.ts\`, \`refusals.ts\`, \`key-callable.ts\` and \`household-words.ts\` hold the
-kinds, the reads, the routes that take a body, the actions, the refusal codes, the
-actions an integration key may call and what a member's surface may not show. No module holds more lines than the guards allow a source file; one that
+\`actions.ts\`, \`refusals.ts\`, \`key-callable.ts\`, \`household-words.ts\` and
+\`secrets.ts\` hold the kinds, the reads, the routes that take a body, the actions,
+the refusal codes, the actions an integration key may call, what a member's surface
+may not show and where every value the contract marks secret is held. No module holds more lines than the guards allow a source file; one that
 would is written as parts beside it. \`index.ts\` hands on every name.
 `;
 export { OUT } from "./modules.mjs";
@@ -95,11 +97,12 @@ export function generate(artefact, stamp, { cap = LINE_CAP } = {}) {
     writer.envelope(kinds[kind]);
   }
   for (const route of Object.keys(bodies).toSorted(byCodePoint)) writer.body(route, bodies[route]);
+  everyMarkRead(artefact, writer.marksRead);
   const layout = new Layout(writer.shapes, cap);
   const modules = layout.modules();
   const groups = [...layout.groups.values()].map((group) => group.path);
   const under = (top) => groups.filter((path) => path[0] === top[0]).toSorted((a, b) => byCodePoint(a.join("/"), b.join("/")));
-  const members = [["actions"], ["body-routes"], ["envelope"], ["household-words"], ["key-callable"], KINDS_MODULE, ["reads"], ["refusals"], ["routes"]];
+  const members = [["actions"], ["body-routes"], ["envelope"], ["household-words"], ["key-callable"], KINDS_MODULE, ["reads"], ["refusals"], ["routes"], ["secrets"]];
   modules.push(
     actionsModule(actions, (name) => layout.whereIs(name)),
     bodyRoutesModule(bodies, (name) => layout.whereIs(name)),
@@ -109,6 +112,7 @@ export function generate(artefact, stamp, { cap = LINE_CAP } = {}) {
     readsModule(reads),
     routesModule(routes),
     refusalsModule(refusals),
+    secretsModule(writer.secrets, names, Object.keys(bodies).toSorted(byCodePoint)),
     index(KINDS_MODULE, "Every kind's envelope, and the shapes only that kind carries.", under(KINDS_MODULE)),
   );
   if (under(SHARED_MODULE).length > 0) {

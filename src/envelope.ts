@@ -3,9 +3,11 @@ The wire shape every reply carries.
 
 Spec: 20-architecture/contracts/web-api.md
 */
+import { withoutSecretsPrinted } from "./concealed.js";
 import {
   CONTRACT_API_VERSION,
   isKnownKind,
+  SECRETS,
   type ByKind,
   type Envelope,
   type Kind,
@@ -47,7 +49,8 @@ Reads an envelope, refusing any wire version this package cannot speak for
 and any kind it does not know.
 
 The kind names the payload; the payload itself is not checked against the
-shape the contract gives it.
+shape the contract gives it. Where that shape holds a value the contract marks
+secret, what is handed back is a copy that Node's inspector prints without it.
 */
 export function readEnvelope(value: unknown): Reading<Envelope> {
   if (!isShaped(value)) return { ok: false, problem: malformed() };
@@ -55,7 +58,8 @@ export function readEnvelope(value: unknown): Reading<Envelope> {
     return { ok: false, problem: wrongVersion(API_VERSION, value.api_version) };
   }
   if (!isKnownKind(value.kind)) return { ok: false, problem: unrecognised(value.kind) };
-  return { ok: true, value: value as Envelope };
+  const reaches = SECRETS.kinds[value.kind] ?? [];
+  return { ok: true, value: withoutSecretsPrinted(value, reaches) as Envelope };
 }
 
 /**
