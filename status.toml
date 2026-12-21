@@ -59,4 +59,5 @@ requirement = [
   { id = "ARCH-R503", state = "done", evidence = ["src/push-endpoints.ts::key:", "src/doors.test.ts::reads the key every wake is signed with, as a browser subscribes with it"] },
   { id = "ARCH-R506", state = "done", evidence = ["src/push-endpoints.ts::wake:", "src/doors.test.ts::reads what one wake was sent to say, its id sent as one path segment"] },
   { id = "ARCH-R519", state = "done", evidence = ["src/browser-keys.ts::importMetadata", "src/doors.test.ts::is read by the authenticator metadata imported as it was downloaded, with the password"] },
+  { id = "ARCH-R962", state = "done", evidence = ["scripts/contract/secrets.mjs", "src/generated/secrets.ts", "src/concealed.ts", "scripts/contract/secrets.test.mjs::is written for each kind, body and action holding one, and for no other", "scripts/contract/secrets.test.mjs::refuses it on %s, naming where", "src/concealed.test.ts::is printed without it, wherever in the answer the printing starts", "src/concealed.test.ts::prints a body without what the contract marks secret in it, and sends it whole"] },
 ]

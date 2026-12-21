@@ -10,6 +10,9 @@ export const SPOKEN = 1;
 /** Keywords that describe a schema without constraining what it matches. */
 export const ANNOTATIONS = new Set(["description", "title", "default", "examples", "$comment"]);
 
+/** The keyword marking an object's property as holding a secret, which no debug output may show. */
+export const SECRET = "x-lemonfiber-secret";
+
 /** A kind, as the core spells one: `front-door`. */
 const KIND = /^[a-z][a-z0-9_-]*$/;
 
@@ -67,7 +70,7 @@ function* besideAReference(node, path) {
   }
   if (!isRecord(node)) return;
   const named = Object.keys(node);
-  const constraints = named.filter((key) => key !== "$ref" && !ANNOTATIONS.has(key));
+  const constraints = named.filter((key) => key !== "$ref" && key !== SECRET && !ANNOTATIONS.has(key));
   if (named.includes("$ref") && constraints.length > 0) yield `${path} (${constraints.join(", ")})`;
   for (const [key, value] of Object.entries(node)) yield* besideAReference(value, `${path}/${key}`);
 }

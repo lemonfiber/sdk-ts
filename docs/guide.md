@@ -113,6 +113,40 @@ share, is exported from `@lemonfiber/sdk-ts/contract`:
 import type { StatusReport } from "@lemonfiber/sdk-ts/contract";
 ```
 
+## Secrets in what is printed
+
+The contract marks each value that is a secret, such as a session's token or a
+key. An answer holding one is an ordinary object: the value is read, copied and
+written by `JSON.stringify` as any other. Printed by Node, with `console.log` or
+in a crash report, it shows `[secret]` in the value's place.
+
+A body you build is yours, so ask for the same with `concealed`, naming the
+route it is for. It returns a copy to print, and the copy is sent as the body
+would be:
+
+```ts
+import { concealed } from "@lemonfiber/sdk-ts";
+
+const minting = concealed("/api/keys", {
+  name: "home",
+  scope: "read",
+  purpose: "home-assistant",
+  password,
+});
+console.log(minting); // password: '[secret]'
+await client.mint(minting);
+```
+
+This covers Node's own printing of the object, and nothing else:
+
+- a browser's console lists the object as it is, secrets included;
+- so do `console.dir` and `console.table`, and any logger that writes `JSON.stringify`
+  of it;
+- a secret taken out of its object, and a copy spread from it, are printed whole.
+
+`SECRETS`, exported from `@lemonfiber/sdk-ts/contract`, says where each kind and
+each body holds a marked value.
+
 ## Files
 
 A support bundle is a file, so it arrives as a `Blob` with the content type

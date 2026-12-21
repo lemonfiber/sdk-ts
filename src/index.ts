@@ -1,4 +1,5 @@
 export { address, type Address } from "./address.js";
+export { concealed } from "./concealed.js";
 export { TOKEN_HEADER } from "./credential.js";
 export { DEFAULT_TIMEOUT_MS, type Asking } from "./deadline.js";
 export {
