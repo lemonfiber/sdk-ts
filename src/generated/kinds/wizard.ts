@@ -212,4 +212,4 @@ export interface WizardReport {
  * here yet: they arrive with the features they drive, and this machine covers
  * the read-only phase that precedes them.
  */
-export type WizardStep = "welcome" | "preflight" | "prerequisites" | "protocols" | "vpn" | "data-location" | "credentials" | "provider" | "service-user" | "library" | "household" | "notifications" | "autostart" | "review";
+export type WizardStep = "welcome" | "preflight" | "prerequisites" | "protocols" | "vpn" | "data-location" | "credentials" | "indexer-protocol" | "provider" | "service-user" | "library" | "household" | "notifications" | "autostart" | "review";

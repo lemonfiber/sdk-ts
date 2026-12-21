@@ -115,7 +115,7 @@ export interface CoveredReport {
 }
 
 /** The setting an answer setup writes is held in. */
-export type DecisionKey = "DATA_ROOT" | "MEDIA_SERVER_MODE" | "LEMONFIBER_USENET" | "LEMONFIBER_TORRENT" | "LEMONFIBER_VPN" | "PUID" | "PGID" | "VPN_PROVIDER" | "INDEXER_URL" | "INDEXER_APIKEY" | "USENET_HOST" | "USENET_PORT" | "USENET_USER" | "USENET_PASS" | "USENET_TLS" | "LEMONFIBER_FRONT_DOOR" | "TZ" | "LEMONFIBER_LOCALE";
+export type DecisionKey = "DATA_ROOT" | "MEDIA_SERVER_MODE" | "LEMONFIBER_USENET" | "LEMONFIBER_TORRENT" | "LEMONFIBER_VPN" | "PUID" | "PGID" | "VPN_PROVIDER" | "INDEXER_URL" | "INDEXER_APIKEY" | "INDEXER_PROTOCOL" | "USENET_HOST" | "USENET_PORT" | "USENET_USER" | "USENET_PASS" | "USENET_TLS" | "LEMONFIBER_FRONT_DOOR" | "TZ" | "LEMONFIBER_LOCALE";
 
 /** One answer setup writes, as it can be changed afterwards. */
 export interface DecisionReport {
