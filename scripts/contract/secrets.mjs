@@ -46,9 +46,12 @@ export function holdingSecrets(written) {
       grew = true;
     }
   }
-  const kept = (reaches) => reaches.filter(holds).map(pruned);
+  const kept = (reaches) => {
+    const leading = [];
+    for (const reach of reaches.filter(holds)) leading.push(typeof reach === "string" ? reach : pruned(reach));
+    return leading;
+  };
   const pruned = (reach) => {
-    if (typeof reach === "string") return reach;
     if ("each" in reach) return { each: kept(reach.each) };
     const fields = Object.entries(reach.fields)
       .filter(([, inside]) => inside === true || inside.some(holds))
