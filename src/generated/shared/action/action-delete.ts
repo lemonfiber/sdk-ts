@@ -2,6 +2,7 @@
 // Some of the shapes `plugins` and `undo` both carry; `shared/action` gathers them all.
 // Regenerate with `npm run contract:generate`.
 
+import type { GrantOwner } from "../credential-grant-state.js";
 import type { CuratorId } from "../curator-id.js";
 import type { Instant } from "../instant.js";
 
@@ -429,13 +430,14 @@ export type BookUnit = "book" | "author" | "series";
 export type MusicUnit = "album" | "artist";
 
 /**
- * A credential of another service the operator granted a third-party plugin, named by
- * the setting it is held under and never by its value.
+ * A credential the operator granted a third-party plugin, another service's or the
+ * operator's own, named by the setting it is held under and never by its value.
  */
 export interface PluginGrant {
   /**
-   * The plugin's service whose ask a connection carries the credential for; absent on
-   * a grant a secret asks.
+   * The plugin's service whose ask a connection carries the credential for, or which
+   * fills the capability an operator's credential is handed for; absent on a grant a
+   * secret asks.
    */
   asks?: string | null;
   /**
@@ -450,8 +452,13 @@ export interface PluginGrant {
    * carries, the capability the plugin's service asks for.
    */
   for: string;
-  /** The service whose credential it is. */
-  of: string;
+  /** The service whose credential it is; absent on the operator's own. */
+  of?: string | null;
+  /**
+   * Whose credential it is: a service's, which `of` names, or the operator's own; a
+   * service's where it is not written.
+   */
+  owner?: GrantOwner;
 }
 
 /** A single reversal, for the surface to carry out. */

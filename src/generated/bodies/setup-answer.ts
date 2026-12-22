@@ -30,6 +30,12 @@ export interface Indexer {
 }
 
 /**
+ * The protocol an indexer's releases are fetched over, which decides what the indexer
+ * search holds it as.
+ */
+export type IndexerProtocol = "torrent" | "usenet";
+
+/**
  * How the operator wants their existing and downloaded media served, where they
  * want it served at all.
  */
@@ -69,7 +75,7 @@ export interface Provider {
  * submits one: the tag is the step, so an answer names the question it belongs
  * to rather than arriving as a field a reader has to guess the meaning of.
  */
-export type SetupAnswerBody = SetupAnswerBodyHouse | SetupAnswerBodyProtocols | SetupAnswerBodyVpn | SetupAnswerBodyDataLocation | SetupAnswerBodyCredentials | SetupAnswerBodyProvider | SetupAnswerBodyServiceUser | SetupAnswerBodyLibrary | SetupAnswerBodyNotifications | SetupAnswerBodyHousehold | SetupAnswerBodyAutostart;
+export type SetupAnswerBody = SetupAnswerBodyHouse | SetupAnswerBodyProtocols | SetupAnswerBodyVpn | SetupAnswerBodyDataLocation | SetupAnswerBodyCredentials | SetupAnswerBodyIndexerProtocol | SetupAnswerBodyProvider | SetupAnswerBodyServiceUser | SetupAnswerBodyLibrary | SetupAnswerBodyNotifications | SetupAnswerBodyHousehold | SetupAnswerBodyAutostart;
 
 /** Whether to start on boot. */
 export interface SetupAnswerBodyAutostart {
@@ -97,6 +103,11 @@ export interface SetupAnswerBodyHouse {
 /** Whether the household uses it. */
 export interface SetupAnswerBodyHousehold {
   household: boolean;
+}
+
+/** Whether the indexer serves Usenet or torrents. */
+export interface SetupAnswerBodyIndexerProtocol {
+  "indexer-protocol": IndexerProtocol;
 }
 
 /** How the library is served. */
