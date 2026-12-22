@@ -2,6 +2,9 @@
 // The `capabilities` envelope, and the shapes only `capabilities` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { MemberAct } from "../shared/member-act.js";
+import type { Obstacle } from "../shared/obstacle.js";
+
 /** Every capability this stack has, by the path its request is served at. */
 export interface Capabilities {
   /**
@@ -18,6 +21,12 @@ export interface Capabilities {
    * has nowhere to keep one.
    */
   stack?: string | null;
+  /**
+   * Each of a household member's own acts not working right now because a service it
+   * needs carries a mark, told in the household's words; absent to every other
+   * credential, and while no mark stalls an act this member may do.
+   */
+  stalled?: StalledAct[];
 }
 
 /** The envelope carrying `capabilities`. */
@@ -39,3 +48,14 @@ export type CapabilityState = "available" | "unconfigured" | "unpermitted";
  * guessing a member from a missing read would guess wrong the day that read moves.
  */
 export type CredentialScope = "operator" | "read" | "act" | "member";
+
+/** One of a household member's own acts not working right now, and what they are told. */
+export interface StalledAct {
+  /** The act. */
+  act: MemberAct;
+  /**
+   * That it is not working right now and whoever runs the house has been told, with
+   * what the member can do, in the household's words.
+   */
+  obstacle: Obstacle;
+}

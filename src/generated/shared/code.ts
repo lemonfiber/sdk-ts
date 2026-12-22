@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `dashboard`, `doctor`, `error`, `held`, `household`, `part-way`, `play`, `playing`, `plugins`, `title` and `tuned` all carry.
+// The shapes `capabilities`, `dashboard`, `doctor`, `error`, `held`, `household`, `part-way`, `play`, `playing`, `plugins`, `title` and `tuned` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /**

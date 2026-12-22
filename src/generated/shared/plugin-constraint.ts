@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `plugin-claims`, `plugins` and `settings` all carry.
+// The shapes `plugin-claims`, `plugins`, `settings` and `status` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /**
