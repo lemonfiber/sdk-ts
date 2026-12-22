@@ -6,6 +6,11 @@ import type { Violation } from "../shared/violation.js";
 
 /** A service none of whose recordings was written, and why. */
 export interface Failed {
+  /**
+   * Each request each stand-in it reached was asked, oldest first, scrubbed, with every
+   * credential it could carry withheld and nothing a terminal obeys.
+   */
+  asked: string[];
   /** The last lines its container wrote, scrubbed and with nothing a terminal obeys. */
   log: string[];
   /** The service. */
