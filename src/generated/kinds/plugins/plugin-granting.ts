@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Expect, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant } from "./expected.js";
+import type { GrantOwner } from "../../shared/credential-grant-state.js";
 import type { PluginShape } from "../../shared/plugin-shape.js";
 
 /** One credential that would cross to a plugin, as the reading states it. */
@@ -10,8 +11,9 @@ export interface PluginGranting {
   /** What approving it, or declining it, is written as, apart from the offer. */
   approval: string;
   /**
-   * The plugin's service whose ask a connection would carry it for; absent on a grant
-   * a secret asks.
+   * The plugin's service whose ask a connection would carry it for, or which would fill
+   * the capability an operator's credential is handed for; absent on a grant a secret
+   * asks.
    */
   asks?: string | null;
   /** The setting the credential is held under, as the credentials read names it. */
@@ -21,8 +23,10 @@ export interface PluginGranting {
    * the plugin's service asks for.
    */
   for: string;
-  /** The service whose credential it is. */
-  of: string;
+  /** The service whose credential it is; absent on the operator's own. */
+  of?: string | null;
+  /** Whose credential it is: a service's, which `of` names, or the operator's own. */
+  owner: GrantOwner;
 }
 
 /** One service of an installed plugin, as it was placed. */
