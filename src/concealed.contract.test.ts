@@ -292,9 +292,9 @@ describe("the vendored contract's marks", () => {
       .flatMap((reach) => secretFieldsIn(reach));
 
     expect(marks.length).toBeGreaterThan(0);
-    expect(marks.length).toBe(MARKED_ANYWHERE);
+    expect(marks).toHaveLength(MARKED_ANYWHERE);
     expect(new Set(reached).size).toBe(marks.length);
-    expect(tabled.length).toBe(marks.length);
+    expect(tabled).toHaveLength(marks.length);
   });
 
   it("name every kind and body route that may hold one, and no other", () => {
