@@ -4,6 +4,7 @@
 
 import type { Condition } from "../shared/condition.js";
 import type { Filtered } from "../shared/filtered.js";
+import type { PluginMark } from "../shared/plugin-mark.js";
 import type { ScheduledService } from "../shared/run-health.js";
 import type { Service, ServiceState } from "../shared/service.js";
 import type { Waiting } from "../shared/waiting.js";
@@ -97,6 +98,15 @@ export interface StatusReport {
   filtered: Filtered[];
   /** The forms asked about; empty means the whole stack was. */
   forms: string[];
+  /**
+   * Each mark a proof owed a service that did not hold left on it, those left running
+   * first: whether the service was stopped again or left running and why, with each
+   * such proof and what it came to.
+   *
+   * Beside the services, as what waits is, because a service stopped again may have no
+   * container to be listed by.
+   */
+  marked: PluginMark[];
   /**
    * Each run-and-exit service, with how its last run ended.
    *

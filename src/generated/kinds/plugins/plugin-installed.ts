@@ -9,6 +9,7 @@ import type { Vouch } from "../../shared/based.js";
 import type { CredentialGrantEnded } from "../../shared/credential-grant-ended.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginEvidence } from "../../shared/plugin-evidence.js";
+import type { PluginMark } from "../../shared/plugin-mark.js";
 import type { PluginProving } from "../../shared/plugin-proving.js";
 import type { PluginTaking } from "../../shared/plugin-shape.js";
 import type { Wired } from "../../shared/reaches.js";
@@ -186,6 +187,8 @@ export interface PluginInstalled {
   installed_at?: Instant | null;
   /** The SHA-256 of the manifest it was installed from, in lower-case hexadecimal. */
   manifest?: string;
+  /** Each mark a proof owed one of its services that did not hold left on that service. */
+  marked?: PluginMark[];
   /**
    * What the plugin calls itself, for a person to read.
    *
@@ -194,9 +197,8 @@ export interface PluginInstalled {
    */
   name?: string | null;
   /**
-   * Each of its proofs, by its id, asked of a service held back until the operator gives
-   * what it needs when it was installed or updated: asked by the act that gives the last
-   * of that and starts it, and owed until one asks it and it holds.
+   * Each of its proofs, by its id, asked of a service an install or an update held back:
+   * owed until an act that starts that service asks it and it holds.
    */
   owed?: string[];
   /** The plugin's id: the name it is installed and journalled under. */
