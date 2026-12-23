@@ -282,7 +282,7 @@ const narrowedAt = new Set();
 for (const [file, text] of sources) {
   if (file.endsWith(".test.ts")) continue;
   for (const name of narrowers) {
-    if (!new RegExp(`\\b${name}\\s*\\(`).test(text)) continue;
+    if (!new RegExp(String.raw`\b${name}\s*\(`).test(text)) continue;
     const call = `${relative(SRC, file)} ${name}`;
     narrowedAt.add(call);
     if (!NARROWED.has(call))
