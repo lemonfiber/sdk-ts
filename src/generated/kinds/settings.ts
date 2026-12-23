@@ -57,6 +57,11 @@ export interface ReaderDefault {
 
 /** A secret the operator entered for a service waiting for it, never with its value. */
 export interface SecretEntered {
+  /**
+   * Every service held back that it releases while no running form holds it, which the
+   * next start of a form holding it starts.
+   */
+  deferred?: string[];
   /** Whether a value is held now: false only on a rehearsal, which keeps nothing. */
   held: boolean;
   /** Each proof owed a service it starts, with what asking it came to. */
@@ -111,6 +116,11 @@ export interface SettingChange {
   agreement: string;
   /** Whether it was written. */
   applied: boolean;
+  /**
+   * Every service held back that the change releases while no running form holds it,
+   * which the next start of a form holding it starts.
+   */
+  deferred?: string[];
   /** Each proof owed a service it starts, with what asking it came to. */
   proved: PluginProving[];
   /** Every service whose entry the change regenerates. */
