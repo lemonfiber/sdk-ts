@@ -421,7 +421,10 @@ describe("a refusal the caller can read", () => {
       "pull",
     );
 
-    expect(got).toEqual({ ok: false, problem: { kind: "failed", message: said } });
+    expect(got).toEqual({
+      ok: false,
+      problem: { kind: "failed", message: said, unlistedCode: "service-refused-key" },
+    });
   });
 
   // The key is what a page can do something about; either sentence lemonfiber
@@ -487,7 +490,10 @@ describe("a refusal the caller can tell apart", () => {
       { query: { word: "kubernetes" } },
     );
 
-    expect(got).toEqual({ ok: false, problem: { kind: "missing", message: said } });
+    expect(got).toEqual({
+      ok: false,
+      problem: { kind: "missing", message: said, unlistedCode: "WORD-1" },
+    });
   });
 
   it("does not report a failure of lemonfiber's own as missing", async () => {
@@ -659,11 +665,30 @@ describe("a refusal that names why", () => {
     });
   });
 
-  it("reads a code the contract does not list by its status alone", async () => {
+  it("reads a code the contract does not list by its status alone, carrying it as it arrived", async () => {
     const got = await turnedAway(403, refusing("ADMIT-99", "Something new is wrong."));
 
-    expect(got).toEqual({ ok: false, problem: refused() });
+    expect(got).toEqual({ ok: false, problem: { ...refused(), unlistedCode: "ADMIT-99" } });
   });
+
+  it.each([
+    [400, "misasked"],
+    [404, "missing"],
+    [409, "busy"],
+    [429, "too-many"],
+    [500, "failed"],
+  ])(
+    "keeps a %s refused with a code the contract does not list, its sentence and the code as it arrived",
+    async (status, kind) => {
+      const said = "Something this client was not built with went wrong.";
+      const got = await turnedAway(status, refusing("NEWER-1", said));
+
+      expect(got).toEqual({
+        ok: false,
+        problem: { kind, message: said, unlistedCode: "NEWER-1" },
+      });
+    },
+  );
 
   it("reads a turned-away request that said nothing else as the key", async () => {
     const got = await turnedAway(403, "This request carried no token, or not this run's.");

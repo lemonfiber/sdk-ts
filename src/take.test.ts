@@ -151,7 +151,11 @@ describe("a refusal on the way to a file", () => {
       "bundle/nope.tar.gz",
     );
 
-    expect(got).toEqual({ ok: false, problem: { kind: "missing", message: said }, said: body });
+    expect(got).toEqual({
+      ok: false,
+      problem: { kind: "missing", message: said, unlistedCode: "NOT-HELD" },
+      said: body,
+    });
   });
 
   it("reads a refusal as text and never as bytes", async () => {

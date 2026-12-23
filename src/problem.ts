@@ -29,10 +29,16 @@ export interface Problem {
   /**
   Why lemonfiber refused, where it said so with a code the contract lists.
   
-  A code the contract does not list is not carried: it reads as none, and the
-  refusal is read by its status alone.
+  A code the contract does not list is carried as `unlistedCode` instead, and
+  the refusal is read by its status alone.
   */
   code?: RefusalCode;
+  /**
+  The code lemonfiber refused with, as it arrived, where the contract this
+  package was generated from does not list it: a code this package has no word
+  for. Carried beside the refusal for a caller to show, and never decided on.
+  */
+  unlistedCode?: string;
   /**
   How many seconds are left before lemonfiber listens again, on a `too-many`
   refusal whose answer said.
