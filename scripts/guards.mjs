@@ -248,6 +248,60 @@ if (built !== 1)
 if (!/static at\(/.test(client) || !/address\(options\.url\)/.test(client))
   fail(join(SRC, "client.ts"), null, "the one door no longer reads the address it was given");
 
+/**
+A word an answer carries, checked against a list the contract was generated with.
+
+A generated narrower — `isRefusalCode`, `isKnownKind` and their like — says
+whether a word is one this package was generated with. An answer of the version
+it speaks may carry a newer one, so where a written reader asks, what it does
+with a word the list lacks is part of the answer: a word of a closed set is
+carried as it arrived, and only the envelope's kind is refused. Each written
+call is listed here with what its other branch does, so a reader that asks is
+one somebody read.
+*/
+const NARROWED = new Map([
+  ["envelope.ts isKnownKind", "the envelope's kind, refused as unrecognised"],
+  ["refusal.ts isRefusalCode", "a refusal's code, carried as unlistedCode"],
+]);
+
+const narrowers = new Set(
+  (await readAll(generated))
+    .flatMap(([, text]) => [...text.matchAll(/^export const (is[A-Z]\w*)\b/gm)])
+    .map((found) => found[1]),
+);
+
+if (narrowers.size === 0)
+  fail(
+    join(SRC, "generated"),
+    null,
+    "exports no narrower, so the check over their calls read nothing",
+  );
+
+const narrowedAt = new Set();
+
+for (const [file, text] of sources) {
+  if (file.endsWith(".test.ts")) continue;
+  for (const name of narrowers) {
+    if (!new RegExp(String.raw`\b${name}\s*\(`).test(text)) continue;
+    const call = `${relative(SRC, file)} ${name}`;
+    narrowedAt.add(call);
+    if (!NARROWED.has(call))
+      fail(
+        file,
+        null,
+        `calls \`${name}\`, which no list here holds. A word of a closed set the ` +
+          "contract this package was generated from does not name is carried as it " +
+          "arrived, never refused, dropped or blanked; say what the other branch does " +
+          "in `NARROWED`",
+      );
+  }
+}
+
+for (const call of NARROWED.keys()) {
+  if (!narrowedAt.has(call))
+    fail(join(ROOT, "scripts", "guards.mjs"), null, `\`${call}\` is listed and is not called`);
+}
+
 if (failures.length > 0) {
   console.error(`guards: ${failures.length} violation(s)\n`);
   for (const f of failures) console.error(`  ${f}`);
