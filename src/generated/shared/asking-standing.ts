@@ -4,6 +4,7 @@
 
 import type { Instant } from "./instant.js";
 import type { Policy } from "./policy.js";
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * Where one member stands against what a period allows them.
@@ -12,7 +13,7 @@ import type { Policy } from "./policy.js";
  * out has been told too late to do anything but wait, which is the answer this whole
  * feature exists to avoid handing anybody.
  */
-export type AskingStanding = "unlimited" | "within-quota" | "near-quota" | "quota-exhausted";
+export type AskingStanding = "unlimited" | "within-quota" | "near-quota" | "quota-exhausted" | Unlisted;
 
 /** One of the two counts the request service keeps, and what it has left. */
 export interface Counted {

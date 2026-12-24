@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { ProblemSeverity } from "./problem-severity.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One interruption: what happened, which way, and how much it matters. */
 export interface Alert {
@@ -47,7 +48,7 @@ export interface Alert {
    * Which of the closed list of notification kinds this alert is, so a client can
    * offer a switch for it. A problem on an alert recorded before alerts carried one.
    */
-  notification?: "problem" | "completion" | "update" | "backup" | "request" | "member" | "ready";
+  notification?: "problem" | "completion" | "update" | "backup" | "request" | "member" | "ready" | Unlisted;
   /**
    * What to do about it, most likely first. An alert that says what happened
    * and not what to do is a notification, which is a different and worse thing.
@@ -70,4 +71,4 @@ export interface Alert {
  * told a disk filled up and never told it was resolved goes on believing it — so
  * resolution is an alert in its own right rather than the absence of one.
  */
-export type Moment = "onset" | "resolved";
+export type Moment = "onset" | "resolved" | Unlisted;

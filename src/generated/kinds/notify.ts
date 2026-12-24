@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { NotificationKind } from "../shared/notification-kind.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One back-end, as the read lists it. */
 export interface NotifyBackend {
@@ -27,10 +28,10 @@ export interface NotifyBackend {
 }
 
 /** What a back-end speaks. */
-export type NotifyBackendKind = "ntfy" | "gotify" | "webhook" | "apprise" | "unifiedpush";
+export type NotifyBackendKind = "ntfy" | "gotify" | "webhook" | "apprise" | "unifiedpush" | Unlisted;
 
 /** Who chose a back-end. */
-export type NotifyChosenBy = "operator" | NotifyChosenByMember;
+export type NotifyChosenBy = "operator" | Unlisted | NotifyChosenByMember;
 
 /** A household member, by their account's id. */
 export interface NotifyChosenByMember {
@@ -65,7 +66,7 @@ export interface NotifyHosted {
 }
 
 /** What became of one delivery. */
-export type NotifyOutcome = "confirmed" | "sent" | NotifyOutcomeFailed;
+export type NotifyOutcome = "confirmed" | "sent" | Unlisted | NotifyOutcomeFailed;
 
 /** The back-end refused it or did not answer, in its own words. */
 export interface NotifyOutcomeFailed {
@@ -73,7 +74,7 @@ export interface NotifyOutcomeFailed {
 }
 
 /** How far a back-end is proven. */
-export type NotifyProof = "unproven" | NotifyProofProven | NotifyProofHeld;
+export type NotifyProof = "unproven" | Unlisted | NotifyProofProven | NotifyProofHeld;
 
 /** Nothing is delivered to it until it is proven again, and why. */
 export interface NotifyProofHeld {
@@ -108,7 +109,7 @@ export interface NotifyRetry {
 }
 
 /** Where delivery as a whole stands. */
-export type NotifyState = "unconfigured" | "ready" | "degraded" | "unreachable";
+export type NotifyState = "unconfigured" | "ready" | "degraded" | "unreachable" | Unlisted;
 
 /** A back-end whose record could not be read. */
 export interface NotifyUnread {

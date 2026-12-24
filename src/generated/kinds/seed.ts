@@ -2,11 +2,13 @@
 // The `seed` envelope, and the shapes only `seed` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * Whether a pass could assess drift — whether it had the record of what lemonfiber
  * last wrote to compare against.
  */
-export type Assessment = "assessed" | "unassessable";
+export type Assessment = "assessed" | "unassessable" | Unlisted;
 
 /** The envelope carrying `seed`. */
 export interface SeedEnvelope {

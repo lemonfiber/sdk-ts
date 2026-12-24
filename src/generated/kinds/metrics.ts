@@ -4,6 +4,7 @@
 
 import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One dashboard generated from the stack, as it stands. */
 export interface MetricsDashboardStanding {
@@ -73,7 +74,7 @@ export interface MetricsReport {
 }
 
 /** Where the metrics pipeline stands. */
-export type MetricsState = "unconfigured" | "healthy" | "partial" | "stale" | "unconfigured-store";
+export type MetricsState = "unconfigured" | "healthy" | "partial" | "stale" | "unconfigured-store" | Unlisted;
 
 /** One service in the stack, as the metrics pipeline holds it. */
 export interface MetricsTarget {
@@ -92,4 +93,4 @@ export interface MetricsTarget {
 }
 
 /** Whether a service answered its last scrape. */
-export type TargetState = "up" | "down" | "unmonitored";
+export type TargetState = "up" | "down" | "unmonitored" | Unlisted;

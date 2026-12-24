@@ -8,9 +8,10 @@ import type { MoveOffered } from "../shared/move-offered.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unvetted } from "../shared/unvetted.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How one service's update ended. */
-export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached";
+export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached" | Unlisted;
 
 /**
  * How large a step from one version to another is.
@@ -20,7 +21,7 @@ export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached";
  * the work that breaks configurations, and the two behind it are where it puts the
  * work that does not.
  */
-export type Jump = "major" | "minor" | "patch" | "untellable";
+export type Jump = "major" | "minor" | "patch" | "untellable" | Unlisted;
 
 /** Where the container engine keeps what an update pulls, as read before it pulls. */
 export type Room = RoomMeasured | RoomUnverified;
@@ -179,7 +180,7 @@ export interface UpdateEnvelope {
  * backup is an evening. Offering the first where only the second can succeed is
  * worse than offering nothing, because it is acted on.
  */
-export type UpdateReversal = "rollback" | "restore";
+export type UpdateReversal = "rollback" | "restore" | Unlisted;
 
 /**
  * Where the stack stands against the versions this build pins.
@@ -188,4 +189,4 @@ export type UpdateReversal = "rollback" | "restore";
  * "updates available, and also partly applied" would be reporting the question
  * rather than the answer.
  */
-export type UpdateState = "current" | "updates-available" | "updated" | "partial" | "failed";
+export type UpdateState = "current" | "updates-available" | "updated" | "partial" | "failed" | Unlisted;

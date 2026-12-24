@@ -4,6 +4,7 @@
 
 import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How far the backfill has come. */
 export interface PlaybackBackfill {
@@ -33,10 +34,10 @@ export interface PlaybackDay {
 }
 
 /** Whether the media server keeps playback reporting. */
-export type PlaybackReporting = "kept" | "not-kept" | "unasked";
+export type PlaybackReporting = "kept" | "not-kept" | "unasked" | Unlisted;
 
 /** Where playback statistics stand. */
-export type PlaybackState = "unconfigured" | "verifying" | "ingesting" | "backfilled" | "forward-only" | "degraded";
+export type PlaybackState = "unconfigured" | "verifying" | "ingesting" | "backfilled" | "forward-only" | "degraded" | Unlisted;
 
 /** The envelope carrying `playback-stats`. */
 export interface PlaybackStatsEnvelope {

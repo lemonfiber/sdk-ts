@@ -302,6 +302,74 @@ for (const call of NARROWED.keys()) {
     fail(join(ROOT, "scripts", "guards.mjs"), null, `\`${call}\` is listed and is not called`);
 }
 
+/**
+A closed set of words, as the generated types write it.
+
+An answer of the version this package speaks may carry a word of a closed set
+newer than the contract it was generated from, and hands it on as it arrived,
+so every union of words the contract defines admits `Unlisted` beside the words
+it lists. The unions the generator writes from its own tables are listed here
+with what keeps each closed; any other union of words written without
+`Unlisted` is one a reader would switch over as if it were complete.
+*/
+const CLOSED = new Map([
+  ["envelope.ts Kind", "the envelope's kind, refused as unrecognised"],
+  ["refusals.ts RefusalCode", "a refusal's code, carried as unlistedCode"],
+  ["actions.ts ActionName", "an action this package posts, not a word an answer carries"],
+  [
+    "key-callable.ts KeyCallableAction",
+    "an action this package posts, not a word an answer carries",
+  ],
+  ["body-routes.ts BodyRoute", "a route this package posts to, not a word an answer carries"],
+  ["routes.ts method", "a method this package sends with, not a word an answer carries"],
+]);
+
+const LITERAL = String.raw`"(?:[^"\\]|\\.)*"`;
+const WORDS = new RegExp(
+  String.raw`${LITERAL}(?:\s*\|\s*${LITERAL})+(\s*\|\s*Unlisted\b)?`,
+  "g",
+);
+const DECLARED = /(?:\btype (\w+)\s*=|\b(\w+)\??:)\s*$/;
+
+let widened = 0;
+const closedAt = new Set();
+
+for (const [file, text] of await readAll(generated)) {
+  for (const found of text.matchAll(WORDS)) {
+    if (found[1] !== undefined) {
+      widened += 1;
+      continue;
+    }
+    const named = DECLARED.exec(text.slice(0, found.index));
+    const union = `${relative(join(SRC, "generated"), file)} ${named?.[1] ?? named?.[2] ?? "(unnamed)"}`;
+    closedAt.add(union);
+    if (!CLOSED.has(union))
+      fail(
+        file,
+        text.slice(0, found.index).split("\n").length,
+        `\`${union}\` is a union of words without \`Unlisted\`. A word of a closed set ` +
+          "the contract this package was generated from does not name is handed on as " +
+          "it arrived, so its type admits it; or say what keeps it closed in `CLOSED`",
+      );
+  }
+}
+
+if (widened === 0)
+  fail(
+    join(SRC, "generated"),
+    null,
+    "holds no union of words admitting `Unlisted`, so the check over them read nothing",
+  );
+
+for (const union of CLOSED.keys()) {
+  if (!closedAt.has(union))
+    fail(
+      join(ROOT, "scripts", "guards.mjs"),
+      null,
+      `\`${union}\` is listed and is no closed union of words`,
+    );
+}
+
 if (failures.length > 0) {
   console.error(`guards: ${failures.length} violation(s)\n`);
   for (const f of failures) console.error(`  ${f}`);

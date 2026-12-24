@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Pulling } from "../shared/pulling.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** What one download client said about being paused or resumed. */
 export interface PausedClient {
@@ -20,7 +21,7 @@ export interface PausedClient {
 }
 
 /** Which of the two was asked for. */
-export type Pausing = "pause" | "resume";
+export type Pausing = "pause" | "resume" | Unlisted;
 
 /** The envelope carrying `pausing`. */
 export interface PausingEnvelope {

@@ -2,6 +2,8 @@
 // The shapes `dashboard`, `household` and `invitation` all carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * What is to happen to content the media server has no rating for.
  *
@@ -21,4 +23,4 @@
  * is made holding nothing back, so that is the state an account is found in rather
  * than a decision anybody took.
  */
-export type Unrated = "held-back" | "let-through";
+export type Unrated = "held-back" | "let-through" | Unlisted;

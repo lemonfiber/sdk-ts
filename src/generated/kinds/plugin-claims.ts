@@ -5,6 +5,7 @@
 import type { PluginVerdict } from "../shared/plugin-constraint.js";
 import type { PluginEvidence } from "../shared/plugin-evidence.js";
 import type { Violation } from "../shared/violation.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One assertion that is not a probe, and what its recording came to. */
 export interface Asserted {
@@ -27,7 +28,7 @@ export interface Asserted {
  * two are, because neither belongs to a capability: one gates the install of this
  * plugin and the other is a row in a register that runs every day afterwards.
  */
-export type Assertion = "proof" | "check";
+export type Assertion = "proof" | "check" | Unlisted;
 
 /** Everything a plugin's source says, and what this build makes of it. */
 export interface Claimed {
@@ -168,4 +169,4 @@ export interface ProbeRan {
  * `Demonstrated`: it is what a declaration is before anything has asked the service,
  * which is a fact about this moment rather than about the service.
  */
-export type Shown = "claimed" | "demonstrated" | "unproven" | "refuted";
+export type Shown = "claimed" | "demonstrated" | "unproven" | "refuted" | Unlisted;

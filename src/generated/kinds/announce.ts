@@ -5,6 +5,7 @@
 import type { CredentialTaken } from "../shared/credential-taken.js";
 import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One announce channel. */
 export interface AnnounceChannel {
@@ -21,7 +22,7 @@ export interface AnnounceChannel {
 }
 
 /** Whether an announce channel is connected. */
-export type AnnounceChannelState = "connected" | "disconnected";
+export type AnnounceChannelState = "connected" | "disconnected" | Unlisted;
 
 /** One download destination's credential. */
 export interface AnnounceDestination {
@@ -67,7 +68,7 @@ export interface AnnounceReport {
 }
 
 /** Where announce-driven grabbing stands. */
-export type AnnounceState = "unproven" | "ready" | "watching" | "holding" | "degraded" | "disconnected";
+export type AnnounceState = "unproven" | "ready" | "watching" | "holding" | "degraded" | "disconnected" | Unlisted;
 
 /** Why one filter did not catch a line. */
 export interface AnnounceUncaught {

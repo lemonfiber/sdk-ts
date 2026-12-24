@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Finding } from "../shared/disruptive.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** The envelope carrying `doctor`. */
 export interface DoctorEnvelope {
@@ -29,4 +30,4 @@ export interface DoctorReport {
 }
 
 /** What a run's findings amount to. */
-export type Overall = "healthy" | "degraded" | "broken" | "unknown";
+export type Overall = "healthy" | "degraded" | "broken" | "unknown" | Unlisted;

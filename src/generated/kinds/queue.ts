@@ -2,11 +2,13 @@
 // The `queue` envelope, and the shapes only `queue` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** One of the three acts a run takes on an item that struck out. */
-export type Act = "remove" | "blocklist" | "search";
+export type Act = "remove" | "blocklist" | "search" | Unlisted;
 
 /** What became of one act. */
-export type ActOutcome = "done" | "would" | "refused" | "fell-back";
+export type ActOutcome = "done" | "would" | "refused" | "fell-back" | Unlisted;
 
 /** One act as a run took it. */
 export interface ActTaken {
@@ -45,7 +47,7 @@ export interface Healed {
 }
 
 /** Whether healing acts. */
-export type HealingSwitch = "on" | "off";
+export type HealingSwitch = "on" | "off" | Unlisted;
 
 /** The envelope carrying `queue`. */
 export interface QueueEnvelope {
@@ -98,7 +100,7 @@ export interface Unreached {
 }
 
 /** Why a download is unhealthy. */
-export type Wedge = "stalled" | "slow" | "failed" | "stuck-on-metadata" | "orphaned";
+export type Wedge = "stalled" | "slow" | "failed" | "stuck-on-metadata" | "orphaned" | Unlisted;
 
 /** One unhealthy item, as the latest pass found it. */
 export interface Wedged {

@@ -2,6 +2,8 @@
 // The shapes `self-update` and `upkeep` both carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * How this copy of lemonfiber got onto the machine.
  *
@@ -9,7 +11,7 @@
  * machine, and a value that arrived by nobody filling it in has established none of
  * them.
  */
-export type Installed = "homebrew" | "scoop" | "winget" | "cargo" | "distribution" | "installer" | "elsewhere" | "image" | "untellable";
+export type Installed = "homebrew" | "scoop" | "winget" | "cargo" | "distribution" | "installer" | "elsewhere" | "image" | "untellable" | Unlisted;
 
 /**
  * Where a copy of lemonfiber stands, in the words the specification uses.
@@ -18,7 +20,7 @@ export type Installed = "homebrew" | "scoop" | "winget" | "cargo" | "distributio
  * anything has been read has not established that this copy is current, and a
  * default that said so would be a claim made by an empty value.
  */
-export type SelfUpdateStanding = "current" | "update-available" | "managed-externally" | "check-failed";
+export type SelfUpdateStanding = "current" | "update-available" | "managed-externally" | "check-failed" | Unlisted;
 
 /** Where this copy of lemonfiber stands, and what moving it would come to. */
 export interface UpdateReport {

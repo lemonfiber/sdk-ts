@@ -5,6 +5,7 @@
 import type { EpisodeNumbers } from "../shared/episode-numbers.js";
 import type { Instant } from "../shared/instant.js";
 import type { Medium } from "../shared/medium.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How far through a play got. */
 export type Completion = CompletionFinished | CompletionPartly | CompletionUnknown;
@@ -27,7 +28,7 @@ export interface CompletionUnknown {
 }
 
 /** Whether a member's viewing history is answered. */
-export type HistoryState = "kept" | "off" | "hidden";
+export type HistoryState = "kept" | "off" | "hidden" | Unlisted;
 
 /** The envelope carrying `viewing-history`. */
 export interface ViewingHistoryEnvelope {

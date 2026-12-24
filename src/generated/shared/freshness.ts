@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "./instant.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How much a reading can be relied on. */
 export type Freshness = FreshnessLive | FreshnessAsOf;
@@ -23,10 +24,10 @@ export interface FreshnessLive {
 }
 
 /** Where a volume stands. */
-export type Level = "unknown" | "ample" | "advisory" | "warning" | "critical" | "exhausted";
+export type Level = "unknown" | "ample" | "advisory" | "warning" | "critical" | "exhausted" | Unlisted;
 
 /** Which of the two volumes a reading is about. */
-export type Role = "data" | "services" | "images";
+export type Role = "data" | "services" | "images" | Unlisted;
 
 /** One volume, as one run measured it. */
 export interface Volume {

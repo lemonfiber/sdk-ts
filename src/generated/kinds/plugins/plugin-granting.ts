@@ -5,6 +5,7 @@
 import type { Expect, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant } from "./expected.js";
 import type { GrantOwner } from "../../shared/credential-grant-state.js";
 import type { PluginShape } from "../../shared/plugin-shape.js";
+import type { Unlisted } from "../../unlisted.js";
 
 /** One credential that would cross to a plugin, as the reading states it. */
 export interface PluginGranting {
@@ -418,7 +419,7 @@ export interface ServiceNetwork {
 }
 
 /** How tightly the container is held. */
-export type ServicePosture = "standard" | "confined";
+export type ServicePosture = "standard" | "confined" | Unlisted;
 
 /** A further port a service publishes on its tier. */
 export interface ServicePublish {
@@ -485,7 +486,7 @@ export interface ServiceUrlOf {
 }
 
 /** A user mode a manifest writes by name. */
-export type ServiceUserMode = "image" | "puid-env" | "uid";
+export type ServiceUserMode = "image" | "puid-env" | "uid" | Unlisted;
 
 /**
  * How a manifest writes [`UserMode`]: a mode by name, or the variables an image reads

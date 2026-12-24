@@ -2,6 +2,8 @@
 // The `watcher` envelope, and the shapes only `watcher` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** What a monitor lemonfiber provisions covers, which its tag names. */
 export type Covers = CoversService | CoversEntryPoint | CoversJob;
 
@@ -31,7 +33,7 @@ export interface Heartbeat {
 }
 
 /** How a monitor checks what it watches. */
-export type MonitorKind = "http" | "keyword" | "port" | "ping" | "dns" | "docker" | "heartbeat";
+export type MonitorKind = "http" | "keyword" | "port" | "ping" | "dns" | "docker" | "heartbeat" | Unlisted;
 
 /** What a monitor was asked to watch, what it watches instead, and why. */
 export interface Unconfigured {
@@ -44,10 +46,10 @@ export interface Unconfigured {
 }
 
 /** Which path an entry point's monitor watches. */
-export type WatchPath = "household" | "internal";
+export type WatchPath = "household" | "internal" | Unlisted;
 
 /** What a monitor sees. */
-export type WatchState = "up" | "down" | "pending" | "paused" | "expected-down" | "not-reporting";
+export type WatchState = "up" | "down" | "pending" | "paused" | "expected-down" | "not-reporting" | Unlisted;
 
 /** One monitor, and what it covers where lemonfiber made it. */
 export interface WatchedTarget {

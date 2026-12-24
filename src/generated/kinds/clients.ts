@@ -2,6 +2,8 @@
 // The `clients` envelope, and the shapes only `clients` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** One thing that could be behind a symptom, and how to tell it from the others. */
 export interface Cause {
   /** What is wrong. */
@@ -89,7 +91,7 @@ export interface Straining {
 }
 
 /** How well a device is served. */
-export type Support = "good" | "workable" | "poor" | "fallback";
+export type Support = "good" | "workable" | "poor" | "fallback" | Unlisted;
 
 /**
  * Something somebody reports, and what is likely behind it.

@@ -6,6 +6,7 @@ import { ANNOTATIONS, SECRET, bodyName, byCodePoint, isRecord, rootOf } from "./
 import { refuse } from "./refused.mjs";
 import { marksIn } from "./secrets.mjs";
 import { comment, literal, pascal, property } from "./spelling.mjs";
+import { UNLISTED } from "./tables.mjs";
 
 /** Keywords that narrow a value without changing the TypeScript type it is. */
 const NARROWING = new Set([
@@ -96,7 +97,17 @@ const OWNED = new Map([
   ["SecretReach", "where a value may hold one the contract marks secret"],
   ["Secrets", "where every kind, body and shape holds a value the contract marks secret"],
   ["SECRETS", "every value the contract marks secret, by where it is held"],
+  [UNLISTED, "a word of a closed set this package was not generated with"],
 ]);
+
+/**
+ * The members of a union of constants: each constant's literal, and beside a
+ * closed set of words, a word it does not list.
+ */
+const literals = (values) => {
+  const listed = values.map((value) => literal(value));
+  return values.length > 0 && values.every((value) => typeof value === "string") ? [...listed, UNLISTED] : listed;
+};
 
 /** A string literal inside an annotation, which names a value rather than a type. */
 const QUOTED = /"(?:[^"\\]|\\.)*"/g;
@@ -344,7 +355,7 @@ export class Writer {
       return defined;
     }
     if ("const" in node) return literal(node.const);
-    if ("enum" in node) return node.enum.map((value) => literal(value)).join(" | ");
+    if ("enum" in node) return literals(node.enum).join(" | ");
     for (const combinator of ["oneOf", "anyOf"]) {
       if (combinator in node) return this.#union(node[combinator], name, `${origin} ${combinator}`);
     }
@@ -415,12 +426,12 @@ export class Writer {
     for (const [at, variant] of nodes.entries()) {
       const declared = typesOf(variant);
       if ("const" in variant && (declared.length === 0 || (declared.length === 1 && declared[0] === "string"))) {
-        constants.push(literal(variant.const));
+        constants.push(variant.const);
         continue;
       }
       members.push(this.#annotation(variant, name + label(variant, tag, sole, at), `${origin}/${String(at)}`));
     }
-    return [...new Set([...constants, ...members])].join(" | ");
+    return [...new Set([...literals(constants), ...members])].join(" | ");
   }
 
   /**

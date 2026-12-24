@@ -5,6 +5,7 @@
 import type { CredentialTaken } from "../shared/credential-taken.js";
 import type { Instant } from "../shared/instant.js";
 import type { Proof } from "../shared/proof.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Whether the torrent client takes the cross-seed tool's credential. */
 export type ClientStanding = ClientStandingAccepted | ClientStandingHalted;
@@ -39,7 +40,7 @@ export interface CrossSeedIndexer {
 }
 
 /** How a link was formed. */
-export type CrossSeedLink = "hardlink" | "symlink";
+export type CrossSeedLink = "hardlink" | "symlink" | Unlisted;
 
 /** One match a pass decided. */
 export interface CrossSeedMatch {
@@ -84,7 +85,7 @@ export interface CrossSeedReport {
 }
 
 /** Where cross-seeding stands. */
-export type CrossSeedState = "unproven" | "ready" | "searching" | "seeding" | "degraded" | "no-match";
+export type CrossSeedState = "unproven" | "ready" | "searching" | "seeding" | "degraded" | "no-match" | Unlisted;
 
 /** How one indexer answered a pass. */
 export type IndexerAnswered = IndexerAnsweredAnswered | IndexerAnsweredFailed;

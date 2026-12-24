@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Pulling } from "./pulling.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How one download client answered about the limits on it. */
 export type Answer = AnswerHeld | AnswerSilent;
@@ -63,7 +64,7 @@ export interface BandwidthReading {
 }
 
 /** What became of one limit, in one direction, on one client. */
-export type BandwidthVerdict = "unasked" | "nothing-to-limit" | "holding" | "ignored" | "overrunning";
+export type BandwidthVerdict = "unasked" | "nothing-to-limit" | "holding" | "ignored" | "overrunning" | Unlisted;
 
 /** A monthly allowance, and what to do at the end of it. */
 export interface Cap {
@@ -144,10 +145,10 @@ export interface Metered {
 }
 
 /** Which side of the household's day a moment falls on. */
-export type Period = "active" | "quiet";
+export type Period = "active" | "quiet" | Unlisted;
 
 /** Where a month stands against a declared cap. */
-export type Reached = "within" | "warning" | "exceeded";
+export type Reached = "within" | "warning" | "exceeded" | Unlisted;
 
 /** What a limit comes to once it is weighed against a measured line. */
 export type Resolved = ResolvedUnlimited | ResolvedAt | ResolvedUnmeasured;
@@ -195,7 +196,7 @@ export interface RespiteStandingNone {
 }
 
 /** Where the line stands. */
-export type Restraint = "unlimited" | "limited" | "scheduled-active" | "scheduled-quiet" | "overridden" | "cap-warning" | "cap-exceeded";
+export type Restraint = "unlimited" | "limited" | "scheduled-active" | "scheduled-quiet" | "overridden" | "cap-warning" | "cap-exceeded" | Unlisted;
 
 /** The hours the household is awake, declared once for every download client. */
 export interface Rhythm {
@@ -253,7 +254,7 @@ export interface Sharing {
 }
 
 /** Where a figure for the line came from. */
-export type Source = "declared" | "observed";
+export type Source = "declared" | "observed" | Unlisted;
 
 /** What to do when a declared cap is reached. */
-export type WhenExceeded = "pause" | "throttle" | "continue";
+export type WhenExceeded = "pause" | "throttle" | "continue" | Unlisted;

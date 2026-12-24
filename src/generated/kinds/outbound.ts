@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { ValueOrigin } from "../shared/value-origin.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** A request one of the stack's services makes, which is not lemonfiber's. */
 export interface Elsewhere {
@@ -132,4 +133,4 @@ export interface OutboundEnvelope {
  * The last four deliver alerts to the back-ends the operator added, one for each kind,
  * so each kind is switched off on its own.
  */
-export type OutboundReach = "registry" | "guides" | "echo" | "indexer" | "usenet" | "household" | "updates" | "plugin-source" | "catalogue" | "posters" | "waking" | "ntfy" | "gotify" | "webhook" | "apprise";
+export type OutboundReach = "registry" | "guides" | "echo" | "indexer" | "usenet" | "household" | "updates" | "plugin-source" | "catalogue" | "posters" | "waking" | "ntfy" | "gotify" | "webhook" | "apprise" | Unlisted;

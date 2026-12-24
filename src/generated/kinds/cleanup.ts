@@ -7,9 +7,10 @@ import type { EpisodeNumbers } from "../shared/episode-numbers.js";
 import type { Instant } from "../shared/instant.js";
 import type { MediaKind } from "../shared/media-kind.js";
 import type { Proof } from "../shared/proof.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** What asking a curator to remove one file came to. */
-export type Cleaned = "removed" | "kept" | "already-gone";
+export type Cleaned = "removed" | "kept" | "already-gone" | Unlisted;
 
 /** One file an apply asked a curator to remove. */
 export interface CleanedFile {
@@ -116,10 +117,10 @@ export interface CleanupReport {
 }
 
 /** The rule that chose a candidate. */
-export type CleanupRule = "played-and-idle";
+export type CleanupRule = "played-and-idle" | Unlisted;
 
 /** Where library cleanup stands. */
-export type CleanupState = "unconfigured" | "idle" | "dry-run" | "awaiting-confirmation" | "cleaning" | "degraded" | "held";
+export type CleanupState = "unconfigured" | "idle" | "dry-run" | "awaiting-confirmation" | "cleaning" | "degraded" | "held" | Unlisted;
 
 /** One title the plan holds candidates of, each answered on its own. */
 export interface CleanupTitle {

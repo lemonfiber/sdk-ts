@@ -5,6 +5,7 @@
 import type { Code } from "./code.js";
 import type { ProblemSeverity } from "./problem-severity.js";
 import type { Remedy } from "./remedy.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Something that went wrong, in the form an operator can act on. */
 export interface Problem {
@@ -37,7 +38,7 @@ export interface Problem {
 }
 
 /** Where a problem stands with respect to being fixed. */
-export type ProblemState = "actionable" | "guided" | "remediable" | "unknown" | "suppressed";
+export type ProblemState = "actionable" | "guided" | "remediable" | "unknown" | "suppressed" | Unlisted;
 
 /** What one step of a run that stopped part-way came to. */
 export interface ProblemStep {
@@ -55,4 +56,4 @@ export interface ProblemStep {
 }
 
 /** What one step of a recipe came to. */
-export type StepCame = "answered" | "skipped" | "not-reached" | "unreachable" | "refused" | "withheld" | "declined" | "unexpected" | "uncaptured" | "oversized";
+export type StepCame = "answered" | "skipped" | "not-reached" | "unreachable" | "refused" | "withheld" | "declined" | "unexpected" | "uncaptured" | "oversized" | Unlisted;

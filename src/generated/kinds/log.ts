@@ -2,6 +2,8 @@
 // The `log` envelope, and the shapes only `log` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** The envelope carrying `log`. */
 export interface LogEnvelope {
   api_version: number;
@@ -19,7 +21,7 @@ export interface LogEnvelope {
  * on, and a seventh that only one of them writes would be a level nobody could filter
  * by across the stack.
  */
-export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal";
+export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal" | Unlisted;
 
 /**
  * One line of output from one service, and how bad it says it is.
@@ -58,4 +60,4 @@ export interface LogLine {
 }
 
 /** Which stream a log line arrived on. */
-export type Stream = "stdout" | "stderr";
+export type Stream = "stdout" | "stderr" | Unlisted;

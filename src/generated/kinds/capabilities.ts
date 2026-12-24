@@ -4,6 +4,7 @@
 
 import type { MemberAct } from "../shared/member-act.js";
 import type { Obstacle } from "../shared/obstacle.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Every capability this stack has, by the path its request is served at. */
 export interface Capabilities {
@@ -39,7 +40,7 @@ export interface CapabilitiesEnvelope {
 }
 
 /** What one capability comes to for the credential that asked. */
-export type CapabilityState = "available" | "unconfigured" | "unpermitted";
+export type CapabilityState = "available" | "unconfigured" | "unpermitted" | Unlisted;
 
 /**
  * Whose credential asked, as a client is told it.
@@ -47,7 +48,7 @@ export type CapabilityState = "available" | "unconfigured" | "unpermitted";
  * Said rather than left to be inferred from which requests are permitted: a client
  * guessing a member from a missing read would guess wrong the day that read moves.
  */
-export type CredentialScope = "operator" | "read" | "act" | "member";
+export type CredentialScope = "operator" | "read" | "act" | "member" | Unlisted;
 
 /** One of a household member's own acts not working right now, and what they are told. */
 export interface StalledAct {

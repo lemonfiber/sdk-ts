@@ -2,6 +2,8 @@
 // The `stack` envelope, and the shapes only `stack` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** How any action is run without a question being put. */
 export interface NonInteractive {
   /** The words an action is run with, as the command line takes them. */
@@ -51,7 +53,7 @@ export interface StackReport {
 }
 
 /** Which stack this machine runs. */
-export type StackSource = "bundled" | StackSourceOwn;
+export type StackSource = "bundled" | Unlisted | StackSourceOwn;
 
 /** The operator's own stack directory, by its path. */
 export interface StackSourceOwn {

@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Proof } from "../shared/proof.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One automation this stack runs. */
 export interface Automation {
@@ -15,7 +16,7 @@ export interface Automation {
 }
 
 /** What an automation does. */
-export type AutomationKind = "cross-seed" | "announce" | "quality-sync" | "cleanup" | "playback-stats" | "metrics";
+export type AutomationKind = "cross-seed" | "announce" | "quality-sync" | "cleanup" | "playback-stats" | "metrics" | Unlisted;
 
 /** The envelope carrying `automations`. */
 export interface AutomationsEnvelope {
