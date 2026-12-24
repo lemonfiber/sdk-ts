@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `plugins`, `settings` and `status` all carry.
+// The shapes `lifecycle`, `plugins`, `settings` and `status` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /** A service held back until the operator gives what it needs to start. */
@@ -11,7 +11,17 @@ export interface Waiting {
 }
 
 /** One thing a service waits for, never with its value. */
-export type Wanted = WantedSetting | WantedSecret | WantedService;
+export type Wanted = WantedSetting | WantedSecret | WantedService | WantedBeside;
+
+/**
+ * The service of its plugin it runs beside, which is held back itself: the one it is
+ * declared `with`, or the first of those naming it in `joins`.
+ */
+export interface WantedBeside {
+  kind: "beside";
+  /** That service. */
+  service: string;
+}
 
 /** A secret nobody has entered. */
 export interface WantedSecret {

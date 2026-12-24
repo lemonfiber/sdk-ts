@@ -356,6 +356,8 @@ export interface ServiceFields {
   tmpfs?: string[];
   /** Who it runs as, where declared. */
   user_mode?: ServiceUserModeWritten | null;
+  /** The other service of its plugin it runs only beside. */
+  with?: string | null;
 }
 
 /** The two variables an image reads the operator's uid and gid from. */

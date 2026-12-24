@@ -11,6 +11,7 @@ import type { Service } from "../shared/service.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unvetted } from "../shared/unvetted.js";
+import type { Waiting } from "../shared/waiting.js";
 
 /** The envelope carrying `lifecycle`. */
 export interface LifecycleEnvelope {
@@ -183,6 +184,12 @@ export interface LifecycleReport {
    * over the project this run starts, and held to nothing lemonfiber vets.
    */
   unvetted?: Unvetted | null;
+  /**
+   * Each service a start holds back until the operator gives what it needs to start, and
+   * each held back with one, with everything it waits for and never a value: neither
+   * started nor waited on, and not among the services. Empty for every other action.
+   */
+  waiting?: Waiting[];
   /**
    * What holding the outside watcher to the stack's monitors came to, where it was
    * more than held already: given them, or why not. Absent where it already held them
