@@ -85,7 +85,7 @@ describe("writing each route's body", () => {
     expect(answer).toContain("// The body `/api/setup/answer` takes, and the shapes only it carries.");
     expect(answer).toContain("/** One answer, tagged by the step it belongs to. */");
     expect(answer).toContain("export type SetupAnswerBody = SetupAnswerBodyProtocols | SetupAnswerBodyServiceUser | SetupAnswerBodyAutostart;");
-    expect(written.get("bodies/setup-recover.ts")).toContain('export type Choice = "resume" | "start-over";');
+    expect(written.get("bodies/setup-recover.ts")).toContain('export type Choice = "resume" | "start-over" | Unlisted;');
     expect(written.get("bodies/setup-recover.ts")).toContain("  choice: Choice;");
   });
 

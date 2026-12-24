@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "../shared/instant.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Why the catalogue's index was not read. */
 export interface CatalogueFailure {
@@ -70,7 +71,7 @@ export interface PluginCatalogueReport {
 }
 
 /** Whether the catalogue was read. */
-export type PluginCatalogueState = "listed" | "off" | "failed";
+export type PluginCatalogueState = "listed" | "off" | "failed" | Unlisted;
 
 /** A setting that keeps a request from being made, and the change that lets it be. */
 export interface ReachSetting {
@@ -83,4 +84,4 @@ export interface ReachSetting {
 }
 
 /** The action a setting is written with. */
-export type SettingWrite = "config-set";
+export type SettingWrite = "config-set" | Unlisted;

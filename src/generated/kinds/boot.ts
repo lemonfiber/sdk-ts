@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Forwarded } from "../shared/forwarded.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** The envelope carrying `boot`. */
 export interface BootEnvelope {
@@ -14,7 +15,7 @@ export interface BootEnvelope {
 }
 
 /** What a run at boot came to. */
-export type BootOutcome = "passed" | "failed" | "waiting-for-install";
+export type BootOutcome = "passed" | "failed" | "waiting-for-install" | Unlisted;
 
 /**
  * When this machine last started, what the run after it came to, and how long the

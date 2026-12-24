@@ -2,6 +2,8 @@
 // The shapes `update` and `version` both carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * Whether the record describes what this build could have shipped.
  *
@@ -9,7 +11,7 @@
  * the one worth keeping: being behind the tags is a lag, and contradicting them is
  * a fault.
  */
-export type ChangelogState = "current" | "pending" | "stale";
+export type ChangelogState = "current" | "pending" | "stale" | Unlisted;
 
 /** One change, as a reader meets it. */
 export interface Entry {

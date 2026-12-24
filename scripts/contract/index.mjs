@@ -40,6 +40,8 @@ import {
   readsModule,
   routesModule,
   refusalsModule,
+  UNLISTED_MODULE,
+  unlistedModule,
 } from "./tables.mjs";
 import { everyMarkRead, secretsModule } from "./secrets.mjs";
 import { readArtefact } from "./vendored.mjs";
@@ -62,7 +64,8 @@ them under \`shared/\`, and \`envelope.ts\`, \`reads.ts\`, \`body-routes.ts\`,
 \`actions.ts\`, \`refusals.ts\`, \`key-callable.ts\`, \`household-words.ts\` and
 \`secrets.ts\` hold the kinds, the reads, the routes that take a body, the actions,
 the refusal codes, the actions an integration key may call, what a member's surface
-may not show and where every value the contract marks secret is held. No module holds more lines than the guards allow a source file; one that
+may not show and where every value the contract marks secret is held, and
+\`unlisted.ts\` the word a closed set of words admits beside the words it lists. No module holds more lines than the guards allow a source file; one that
 would is written as parts beside it. \`index.ts\` hands on every name.
 `;
 export { OUT } from "./modules.mjs";
@@ -102,7 +105,7 @@ export function generate(artefact, stamp, { cap = LINE_CAP } = {}) {
   const modules = layout.modules();
   const groups = [...layout.groups.values()].map((group) => group.path);
   const under = (top) => groups.filter((path) => path[0] === top[0]).toSorted((a, b) => byCodePoint(a.join("/"), b.join("/")));
-  const members = [["actions"], ["body-routes"], ["envelope"], ["household-words"], ["key-callable"], KINDS_MODULE, ["reads"], ["refusals"], ["routes"], ["secrets"]];
+  const members = [["actions"], ["body-routes"], ["envelope"], ["household-words"], ["key-callable"], KINDS_MODULE, ["reads"], ["refusals"], ["routes"], ["secrets"], UNLISTED_MODULE];
   modules.push(
     actionsModule(actions, (name) => layout.whereIs(name)),
     bodyRoutesModule(bodies, (name) => layout.whereIs(name)),
@@ -113,6 +116,7 @@ export function generate(artefact, stamp, { cap = LINE_CAP } = {}) {
     routesModule(routes),
     refusalsModule(refusals),
     secretsModule(writer.secrets, names, Object.keys(bodies).toSorted(byCodePoint)),
+    unlistedModule(),
     index(KINDS_MODULE, "Every kind's envelope, and the shapes only that kind carries.", under(KINDS_MODULE)),
   );
   if (under(SHARED_MODULE).length > 0) {

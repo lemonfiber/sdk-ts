@@ -2,6 +2,8 @@
 // The `subtitle-flag` envelope, and the shapes only `subtitle-flag` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** The envelope carrying `subtitle-flag`. */
 export interface SubtitleFlagEnvelope {
   api_version: number;
@@ -27,4 +29,4 @@ export interface SubtitleFlagReport {
 }
 
 /** What came of a member's flag of a subtitle. */
-export type SubtitleFlagging = "looking" | "none-placed";
+export type SubtitleFlagging = "looking" | "none-placed" | Unlisted;

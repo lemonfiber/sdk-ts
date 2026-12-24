@@ -2,6 +2,8 @@
 // The shapes `step` and `walkthrough` both carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** One narrated line: a step, and what was specifically true of it. */
 export interface Line {
   /**
@@ -16,4 +18,4 @@ export interface Line {
 }
 
 /** One step of the walk, ordered from picking something to watching it play. */
-export type WalkthroughStep = "choosing" | "searching" | "grabbing" | "downloading" | "importing" | "scanning" | "available";
+export type WalkthroughStep = "choosing" | "searching" | "grabbing" | "downloading" | "importing" | "scanning" | "available" | Unlisted;

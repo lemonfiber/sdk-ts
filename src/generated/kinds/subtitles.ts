@@ -6,6 +6,7 @@ import type { EpisodeNumbers } from "../shared/episode-numbers.js";
 import type { Instant } from "../shared/instant.js";
 import type { MediaKind } from "../shared/media-kind.js";
 import type { Proof } from "../shared/proof.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** What a fetch came to. */
 export type FetchOutcome = FetchOutcomeFetched | FetchOutcomeRehearsed | FetchOutcomeUnanswered;
@@ -72,7 +73,7 @@ export interface SubtitleProviderRead {
 }
 
 /** Where a provider a subtitle finder offers stands. */
-export type SubtitleProviderState = "working" | "off" | SubtitleProviderStateRateLimited | SubtitleProviderStateUnavailable | SubtitleProviderStateRefused;
+export type SubtitleProviderState = "working" | "off" | Unlisted | SubtitleProviderStateRateLimited | SubtitleProviderStateUnavailable | SubtitleProviderStateRefused;
 
 /** It turned the finder away for asking too often. */
 export interface SubtitleProviderStateRateLimited {
@@ -150,7 +151,7 @@ export interface SubtitlesReport {
 }
 
 /** Where a subtitle finder stands. */
-export type SubtitlesState = "unconfigured" | "no-profile" | "unproven" | "ready" | "fetching" | "complete" | "degraded";
+export type SubtitlesState = "unconfigured" | "no-profile" | "unproven" | "ready" | "fetching" | "complete" | "degraded" | Unlisted;
 
 /** A wanted language a fetch found no subtitle in. */
 export interface UnfoundSubtitle {

@@ -12,7 +12,7 @@ import { byCodePoint, isRoute, stemOf } from "./artefact.mjs";
 import { index, lengthOf } from "./modules.mjs";
 import { refuse } from "./refused.mjs";
 import { moduleName } from "./spelling.mjs";
-import { BODIES_MODULE, KINDS_MODULE, SHARED_MODULE } from "./tables.mjs";
+import { BODIES_MODULE, KINDS_MODULE, SHARED_MODULE, UNLISTED, UNLISTED_MODULE } from "./tables.mjs";
 import { refersTo } from "./writer.mjs";
 
 /** Words as a list in prose, each in backticks: `a`, `b` and `c`. */
@@ -153,7 +153,7 @@ export class Layout {
     checkCarried(shapes);
     this.#cap = cap;
     this.groups = grouped(shapes);
-    this.#where = new Map();
+    this.#where = new Map([[UNLISTED, UNLISTED_MODULE]]);
     for (const group of this.groups.values()) {
       for (const name of group.members.keys()) this.#where.set(name, group.path);
     }

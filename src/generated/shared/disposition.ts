@@ -2,8 +2,10 @@
 // The shapes `music` and `quality` both carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** What a quality command did to the stored choice. */
-export type Disposition = "shown" | "recorded" | "rehearsed" | "held" | "reapplied" | "would-reapply" | "synced" | "would-sync";
+export type Disposition = "shown" | "recorded" | "rehearsed" | "held" | "reapplied" | "would-reapply" | "synced" | "would-sync" | Unlisted;
 
 /**
  * One audio-format choice in force, for media that has no resolution — the same

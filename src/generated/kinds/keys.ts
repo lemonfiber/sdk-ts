@@ -4,6 +4,7 @@
 
 import type { Instant } from "../shared/instant.js";
 import type { KeyPurpose } from "../shared/key-purpose.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Every key this machine has minted, and what became of a revoke. */
 export interface KeyListing {
@@ -18,7 +19,7 @@ export interface KeyListing {
 }
 
 /** Where a key stands. */
-export type KeyState = "active" | "waiting" | "revoked" | "orphaned" | "unconfirmed";
+export type KeyState = "active" | "waiting" | "revoked" | "orphaned" | "unconfirmed" | Unlisted;
 
 /** The envelope carrying `keys`. */
 export interface KeysEnvelope {

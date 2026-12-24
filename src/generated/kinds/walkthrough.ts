@@ -4,6 +4,7 @@
 
 import type { Line, WalkthroughStep } from "../shared/line.js";
 import type { Reason, Shape } from "../shared/reason.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Where a finished walkthrough leaves the operator. */
 export interface Handover {
@@ -15,10 +16,10 @@ export interface Handover {
  * What the import did with the finished download — the difference between one copy of a
  * file and two.
  */
-export type Link = "hardlinked" | "copied";
+export type Link = "hardlinked" | "copied" | Unlisted;
 
 /** One thing to do next. */
-export type Next = "more-content" | "household" | "client-apps";
+export type Next = "more-content" | "household" | "client-apps" | Unlisted;
 
 /** A walkthrough that stopped: where, why, what the services were saying, and what to do. */
 export interface Stopped {
@@ -81,4 +82,4 @@ export interface WalkthroughReport {
 }
 
 /** What has become of a walkthrough. */
-export type WalkthroughState = "offered" | "skipped" | "searching" | "grabbing" | "downloading" | "importing" | "complete" | "failed" | "abandoned";
+export type WalkthroughState = "offered" | "skipped" | "searching" | "grabbing" | "downloading" | "importing" | "complete" | "failed" | "abandoned" | Unlisted;

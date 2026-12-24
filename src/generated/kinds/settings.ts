@@ -7,6 +7,7 @@ import type { PluginProving } from "../shared/plugin-proving.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Whose a setting or a secret is. */
 export type Owner = OwnerCore | OwnerNamespace;
@@ -94,7 +95,7 @@ export interface SecretEntered {
 }
 
 /** Where a secret's value came from. */
-export type SecretFrom = "operator" | "recipe" | "granted" | "minted";
+export type SecretFrom = "operator" | "recipe" | "granted" | "minted" | Unlisted;
 
 /** One secret, without its value. */
 export interface SecretRead {

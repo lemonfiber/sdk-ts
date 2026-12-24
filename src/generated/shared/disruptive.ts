@@ -8,6 +8,7 @@ import type { Problem, ProblemState, ProblemStep } from "./problem.js";
 import type { ProblemSeverity } from "./problem-severity.js";
 import type { Remedy } from "./remedy.js";
 import type { ValueOrigin } from "./value-origin.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** What checking a finding disturbs, and the narrowing a diagnosis runs it under. */
 export interface Disruptive {
@@ -26,7 +27,7 @@ export interface Disruptive {
  * fill each one arrive over time, so a category may name more than lemonfiber
  * can yet establish.
  */
-export type DoctorCategory = "environment" | "storage" | "network" | "vpn" | "credentials" | "services" | "providers" | "queue" | "config";
+export type DoctorCategory = "environment" | "storage" | "network" | "vpn" | "credentials" | "services" | "providers" | "queue" | "config" | Unlisted;
 
 /**
  * How a single check turned out.

@@ -8,6 +8,7 @@ import type { PluginMark } from "../shared/plugin-mark.js";
 import type { ScheduledService } from "../shared/run-health.js";
 import type { Service, ServiceState } from "../shared/service.js";
 import type { Waiting } from "../shared/waiting.js";
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * What an operation with no bound on it is waiting for.
@@ -17,7 +18,7 @@ import type { Waiting } from "../shared/waiting.js";
  * a phrase carried here instead would be a phrase every later surface had to
  * parse back into the fact it came from.
  */
-export type Awaiting = "downloads" | "images";
+export type Awaiting = "downloads" | "images" | Unlisted;
 
 /**
  * What acting on this stack would take away, one answer per way of acting.

@@ -2,6 +2,8 @@
 // The body `/api/notify/events` takes, and the shapes only it carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** What happened, as a service tells it. */
 export interface NotifyEventsBody {
   /** Whether a problem the service raised about itself is cleared. */
@@ -17,4 +19,4 @@ export interface NotifyEventsBody {
 }
 
 /** One of the four happenings a service tells the core. */
-export type NotifyHappened = "imported" | "failed" | "health" | "added";
+export type NotifyHappened = "imported" | "failed" | "health" | "added" | Unlisted;

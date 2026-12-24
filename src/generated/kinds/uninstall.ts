@@ -2,6 +2,8 @@
 // The `uninstall` envelope, and the shapes only `uninstall` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** One download still coming down when the removal was asked for. */
 export interface Coming {
   /** What it is, as the client names it. */
@@ -67,10 +69,10 @@ export interface Outside {
 }
 
 /** What sort of thing one line of a manifest is. */
-export type Sort = "container" | "network" | "image" | "path";
+export type Sort = "container" | "network" | "image" | "path" | Unlisted;
 
 /** Which of the four removals was asked for. */
-export type Tier = "stop" | "services" | "configuration" | "media";
+export type Tier = "stop" | "services" | "configuration" | "media" | Unlisted;
 
 /** A removal, before or after it happened. */
 export interface Uninstall {

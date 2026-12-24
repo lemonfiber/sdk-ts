@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Criticality } from "./criticality.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One service, as it stands. */
 export interface Service {
@@ -54,4 +55,4 @@ export interface Service {
  * services and needs no comparison table. The declaration order is therefore
  * load-bearing.
  */
-export type ServiceState = "failed" | "crash-looping" | "unhealthy" | "absent" | "stopped" | "starting" | "running" | "healthy" | "host-managed";
+export type ServiceState = "failed" | "crash-looping" | "unhealthy" | "absent" | "stopped" | "starting" | "running" | "healthy" | "host-managed" | Unlisted;

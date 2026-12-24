@@ -4,6 +4,7 @@
 
 import type { Instant } from "../shared/instant.js";
 import type { Tree } from "../shared/tree.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** What a running copy copies, as its reading names it. */
 export type CopiedScope = CopiedScopeWholeStack | CopiedScopeService | CopiedScopeExisting;
@@ -30,7 +31,7 @@ export interface CopiedScopeWholeStack {
 }
 
 /** Whether a copy is a backup or a restore. */
-export type CopyWhat = "backup" | "restore";
+export type CopyWhat = "backup" | "restore" | Unlisted;
 
 /** The envelope carrying `copying`. */
 export interface CopyingEnvelope {

@@ -2,6 +2,8 @@
 // The shapes `catalogue`, `dashboard`, `lifecycle` and `status` all carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * How much a service's absence costs.
  *
@@ -9,4 +11,4 @@
  * report that says a service is down without saying whether that matters
  * leaves them to guess, and the manifest already holds the answer.
  */
-export type Criticality = "critical" | "core" | "important" | "enhancing" | "optional";
+export type Criticality = "critical" | "core" | "important" | "enhancing" | "optional" | Unlisted;

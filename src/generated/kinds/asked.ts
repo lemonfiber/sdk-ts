@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { TitleKind, TitleUnit } from "../shared/title-kind.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** The envelope carrying `asked`. */
 export interface AskedEnvelope {
@@ -43,7 +44,7 @@ export interface AskedReport {
 }
 
 /** What asking for a title came to. */
-export type Became = "asked" | "waiting" | "on-its-way";
+export type Became = "asked" | "waiting" | "on-its-way" | Unlisted;
 
 /**
  * What is left of a member's allowance once an ask is counted, for each kind a limit

@@ -4,6 +4,7 @@
 
 import type { Apis } from "./apis.js";
 import type { ValueOrigin } from "./value-origin.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** What one link reaches, and how that was settled. */
 export type Reaches = ReachesAsked | ReachesByName;
@@ -47,7 +48,7 @@ export interface ReachesByName {
 }
 
 /** Who settled a contest between claimants. */
-export type Whose = "stack" | "operator";
+export type Whose = "stack" | "operator" | Unlisted;
 
 /** One of the stack's links, answered. */
 export interface Wired {
