@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `plugin-claims`, `plugins`, `settings` and `status` all carry.
+// The shapes `lifecycle`, `plugin-claims`, `plugins`, `settings`, `status` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
 import type { Unlisted } from "../unlisted.js";

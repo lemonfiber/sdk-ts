@@ -33,3 +33,22 @@ export interface MoveOffered {
    */
   taking?: PluginTaking[];
 }
+
+/**
+ * A part a first start could not claim, stopped again unless `unstopped` names it still
+ * running.
+ */
+export interface Unclaimed {
+  /**
+   * The service speaking `owner.claim` in front of it, which was asked to claim it; none
+   * where what is installed or what is held back could not be read to find it.
+   */
+  adapter?: string | null;
+  /** The service nobody it trusts holds. */
+  service: string;
+  /**
+   * Why it is not lemonfiber's: open still, a claim that failed, an adapter that did not
+   * answer, or what would say so could not be read.
+   */
+  why: string;
+}

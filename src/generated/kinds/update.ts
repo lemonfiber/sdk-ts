@@ -4,9 +4,12 @@
 
 import type { Notes } from "../shared/changelog-state.js";
 import type { Volume } from "../shared/freshness.js";
-import type { MoveOffered } from "../shared/move-offered.js";
+import type { MoveOffered, Unclaimed } from "../shared/move-offered.js";
+import type { PluginProving } from "../shared/plugin-proving.js";
+import type { Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { Unchecked, Unstopped } from "../shared/unchecked.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Unlisted } from "../unlisted.js";
 
@@ -60,6 +63,11 @@ export interface StackUpdateReport {
   changelog: Notes;
   /** What would move, and what taking each step means. */
   changes: UpdateChange[];
+  /**
+   * Each claim it asked, as a seed reports one: a part somebody else holds reads as
+   * refused and was left running. On a rehearsal, each claim it would ask.
+   */
+  claimed?: Wiring[];
   /** Whether the steps were agreed to, or only shown. */
   confirmed: boolean;
   /**
@@ -104,6 +112,11 @@ export interface StackUpdateReport {
    */
   offer: string;
   /**
+   * Each proof owed a service it started, with what asking it came to; on a rehearsal,
+   * each it would ask, with nothing.
+   */
+  proved?: PluginProving[];
+  /**
    * Where the container engine keeps what the run pulled, as read before the pull:
    * nothing for a run that pulled nothing.
    */
@@ -122,6 +135,28 @@ export interface StackUpdateReport {
   stack_edits: StackEdit[];
   /** The one word the run comes to. */
   state: UpdateState;
+  /**
+   * Every service it started that was stopped again because a proof owed it did not
+   * hold.
+   */
+  stopped?: string[];
+  /**
+   * Why the proofs owed the services it started could not be asked, or what they came
+   * to could not be kept, where it could not.
+   */
+  unasked?: string | null;
+  /**
+   * Each part lemonfiber's record says it holds whose holder it could not check, left
+   * running.
+   */
+  unchecked?: Unchecked[];
+  /** Each part it could not claim, stopped again unless `unstopped` names it. */
+  unclaimed?: Unclaimed[];
+  /**
+   * Every service it started that a claim or a proof did not hold for and that could
+   * not be stopped again, each with why.
+   */
+  unstopped?: Unstopped[];
   /**
    * The operator's overlay and every service it changes, where there is one: merged
    * over the project this run would start, and held to nothing lemonfiber vets.
