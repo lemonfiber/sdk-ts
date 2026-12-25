@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `plugins` and `settings` both carry.
+// The shapes `lifecycle`, `plugins`, `settings` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
 import type { PluginVerdict } from "./plugin-constraint.js";
