@@ -2,6 +2,7 @@
 // The `reset` envelope, and the shapes only `reset` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 
@@ -27,6 +28,13 @@ export interface ResetReport {
    * could not move stays on offer and says why.
    */
   guards?: StackMoveTaken[];
+  /**
+   * Each connection the reset could not put back, and how it stands: a part it could not
+   * claim back, which a confirmed reset stops again with each service started with it, a
+   * part whose adapter does not offer to say who holds it, and a service a claim started
+   * again beside which a sibling the one gate holds was left as it is.
+   */
+  not_put_back?: Wiring[];
   /** The name of this reading, which the reset takes as its yes. */
   offer: string;
   /**
@@ -46,4 +54,9 @@ export interface ResetReport {
    * unconfirmed, would be — each named as it reads in a seed report.
    */
   reverted_connections: string[];
+  /**
+   * Each service a stop of a part the reset could not claim back left running, with why;
+   * none where every such part was stopped.
+   */
+  unstopped?: Unstopped[];
 }
