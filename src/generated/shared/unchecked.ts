@@ -15,14 +15,3 @@ export interface Unchecked {
   /** Why who holds it could not be checked. */
   why: string;
 }
-
-/**
- * A service an act started that a proof owed it did not hold for, left running because it
- * could not be stopped again.
- */
-export interface Unstopped {
-  /** Why it could not be stopped. */
-  because: string;
-  /** The service. */
-  service: string;
-}

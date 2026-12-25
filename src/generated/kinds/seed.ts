@@ -2,7 +2,7 @@
 // The `seed` envelope, and the shapes only `seed` carries.
 // Regenerate with `npm run contract:generate`.
 
-import type { Wiring } from "../shared/seed-severity.js";
+import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { Unlisted } from "../unlisted.js";
 
 /**
@@ -34,6 +34,11 @@ export interface SeedReport {
    * instruction to run it for real rather than to run it again.
    */
   rehearsed: boolean;
+  /**
+   * Each service a stop of a part the seed could not claim left running, with why;
+   * none where every such part was stopped.
+   */
+  unstopped?: Unstopped[];
   /** Every connection attempted, and how each turned out. */
   wirings: Wiring[];
 }

@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `lifecycle`, `seed`, `settings` and `update` all carry.
+// The shapes `lifecycle`, `reset`, `seed`, `settings` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /**
@@ -144,6 +144,11 @@ export interface SeedStateRefused {
  * answered.
  */
 export interface SeedStateRestarted {
+  /**
+   * A service started with it that the one gate holds back, left as it was, and
+   * why; absent where none was left.
+   */
+  left?: string | null;
   /** The service started again. */
   service: string;
   state: "restarted";
@@ -255,6 +260,17 @@ export interface SeedStateWouldWire {
    * be asked.
    */
   yours?: string | null;
+}
+
+/**
+ * A service an act started that a proof owed it did not hold for, left running because it
+ * could not be stopped again.
+ */
+export interface Unstopped {
+  /** Why it could not be stopped. */
+  because: string;
+  /** The service. */
+  service: string;
 }
 
 /** One connection, and how it turned out. */
