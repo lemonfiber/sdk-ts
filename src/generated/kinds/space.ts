@@ -4,6 +4,7 @@
 
 import type { Candidate } from "../shared/candidate.js";
 import type { Level, Volume } from "../shared/freshness.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One line of the accounting. */
 export interface Consumption {
@@ -86,7 +87,7 @@ export interface Reckoning {
 }
 
 /** What getting a line's room back costs. */
-export type Reclaim = "by_losing_content" | "in_progress" | "at_the_cost_of_ratio" | "the_easy_win" | "already_have_it" | "marginally" | "you_said_not";
+export type Reclaim = "by_losing_content" | "in_progress" | "at_the_cost_of_ratio" | "the_easy_win" | "already_have_it" | "marginally" | "you_said_not" | Unlisted;
 
 /** What became of an answered cleanup. */
 export interface Reclaimed {

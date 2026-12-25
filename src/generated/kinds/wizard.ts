@@ -6,6 +6,7 @@ import type { Choosable } from "../shared/choosable.js";
 import type { SetupHouse } from "../shared/locale.js";
 import type { SetUp } from "../shared/set-up.js";
 import type { SettingReport, Validation } from "../shared/setting-report.js";
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * One question the VPN step asks of the service filling `network.egress-guard`.
@@ -59,7 +60,7 @@ export interface GuardQuestionValue {
  * mid-write — are read off the world rather than trusted from a file (see
  * [`Status`]).
  */
-export type Phase = "in-progress" | "reviewing" | "applying" | "applied";
+export type Phase = "in-progress" | "reviewing" | "applying" | "applied" | Unlisted;
 
 /**
  * Whether a walk through setup was carried out or rehearsed, written as the bare
@@ -212,4 +213,4 @@ export interface WizardReport {
  * here yet: they arrive with the features they drive, and this machine covers
  * the read-only phase that precedes them.
  */
-export type WizardStep = "welcome" | "preflight" | "prerequisites" | "protocols" | "vpn" | "data-location" | "credentials" | "indexer-protocol" | "provider" | "service-user" | "library" | "household" | "notifications" | "autostart" | "review";
+export type WizardStep = "welcome" | "preflight" | "prerequisites" | "protocols" | "vpn" | "data-location" | "credentials" | "indexer-protocol" | "provider" | "service-user" | "library" | "household" | "notifications" | "autostart" | "review" | Unlisted;

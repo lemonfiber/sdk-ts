@@ -3,9 +3,10 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "./instant.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Whether a credential crosses to a third-party plugin. */
-export type CredentialGrantState = "granted" | "waiting";
+export type CredentialGrantState = "granted" | "waiting" | Unlisted;
 
 /**
  * A credential granted to a third-party plugin, another service's or the operator's own,
@@ -37,4 +38,4 @@ export interface CredentialGranted {
 }
 
 /** Whose credential a grant carries, as every surface reads it. */
-export type GrantOwner = "service" | "operator";
+export type GrantOwner = "service" | "operator" | Unlisted;

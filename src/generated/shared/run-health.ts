@@ -3,9 +3,10 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { ScheduledRun } from "./scheduled-run.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How a run-and-exit service's last run exited. */
-export type RunHealth = "not-run" | "succeeded" | "failed";
+export type RunHealth = "not-run" | "succeeded" | "failed" | Unlisted;
 
 /** One run-and-exit service, as its runs left it. */
 export interface ScheduledService {

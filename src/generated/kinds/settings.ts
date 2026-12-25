@@ -4,9 +4,12 @@
 
 import type { Choosable } from "../shared/choosable.js";
 import type { PluginProving } from "../shared/plugin-proving.js";
+import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { Unchecked } from "../shared/unchecked.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** Whose a setting or a secret is. */
 export type Owner = OwnerCore | OwnerNamespace;
@@ -57,6 +60,17 @@ export interface ReaderDefault {
 
 /** A secret the operator entered for a service waiting for it, never with its value. */
 export interface SecretEntered {
+  /**
+   * Each claim the first start of a service it starts asked, as a seed reports one: a
+   * part somebody else holds reads as refused and was left running. On a rehearsal, each
+   * claim it would ask.
+   */
+  claimed?: Wiring[];
+  /**
+   * Every service held back that it releases while no running form holds it, which the
+   * next start of a form holding it starts.
+   */
+  deferred?: string[];
   /** Whether a value is held now: false only on a rehearsal, which keeps nothing. */
   held: boolean;
   /** Each proof owed a service it starts, with what asking it came to. */
@@ -77,6 +91,11 @@ export interface SecretEntered {
    * could not be kept, where it could not.
    */
   unasked?: string | null;
+  /**
+   * Each part lemonfiber's record says it holds that its start left running, since who
+   * holds it could not be checked, with the adapter asked and why.
+   */
+  unchecked?: Unchecked[];
   /** Why the services it restarts or starts were not, where they were not. */
   unrestarted?: string | null;
   /**
@@ -89,7 +108,7 @@ export interface SecretEntered {
 }
 
 /** Where a secret's value came from. */
-export type SecretFrom = "operator" | "recipe" | "granted" | "minted";
+export type SecretFrom = "operator" | "recipe" | "granted" | "minted" | Unlisted;
 
 /** One secret, without its value. */
 export interface SecretRead {
@@ -111,6 +130,17 @@ export interface SettingChange {
   agreement: string;
   /** Whether it was written. */
   applied: boolean;
+  /**
+   * Each claim the first start of a service it starts asked, as a seed reports one: a
+   * part somebody else holds reads as refused and was left running. On a rehearsal, each
+   * claim it would ask.
+   */
+  claimed?: Wiring[];
+  /**
+   * Every service held back that the change releases while no running form holds it,
+   * which the next start of a form holding it starts.
+   */
+  deferred?: string[];
   /** Each proof owed a service it starts, with what asking it came to. */
   proved: PluginProving[];
   /** Every service whose entry the change regenerates. */
@@ -134,6 +164,11 @@ export interface SettingChange {
    * could not be kept, where it could not.
    */
   unasked?: string | null;
+  /**
+   * Each part lemonfiber's record says it holds that its start left running, since who
+   * holds it could not be checked, with the adapter asked and why.
+   */
+  unchecked?: Unchecked[];
   /** Why the services it restarts were not restarted, where they were not. */
   unrestarted?: string | null;
   /**
@@ -257,15 +292,4 @@ export interface SettingsReport {
    * with what it waits for, as status names them.
    */
   waiting: Waiting[];
-}
-
-/**
- * A service an act started that a proof owed it did not hold for, left running because it
- * could not be stopped again.
- */
-export interface Unstopped {
-  /** Why it could not be stopped. */
-  because: string;
-  /** The service. */
-  service: string;
 }

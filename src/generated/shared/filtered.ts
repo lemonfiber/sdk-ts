@@ -2,6 +2,8 @@
 // The shapes `lifecycle`, `preview` and `status` all carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** A service a closure asked for that the configuration leaves out, and why. */
 export interface Filtered {
   /** The forms that asked for it, in the order the stack declares them. */
@@ -23,4 +25,4 @@ export interface Filtered {
  * reaches an operator. A profile left out of a closure is only half reported
  * without the provider it wanted.
  */
-export type StackProtocol = "usenet" | "torrent";
+export type StackProtocol = "usenet" | "torrent" | Unlisted;

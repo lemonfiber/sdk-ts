@@ -4,6 +4,7 @@
 
 import type { Protocols } from "../shared/protocols.js";
 import type { SetUp } from "../shared/set-up.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** The user and group the stack's services run as. */
 export interface ServiceUser {
@@ -43,4 +44,4 @@ export interface SettledReport {
 }
 
 /** Where the user the services run as comes from. */
-export type UserFrom = "set" | "part-set" | "stack-owner";
+export type UserFrom = "set" | "part-set" | "stack-owner" | Unlisted;

@@ -4,6 +4,7 @@
 
 import type { MemberAsking } from "../shared/asking-standing.js";
 import type { TitleKind, TitleUnit } from "../shared/title-kind.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One title a member's search found. */
 export interface Askable {
@@ -64,4 +65,4 @@ export interface AskableReport {
 }
 
 /** Where a title a member's search found stands in the house. */
-export type Stands = "here" | "partly-here" | "on-its-way" | "askable";
+export type Stands = "here" | "partly-here" | "on-its-way" | "askable" | Unlisted;

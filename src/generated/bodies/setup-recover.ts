@@ -2,6 +2,8 @@
 // The body `/api/setup/recover` takes, and the shapes only it carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * What to do about an interrupted apply, once one is found.
  *
@@ -13,7 +15,7 @@
  * process: a browser sends the one the operator picked by the name it is written
  * under here.
  */
-export type Choice = "resume" | "roll-back" | "start-over";
+export type Choice = "resume" | "roll-back" | "start-over" | Unlisted;
 
 /**
  * The way out of an interrupted apply a caller picked.

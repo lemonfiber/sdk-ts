@@ -5,6 +5,7 @@
 import type { Propagation } from "../shared/credential-reach.js";
 import type { SettingReport, Validation } from "../shared/setting-report.js";
 import type { Stance } from "../shared/stance.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One download still coming down when a reduction was asked for. */
 export interface Active {
@@ -93,7 +94,7 @@ export interface ConfigReport {
 }
 
 /** What changing a decision costs. */
-export type Cost = "cheap" | "consequential";
+export type Cost = "cheap" | "consequential" | Unlisted;
 
 /**
  * What a thing a declaration covers is, read off where it was found.
@@ -101,7 +102,7 @@ export type Cost = "cheap" | "consequential";
  * Never off its name, since a stack may name a service `config`: one area can cover a
  * service, a file and a setting at once, each listed as what it is.
  */
-export type CoveredKind = "service" | "path" | "setting";
+export type CoveredKind = "service" | "path" | "setting" | Unlisted;
 
 /** One thing a declaration covers. */
 export interface CoveredReport {
@@ -115,7 +116,7 @@ export interface CoveredReport {
 }
 
 /** The setting an answer setup writes is held in. */
-export type DecisionKey = "DATA_ROOT" | "MEDIA_SERVER_MODE" | "LEMONFIBER_USENET" | "LEMONFIBER_TORRENT" | "LEMONFIBER_VPN" | "PUID" | "PGID" | "VPN_PROVIDER" | "INDEXER_URL" | "INDEXER_APIKEY" | "INDEXER_PROTOCOL" | "USENET_HOST" | "USENET_PORT" | "USENET_USER" | "USENET_PASS" | "USENET_TLS" | "LEMONFIBER_FRONT_DOOR" | "TZ" | "LEMONFIBER_LOCALE";
+export type DecisionKey = "DATA_ROOT" | "MEDIA_SERVER_MODE" | "LEMONFIBER_USENET" | "LEMONFIBER_TORRENT" | "LEMONFIBER_VPN" | "PUID" | "PGID" | "VPN_PROVIDER" | "INDEXER_URL" | "INDEXER_APIKEY" | "INDEXER_PROTOCOL" | "USENET_HOST" | "USENET_PORT" | "USENET_USER" | "USENET_PASS" | "USENET_TLS" | "LEMONFIBER_FRONT_DOOR" | "TZ" | "LEMONFIBER_LOCALE" | Unlisted;
 
 /** One answer setup writes, as it can be changed afterwards. */
 export interface DecisionReport {

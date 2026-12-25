@@ -2,6 +2,8 @@
 // The shapes `askable`, `dashboard`, `household` and `invitation` all carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * What happens to what a household member asks for.
  *
@@ -14,4 +16,4 @@
  * member rather than for the house, which is why what a surface offers is a policy and,
  * separately, who it is for.
  */
-export type Policy = "trusted" | "within-a-limit" | "everything-waits";
+export type Policy = "trusted" | "within-a-limit" | "everything-waits" | Unlisted;

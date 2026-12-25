@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "../shared/instant.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One change lemonfiber made, and whether it could be put back. */
 export interface ChangeReport {
@@ -47,7 +48,7 @@ export interface ChangeReport {
  * be one of three: a surface that lays out a history branches on it, and a set the
  * contract names is one a generated reader can match exhaustively.
  */
-export type ChangeReversal = "whole" | "partial" | "none";
+export type ChangeReversal = "whole" | "partial" | "none" | Unlisted;
 
 /** The envelope carrying `history`. */
 export interface HistoryEnvelope {

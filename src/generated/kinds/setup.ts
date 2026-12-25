@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Protocols } from "../shared/protocols.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** The envelope carrying `setup`. */
 export interface SetupEnvelope {
@@ -14,7 +15,7 @@ export interface SetupEnvelope {
 }
 
 /** How a setup run ended. */
-export type SetupOutcome = "applied" | "abandoned" | "already-set-up";
+export type SetupOutcome = "applied" | "abandoned" | "already-set-up" | Unlisted;
 
 /**
  * What a setup run came to, and what it settled on.

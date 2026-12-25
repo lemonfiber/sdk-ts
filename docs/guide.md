@@ -113,6 +113,33 @@ share, is exported from `@lemonfiber/sdk-ts/contract`:
 import type { StatusReport } from "@lemonfiber/sdk-ts/contract";
 ```
 
+A stack newer than this package may answer with a word of a closed set that the
+contract it was generated from does not list: a state, an outcome, a reason.
+The word arrives exactly as the stack sent it, so every union of words the
+contract defines admits `Unlisted` beside the words it lists, and a `switch`
+over one needs a `default`:
+
+```ts
+import type { CapabilityState } from "@lemonfiber/sdk-ts/contract";
+
+function said(state: CapabilityState): string {
+  switch (state) {
+    case "available":
+      return "You can use it";
+    case "unconfigured":
+    case "unpermitted":
+      return "Not for you right now";
+    default:
+      return `This app is older than the stack, which says ${state}`;
+  }
+}
+```
+
+`Unlisted` is a string no listed word is, and no plain string is either, so
+the compiler still refuses a misspelt word where a body takes one. The tag that
+tells the variants of a union of objects apart stays the words it lists, so
+comparing it still narrows to one variant.
+
 ## Secrets in what is printed
 
 The contract marks each value that is a secret, such as a session's token or a

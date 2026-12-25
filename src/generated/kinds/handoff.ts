@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "../shared/instant.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One app a device can be pointed at the stack with, and the code that points it. */
 export interface HandoffClient {
@@ -38,7 +39,7 @@ export interface HandoffEnvelope {
  * control. A sentence written here would have to pick one of them, and every other
  * surface would then be showing somebody an instruction it cannot carry out.
  */
-export type HandoffRemedy = "invite" | "ask-again" | "start-server" | "record-address";
+export type HandoffRemedy = "invite" | "ask-again" | "start-server" | "record-address" | Unlisted;
 
 /**
  * Where one person's hand-off stands, and what to hand them.
@@ -121,4 +122,4 @@ export interface HandoffSession {
  * is the server's to say, and a copy kept here would go on saying it after the person
  * signed out.
  */
-export type HandoffState = "unprovisioned" | "ready" | "pending" | "connected" | "failed";
+export type HandoffState = "unprovisioned" | "ready" | "pending" | "connected" | "failed" | Unlisted;

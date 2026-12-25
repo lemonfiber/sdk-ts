@@ -2,6 +2,8 @@
 // The `hosting` envelope, and the shapes only `hosting` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** What one run of this command did to the machine. */
 export interface Changed {
   /** Whether it installed it, rather than took it back. */
@@ -43,7 +45,7 @@ export interface HostedCommand {
  * requirement names, and a reading that spelled them differently would be a
  * second vocabulary for one set of facts.
  */
-export type Hosting = "not-hosted" | "hosted" | "installed-unverified" | "stopped" | "orphaned" | "unsupported";
+export type Hosting = "not-hosted" | "hosted" | "installed-unverified" | "stopped" | "orphaned" | "unsupported" | Unlisted;
 
 /** The envelope carrying `hosting`. */
 export interface HostingEnvelope {
@@ -88,4 +90,4 @@ export interface HostingReport {
  * nothing is known about, and guessing at a manager is how a report comes to
  * claim a platform it never asked.
  */
-export type Manager = "launchd" | "systemd" | "task-scheduler" | "unsupported";
+export type Manager = "launchd" | "systemd" | "task-scheduler" | "unsupported" | Unlisted;

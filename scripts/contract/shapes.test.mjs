@@ -60,7 +60,7 @@ describe("writing a shape", () => {
     expect(source).toContain("  cause?: Problem | null;");
     expect(source).toContain("  /** The stable identifier. */\n  code: Code;");
     expect(source).toContain("  remedies: string[];");
-    expect(source).toContain('  severity: "advisory" | "error";');
+    expect(source).toContain('  severity: "advisory" | "error" | Unlisted;');
     expect(source).toContain("/**\n * A stable identifier.\n *\n * Never recycled.\n */\nexport type Code = string;");
   });
 
@@ -121,7 +121,7 @@ describe("writing a shape", () => {
     const source = sources(
       artefact({ word: kind({ $ref: "#/$defs/Either" }, { Either: either, Tagged: tagged, Code: CODE }) }),
     ).get("kinds/word.ts");
-    expect(source).toContain('export type Either = "nothing" | EitherA | EitherVariant3 | Code;');
+    expect(source).toContain('export type Either = "nothing" | Unlisted | EitherA | EitherVariant3 | Code;');
     expect(source).toContain("export type Tagged = TaggedVariant1 | TaggedTwo;");
   });
 

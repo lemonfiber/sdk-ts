@@ -5,6 +5,7 @@
 import type { GrantOwner } from "../credential-grant-state.js";
 import type { CuratorId } from "../curator-id.js";
 import type { Instant } from "../instant.js";
+import type { Unlisted } from "../../unlisted.js";
 
 /**
  * What an undo does.
@@ -424,10 +425,10 @@ export interface ActionWithdraw {
 }
 
 /** What a member asks a curator of books for. */
-export type BookUnit = "book" | "author" | "series";
+export type BookUnit = "book" | "author" | "series" | Unlisted;
 
 /** What a member asks a curator of music for. */
-export type MusicUnit = "album" | "artist";
+export type MusicUnit = "album" | "artist" | Unlisted;
 
 /**
  * A credential the operator granted a third-party plugin, another service's or the
@@ -504,4 +505,4 @@ export interface UnitMusic {
  * Whether a title a curator of video files is a series or a film, as a document that
  * names one of those two alone publishes it.
  */
-export type VideoKind = "tv" | "movies";
+export type VideoKind = "tv" | "movies" | Unlisted;

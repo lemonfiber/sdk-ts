@@ -2,6 +2,8 @@
 // The `removal` envelope, and the shapes only `removal` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * What removing somebody costs, and what it did.
  *
@@ -65,4 +67,4 @@ export interface RemovalEnvelope {
  * they can do nothing either way, and a failure at the second leaves an account that
  * cannot sign in rather than somebody who can still watch.
  */
-export type Revoked = "everywhere" | "media-server-only" | "nothing";
+export type Revoked = "everywhere" | "media-server-only" | "nothing" | Unlisted;

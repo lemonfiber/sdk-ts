@@ -8,6 +8,7 @@ import type { Obstacle } from "./obstacle.js";
 import type { Policy } from "./policy.js";
 import type { TitleKind, TitleUnit } from "./title-kind.js";
 import type { Unrated } from "./unrated.js";
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * About how much room one request will want.
@@ -268,7 +269,7 @@ export interface MemberRequest {
  * password is wrong. What unlocks it is a reissue, which is the operator's to do, so the
  * operator is the one who has to be able to see it.
  */
-export type MemberStanding = "invited" | "expired" | "declined" | "active" | "suspended";
+export type MemberStanding = "invited" | "expired" | "declined" | "active" | "suspended" | Unlisted;
 
 /** Where a refusal's words were carried, and when. */
 export interface Passed {
@@ -354,7 +355,7 @@ export interface Refused {
  * that a release was grabbed but not imported, only that it is on its way. The trace is
  * where that detail stays, and a request names the item so it can be asked for.
  */
-export type RequestState = "waiting-for-approval" | "declined" | "failed" | "getting" | "partly-here" | "here" | "gone";
+export type RequestState = "waiting-for-approval" | "declined" | "failed" | "getting" | "partly-here" | "here" | "gone" | Unlisted;
 
 /**
  * What one member is held to, in the words a household would use.
@@ -365,4 +366,4 @@ export type RequestState = "waiting-for-approval" | "declined" | "failed" | "get
  * watch something but can pull it into the library has parents who set a limit and got
  * half of one.
  */
-export type Restriction = "unrestricted" | "rating-limited" | "library-limited" | "both" | "inconsistent";
+export type Restriction = "unrestricted" | "rating-limited" | "library-limited" | "both" | "inconsistent" | Unlisted;

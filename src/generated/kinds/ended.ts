@@ -2,6 +2,8 @@
 // The `ended` envelope, and the shapes only `ended` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** Work that ended before it finished: its name, what it was, and why it ended. */
 export interface Ended {
   /** The action that was asked for, as it was named. */
@@ -22,4 +24,4 @@ export interface EndedEnvelope {
 }
 
 /** Why work ended before it finished. */
-export type JobEnding = "released" | "let-go" | "quiet";
+export type JobEnding = "released" | "let-go" | "quiet" | Unlisted;

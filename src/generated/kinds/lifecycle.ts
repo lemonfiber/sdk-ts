@@ -6,11 +6,15 @@ import type { Condition } from "../shared/condition.js";
 import type { ConflictReport } from "../shared/conflict-report.js";
 import type { Plan, UpInstallOffered } from "../shared/dropped.js";
 import type { Forwarded } from "../shared/forwarded.js";
-import type { MoveOffered } from "../shared/move-offered.js";
+import type { MoveOffered, Unclaimed } from "../shared/move-offered.js";
+import type { PluginProving } from "../shared/plugin-proving.js";
+import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { Service } from "../shared/service.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { Unchecked } from "../shared/unchecked.js";
 import type { Unvetted } from "../shared/unvetted.js";
+import type { Waiting } from "../shared/waiting.js";
 
 /** The envelope carrying `lifecycle`. */
 export interface LifecycleEnvelope {
@@ -25,6 +29,11 @@ export interface LifecycleEnvelope {
 export interface LifecycleReport {
   /** The Compose subcommand that was run. */
   action: string;
+  /**
+   * Each claim it asked, as a seed reports one: a part somebody else holds reads as
+   * refused and was left running. On a rehearsal, each claim it would ask.
+   */
+  claimed?: Wiring[];
   /** The exact command, so what happened is never a matter of trust. */
   command: string[];
   /** What those services amount to, as one word. */
@@ -119,6 +128,11 @@ export interface LifecycleReport {
    * operator meeting a bind failure knows who is holding the port.
    */
   port_conflicts?: ConflictReport[];
+  /**
+   * Each proof owed a service it started, with what asking it came to; on a rehearsal,
+   * each it would ask, with nothing.
+   */
+  proved?: PluginProving[];
   /** Whether this was a rehearsal. */
   rehearsed: boolean;
   /**
@@ -152,6 +166,11 @@ export interface LifecycleReport {
   /** The exit status, absent for a rehearsal or a signalled process. */
   status?: number | null;
   /**
+   * Every service it started that was stopped again because a proof owed it did not
+   * hold.
+   */
+  stopped?: string[];
+  /**
    * Every network the engine holds for the project that the project no longer
    * declares, by the engine's name: disconnected and taken away before a start, or
    * named and left by a rehearsal. Empty for every other action.
@@ -163,6 +182,18 @@ export interface LifecycleReport {
    * on purpose.
    */
   switched?: Switched | null;
+  /**
+   * Why the proofs owed the services it started could not be asked, or what they came
+   * to could not be kept, where it could not.
+   */
+  unasked?: string | null;
+  /**
+   * Each part lemonfiber's record says it holds whose holder it could not check, left
+   * running.
+   */
+  unchecked?: Unchecked[];
+  /** Each part it could not claim, stopped again unless `unstopped` names it. */
+  unclaimed?: Unclaimed[];
   /**
    * Each service declaring egress a start holds back because no egress can be written
    * for it, in words naming it and why. Empty for every other action.
@@ -179,10 +210,21 @@ export interface LifecycleReport {
    */
   unrendered?: string[];
   /**
+   * Every service it started that a claim or a proof did not hold for and that could
+   * not be stopped again, each with why.
+   */
+  unstopped?: Unstopped[];
+  /**
    * The operator's overlay and every service it changes, where there is one: merged
    * over the project this run starts, and held to nothing lemonfiber vets.
    */
   unvetted?: Unvetted | null;
+  /**
+   * Each service a start holds back until the operator gives what it needs to start, and
+   * each held back with one, with everything it waits for and never a value: neither
+   * started nor waited on, and not among the services. Empty for every other action.
+   */
+  waiting?: Waiting[];
   /**
    * What holding the outside watcher to the stack's monitors came to, where it was
    * more than held already: given them, or why not. Absent where it already held them

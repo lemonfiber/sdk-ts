@@ -4,6 +4,7 @@
 
 import type { Policy } from "../shared/policy.js";
 import type { Unrated } from "../shared/unrated.js";
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * One invitation, as it was just made.
@@ -183,7 +184,7 @@ export interface InvitationEnvelope {
  * these is an answer, and which one it is decides what there is to say rather than
  * whether anything worked.
  */
-export type InvitationStanding = "made" | "waiting" | "joined" | "reset";
+export type InvitationStanding = "made" | "waiting" | "joined" | "reset" | Unlisted;
 
 /**
  * Whether the request service has been given an account for the household yet.
@@ -197,4 +198,4 @@ export type InvitationStanding = "made" | "waiting" | "joined" | "reset";
  * invites somebody during an outage has still invited them, and what they cannot do
  * yet is worth one line rather than a refusal.
  */
-export type Linked = "made" | "not-yet" | "not-tried";
+export type Linked = "made" | "not-yet" | "not-tried" | Unlisted;

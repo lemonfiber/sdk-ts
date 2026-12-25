@@ -8,6 +8,7 @@ import type { HouseholdReport } from "../../shared/estimate.js";
 import type { Instant } from "../../shared/instant.js";
 import type { ProblemSeverity } from "../../shared/problem-severity.js";
 import type { Service } from "../../shared/service.js";
+import type { Unlisted } from "../../unlisted.js";
 
 /** One thing that is wrong, as the expanded summary lists it. */
 export interface Affected {
@@ -89,7 +90,7 @@ export interface Downloader {
 }
 
 /** Whether a download client is fetching, as it reads it back. */
-export type DownloaderState = "paused" | "fetching" | "unknown";
+export type DownloaderState = "paused" | "fetching" | "unknown" | Unlisted;
 
 export interface Duration {
   nanos: number;
@@ -100,7 +101,7 @@ export interface Duration {
  * Whether imports are hardlinking or copying — the difference between an import
  * that is free and one that doubles the disk it uses.
  */
-export type Hardlink = "linking" | "copying" | "unknown";
+export type Hardlink = "linking" | "copying" | "unknown" | Unlisted;
 
 /**
  * What the stack amounts to.
@@ -108,7 +109,7 @@ export type Hardlink = "linking" | "copying" | "unknown";
  * Ordered from best to worst, so the worst of several is a `max` and there is no
  * second place to encode the ranking.
  */
-export type HealthStanding = "healthy" | "stopped" | "unconfigured" | "advisory" | "degraded" | "broken" | "critical" | "unknown";
+export type HealthStanding = "healthy" | "stopped" | "unconfigured" | "advisory" | "degraded" | "broken" | "critical" | "unknown" | Unlisted;
 
 /** The one-line summary, and what it expands to. */
 export interface HealthSummary {
@@ -419,7 +420,7 @@ export interface Queue {
  * Ordered by how much of the operator's attention each deserves, worst first, so
  * a summary that leads with the worst category needs no second ranking.
  */
-export type Stall = "redownload-loop" | "repeated-import-failure" | "completed-not-imported" | "orphaned" | "stalled-download" | "waiting-indefinitely" | "slow";
+export type Stall = "redownload-loop" | "repeated-import-failure" | "completed-not-imported" | "orphaned" | "stalled-download" | "waiting-indefinitely" | "slow" | Unlisted;
 
 /** The storage picture: what is free, when it runs out, and whether imports link. */
 export interface Storage {
@@ -479,7 +480,7 @@ export interface Stuck {
  * directions: a healthy stack can be shown through half-failing telemetry, and a
  * perfectly refreshing screen can be reporting a stack that is on fire.
  */
-export type Telemetry = "live" | "degraded" | "disconnected" | "no-stack" | "unconfigured";
+export type Telemetry = "live" | "degraded" | "disconnected" | "no-stack" | "unconfigured" | Unlisted;
 
 /** One active download, as the dashboard shows it. */
 export interface Transfer {

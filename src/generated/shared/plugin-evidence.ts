@@ -2,6 +2,8 @@
 // The shapes `plugin-claims` and `plugins` both carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /**
  * What the verdicts in a report were reached against.
  *
@@ -14,4 +16,4 @@
  * passes. Naming the axis now is what made the second kind of evidence a change the
  * compiler walked somebody through rather than one they had to remember.
  */
-export type PluginEvidence = "recordings" | "service";
+export type PluginEvidence = "recordings" | "service" | Unlisted;

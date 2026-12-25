@@ -5,6 +5,7 @@
 import type { Disposition, MusicChoice } from "../shared/disposition.js";
 import type { Proof } from "../shared/proof.js";
 import type { StackEdit } from "../shared/stack-edit.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** One custom format a release matches, and what the profile gives it. */
 export interface FormatContribution {
@@ -51,7 +52,7 @@ export interface PresetChoice {
 }
 
 /** Which of a quality profile's two limits a change is to. */
-export type ProfileLimit = "minimum" | "cutoff";
+export type ProfileLimit = "minimum" | "cutoff" | Unlisted;
 
 /** The envelope carrying `quality`. */
 export interface QualityEnvelope {
@@ -179,7 +180,7 @@ export interface ScoreExplained {
 }
 
 /** How a release's total stands against the profile it answers. */
-export type ScoreStanding = "below-minimum" | "taken" | "at-cutoff" | "unprofiled" | "unknown";
+export type ScoreStanding = "below-minimum" | "taken" | "at-cutoff" | "unprofiled" | "unknown" | Unlisted;
 
 /** What a sync asked of lemonfiber did with one curator. */
 export type SyncApplied = SyncAppliedWritten | SyncAppliedRehearsed | SyncAppliedUnchanged | SyncAppliedKept | SyncAppliedRefused;
@@ -234,4 +235,4 @@ export interface SyncDiff {
 }
 
 /** Where a quality sync stands with one curator. */
-export type SyncState = "unconfigured" | "in-sync" | "drift" | "previewed" | "waiting" | "failed" | "unreached" | "conflict" | "source-unavailable";
+export type SyncState = "unconfigured" | "in-sync" | "drift" | "previewed" | "waiting" | "failed" | "unreached" | "conflict" | "source-unavailable" | Unlisted;

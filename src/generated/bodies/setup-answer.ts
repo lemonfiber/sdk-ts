@@ -4,9 +4,10 @@
 
 import type { SetupHouse } from "../shared/locale.js";
 import type { Protocols } from "../shared/protocols.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How much an operator wants to be told. */
-export type Appetite = "problems-only" | "with-completions" | "everything";
+export type Appetite = "problems-only" | "with-completions" | "everything" | Unlisted;
 
 /**
  * An indexer credential the operator supplied, and whether it was proven.
@@ -33,13 +34,13 @@ export interface Indexer {
  * The protocol an indexer's releases are fetched over, which decides what the indexer
  * search holds it as.
  */
-export type IndexerProtocol = "torrent" | "usenet";
+export type IndexerProtocol = "torrent" | "usenet" | Unlisted;
 
 /**
  * How the operator wants their existing and downloaded media served, where they
  * want it served at all.
  */
-export type Library = "none" | "container" | "host";
+export type Library = "none" | "container" | "host" | Unlisted;
 
 /**
  * A Usenet provider login the operator supplied, and whether it was proven.
@@ -181,4 +182,4 @@ export interface SetupVpnCarryingCarrying {
 }
 
 /** Either answer, in a word. */
-export type SetupVpnSaid = "carrying" | "absent";
+export type SetupVpnSaid = "carrying" | "absent" | Unlisted;

@@ -59,10 +59,13 @@ const isListed = (code: string | undefined): code is RefusalCode =>
   code !== undefined && isRefusalCode(code);
 
 /**
-A problem carrying the code it was refused with, where the contract lists it.
+A problem carrying the code it was refused with: as `code` where the contract
+lists it, and as `unlistedCode`, as it arrived, where it does not.
 */
-const carrying = (problem: Problem, code: string | undefined): Problem =>
-  isListed(code) ? { ...problem, code } : problem;
+const carrying = (problem: Problem, code: string | undefined): Problem => {
+  if (code === undefined) return problem;
+  return isListed(code) ? { ...problem, code } : { ...problem, unlistedCode: code };
+};
 
 /**
 What opens something other than a sentence: a JSON body, or markup from
@@ -130,14 +133,16 @@ would close that door by discarding the surface's own refusals, which is the
 larger loss of the two.
 
 A refusal's code, where the contract lists it, is carried on the problem it is
-read as. A code the contract does not list reads as none.
+read as. A code the contract does not list is carried as `unlistedCode`, as it
+arrived, and the refusal is read by its status alone.
 
 A request turned away at 401 or 403 is read from its code. The key's code is
 `refused`, carrying it. Any other listed code is `declined`, carrying the code
 and lemonfiber's sentence, since what it objects to is who is asking or where
 from and a new key would not help. No code, a code the contract does not list,
 or a listed code with no sentence beside it is read from the status alone,
-which for these two is the key — `refused`, carrying no code and no sentence.
+which for these two is the key — `refused`, carrying no sentence, and carrying
+a code the contract does not list as `unlistedCode`.
 
 Too many wrong attempts, at 429, is `too-many`, carrying how many seconds are
 left where `retryAfter`, the answer's `Retry-After`, gives a count of them.
@@ -167,7 +172,7 @@ function secondsIn(retryAfter: string | null | undefined): number | undefined {
 The problem a request turned away at 401 or 403 is, given what its body said.
 */
 function turnedAway({ sentence, code }: Said): Problem {
-  if (!isListed(code)) return refused();
+  if (!isListed(code)) return carrying(refused(), code);
   if (isTheKey(code)) return { ...refused(), code };
   if (sentence === undefined) return refused();
   return declined(sentence, code);

@@ -4,13 +4,17 @@
 
 import type { Notes } from "../shared/changelog-state.js";
 import type { Volume } from "../shared/freshness.js";
-import type { MoveOffered } from "../shared/move-offered.js";
+import type { MoveOffered, Unclaimed } from "../shared/move-offered.js";
+import type { PluginProving } from "../shared/plugin-proving.js";
+import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { Unchecked } from "../shared/unchecked.js";
 import type { Unvetted } from "../shared/unvetted.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** How one service's update ended. */
-export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached";
+export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached" | Unlisted;
 
 /**
  * How large a step from one version to another is.
@@ -20,7 +24,7 @@ export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached";
  * the work that breaks configurations, and the two behind it are where it puts the
  * work that does not.
  */
-export type Jump = "major" | "minor" | "patch" | "untellable";
+export type Jump = "major" | "minor" | "patch" | "untellable" | Unlisted;
 
 /** Where the container engine keeps what an update pulls, as read before it pulls. */
 export type Room = RoomMeasured | RoomUnverified;
@@ -59,6 +63,11 @@ export interface StackUpdateReport {
   changelog: Notes;
   /** What would move, and what taking each step means. */
   changes: UpdateChange[];
+  /**
+   * Each claim it asked, as a seed reports one: a part somebody else holds reads as
+   * refused and was left running. On a rehearsal, each claim it would ask.
+   */
+  claimed?: Wiring[];
   /** Whether the steps were agreed to, or only shown. */
   confirmed: boolean;
   /**
@@ -79,6 +88,12 @@ export interface StackUpdateReport {
    */
   halted?: string | null;
   /**
+   * Each service a change moves that the stack holds back, so the run moved none of
+   * them: each stays a change the next update offers, and its first start runs it on
+   * the release it is pinned to.
+   */
+  held?: string[];
+  /**
    * What the download clients are still working on, named so an operator can
    * tell whether the thing they have been waiting for is among them.
    */
@@ -96,6 +111,11 @@ export interface StackUpdateReport {
    * steps or is refused.
    */
   offer: string;
+  /**
+   * Each proof owed a service it started, with what asking it came to; on a rehearsal,
+   * each it would ask, with nothing.
+   */
+  proved?: PluginProving[];
   /**
    * Where the container engine keeps what the run pulled, as read before the pull:
    * nothing for a run that pulled nothing.
@@ -115,6 +135,28 @@ export interface StackUpdateReport {
   stack_edits: StackEdit[];
   /** The one word the run comes to. */
   state: UpdateState;
+  /**
+   * Every service it started that was stopped again because a proof owed it did not
+   * hold.
+   */
+  stopped?: string[];
+  /**
+   * Why the proofs owed the services it started could not be asked, or what they came
+   * to could not be kept, where it could not.
+   */
+  unasked?: string | null;
+  /**
+   * Each part lemonfiber's record says it holds whose holder it could not check, left
+   * running.
+   */
+  unchecked?: Unchecked[];
+  /** Each part it could not claim, stopped again unless `unstopped` names it. */
+  unclaimed?: Unclaimed[];
+  /**
+   * Every service it started that a claim or a proof did not hold for and that could
+   * not be stopped again, each with why.
+   */
+  unstopped?: Unstopped[];
   /**
    * The operator's overlay and every service it changes, where there is one: merged
    * over the project this run would start, and held to nothing lemonfiber vets.
@@ -173,7 +215,7 @@ export interface UpdateEnvelope {
  * backup is an evening. Offering the first where only the second can succeed is
  * worse than offering nothing, because it is acted on.
  */
-export type UpdateReversal = "rollback" | "restore";
+export type UpdateReversal = "rollback" | "restore" | Unlisted;
 
 /**
  * Where the stack stands against the versions this build pins.
@@ -182,4 +224,4 @@ export type UpdateReversal = "rollback" | "restore";
  * "updates available, and also partly applied" would be reporting the question
  * rather than the answer.
  */
-export type UpdateState = "current" | "updates-available" | "updated" | "partial" | "failed";
+export type UpdateState = "current" | "updates-available" | "updated" | "partial" | "failed" | Unlisted;

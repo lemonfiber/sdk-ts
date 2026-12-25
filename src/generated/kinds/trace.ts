@@ -4,6 +4,7 @@
 
 import type { Instant } from "../shared/instant.js";
 import type { Stage } from "../shared/stage.js";
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * How much of a traced series is here, season by season — the aggregate that turns a
@@ -74,7 +75,7 @@ export interface SeasonCoverage {
  * How sure the correlation behind a trace is — a release renamed between services can
  * only be matched fuzzily, and a guess presented as fact is worse than a marked one.
  */
-export type TraceConfidence = "certain" | "uncertain";
+export type TraceConfidence = "certain" | "uncertain" | Unlisted;
 
 /** The envelope carrying `trace`. */
 export interface TraceEnvelope {
@@ -105,7 +106,7 @@ export interface TraceMoment {
  * tried again, a file imported and later removed. Repeated failed grabs are a pattern
  * worth seeing, not something a single furthest-stage reading can show.
  */
-export type TraceOutcome = "grabbed" | "download-failed" | "imported" | "removed";
+export type TraceOutcome = "grabbed" | "download-failed" | "imported" | "removed" | Unlisted;
 
 /**
  * Where one item is in the pipeline: how far it got, why it stopped if it did, and the

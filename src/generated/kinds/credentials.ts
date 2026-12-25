@@ -5,6 +5,7 @@
 import type { CredentialGranted } from "../shared/credential-grant-state.js";
 import type { Propagation } from "../shared/credential-reach.js";
 import type { ValueOrigin } from "../shared/value-origin.js";
+import type { Unlisted } from "../unlisted.js";
 
 /** What granting one credential waiting for a grant came to, or would come to. */
 export interface CredentialGiven {
@@ -87,7 +88,7 @@ export interface CredentialRevoked {
  * invalid one is one to replace, and the two rotation states exist so a run
  * interrupted half-way through a replacement is legible rather than mysterious.
  */
-export type CredentialState = "absent" | "active" | "stale" | "invalid" | "rotating" | "superseded";
+export type CredentialState = "absent" | "active" | "stale" | "invalid" | "rotating" | "superseded" | Unlisted;
 
 /** The envelope carrying `credentials`. */
 export interface CredentialsEnvelope {
@@ -134,7 +135,7 @@ export interface Inventory {
 }
 
 /** Who produced a credential, which decides what can be done about it. */
-export type Origin = "operator" | "service" | "lemonfiber";
+export type Origin = "operator" | "service" | "lemonfiber" | Unlisted;
 
 /**
  * The honest account of what the credential store protects against.

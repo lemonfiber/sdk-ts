@@ -1,6 +1,8 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `plugin-claims`, `plugins`, `settings` and `status` all carry.
+// The shapes `lifecycle`, `plugin-claims`, `plugins`, `settings`, `status` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
+
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * A kind of constraint an expectation can put on a body.
@@ -10,7 +12,7 @@
  * written: a declaration that an assertion fails on a recording names the one of these
  * that fails there.
  */
-export type PluginConstraint = "status" | "json" | "json_has_keys" | "json_types" | "json_at_least" | "json_array_min" | "json_is_absent" | "content_type" | "body_starts_with" | "exit" | "stdout_starts_with";
+export type PluginConstraint = "status" | "json" | "json_has_keys" | "json_types" | "json_at_least" | "json_array_min" | "json_is_absent" | "content_type" | "body_starts_with" | "exit" | "stdout_starts_with" | Unlisted;
 
 /** One recording an assertion fails on as its manifest declares. */
 export interface PluginFailingAsDeclared {

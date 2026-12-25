@@ -6,6 +6,7 @@ import type { Apis } from "../../shared/apis.js";
 import type { DoctorVerdict, Finding } from "../../shared/disruptive.js";
 import type { PluginConstraint } from "../../shared/plugin-constraint.js";
 import type { StepCame } from "../../shared/problem.js";
+import type { Unlisted } from "../../unlisted.js";
 
 /**
  * A row in a register lemonfiber already runs.
@@ -128,7 +129,7 @@ export type Expected = boolean | number | string;
  * contract describes is keyed by its `kind`, so the union of them is a `Kind` too, and
  * two of them in one module is a definition nothing can be compiled against.
  */
-export type ExpectedKind = "bool" | "int" | "str" | "list" | "dict";
+export type ExpectedKind = "bool" | "int" | "str" | "list" | "dict" | Unlisted;
 
 /** One capability a placed service asks for. */
 export interface PluginAsking {
@@ -246,7 +247,7 @@ export interface PluginDeclaration {
 }
 
 /** The one verdict a declaration may name. */
-export type PluginDeclaredVerdict = "fails";
+export type PluginDeclaredVerdict = "fails" | Unlisted;
 
 /** What asking for one of an installed plugin's demand recipes came to. */
 export interface PluginDemand {
@@ -345,10 +346,10 @@ export interface PluginPlaceholder {
 }
 
 /** The form a placeholder asks its secret to be written in. */
-export type PluginPlaceholderForm = "plain" | "pbkdf2" | "bcrypt";
+export type PluginPlaceholderForm = "plain" | "pbkdf2" | "bcrypt" | Unlisted;
 
 /** What an install puts at one path. */
-export type PluginPuts = "directory" | "document" | "key" | "secrets" | "starting" | "upstream";
+export type PluginPuts = "directory" | "document" | "key" | "secrets" | "starting" | "upstream" | Unlisted;
 
 /** One recipe, as an operator agrees to what it does. */
 export interface PluginRecipe {
@@ -387,7 +388,7 @@ export interface PluginRecipeInput {
 }
 
 /** When a recipe runs. */
-export type PluginRecipeOn = "install" | "demand" | "claim";
+export type PluginRecipeOn = "install" | "demand" | "claim" | Unlisted;
 
 /** What one recipe came to. */
 export interface PluginRecipeRan {

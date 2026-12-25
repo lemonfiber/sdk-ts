@@ -2,6 +2,8 @@
 // The shapes `dashboard` and `front-door` both carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** Where the front door is reached, and what is worth knowing about the address. */
 export interface Address {
   /**
@@ -43,7 +45,7 @@ export interface ChosenRefused {
 }
 
 /** What a service published to the local network is to the people in the house. */
-export type Facing = "asking" | "watching" | "shelf" | "operators" | "carriage" | "unstated";
+export type Facing = "asking" | "watching" | "shelf" | "operators" | "carriage" | "unstated" | Unlisted;
 
 /**
  * A service the household can reach that is not the front door, and why it is not.
@@ -85,7 +87,7 @@ export interface FrontDoorBeside {
 }
 
 /** Whether an address answers from the network a request came from. */
-export type FrontDoorReaches = "here" | "not-here" | "unknown";
+export type FrontDoorReaches = "here" | "not-here" | "unknown" | Unlisted;
 
 /**
  * The household's one front door: which service it is, where it stands, and what
@@ -133,7 +135,7 @@ export interface FrontDoorReport {
 }
 
 /** Where the household's one front door stands. */
-export type FrontDoorStanding = "established" | "library-only" | "unreachable" | "stranded" | "none";
+export type FrontDoorStanding = "established" | "library-only" | "unreachable" | "stranded" | "none" | Unlisted;
 
 /** A named front door that is not one, and why it is not. */
 export interface Refusal {

@@ -2,8 +2,10 @@
 // The shapes `lifecycle`, `plugins`, `preview` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unlisted } from "../unlisted.js";
+
 /** A privileged shape lemonfiber writes for a service. */
-export type PluginShape = "egress-guard" | "render";
+export type PluginShape = "egress-guard" | "render" | Unlisted;
 
 /** One service taking a privileged shape, as the reading states it. */
 export interface PluginTaking {
