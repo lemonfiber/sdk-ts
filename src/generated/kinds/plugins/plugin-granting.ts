@@ -309,6 +309,11 @@ export interface ServiceEgressOpens {
  * record already holds.
  */
 export interface ServiceFields {
+  /**
+   * The other services of its plugin whose mount trees keep the accounts that decide who
+   * holds it.
+   */
+  accounts_in?: string[];
   /** The arguments its image's own entrypoint is handed, in order. */
   args?: string[];
   /** The certificate lemonfiber makes for it, where it declares one. */
