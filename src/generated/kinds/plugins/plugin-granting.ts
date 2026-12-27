@@ -343,6 +343,8 @@ export interface ServiceFields {
   mount?: ServiceMount[];
   /** The network it runs inside. */
   network?: ServiceNetwork | null;
+  /** Where inside its container the pictures its page shows are mounted. */
+  pictures?: string | null;
   /** How tightly it is held. */
   posture?: ServicePosture;
   /** Its further published ports. */
