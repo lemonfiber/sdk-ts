@@ -40,8 +40,8 @@ export interface Reader {
   /** The service. */
   service: string;
   /**
-   * The variable it is read into, or `schedule` where the setting names when the
-   * service runs.
+   * The variable it is read into, `schedule` where the setting names when the service
+   * runs, or `egress` where it opens hosts outside the machine to the service.
    */
   variable: string;
 }

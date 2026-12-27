@@ -202,7 +202,7 @@ export const REFUSAL_CODES: Readonly<
   "QUOTA-4": { name: "NOT_WAITING", status: 404, description: "Raised where the request named is not one that is waiting on anybody." },
   "QUOTA-5": { name: "NO_REASON", status: 400, description: "Raised where a request was turned down and the reason said nothing." },
   "QUOTA-6": { name: "NOBODY", status: 404, description: "Raised where nobody in the household goes by the name that was given." },
-  "QUOTA-7": { name: "NEVER_HERE", status: 404, description: "Raised where the request service holds no account for somebody who has one here." },
+  "QUOTA-7": { name: "NEVER_HERE", status: 404, description: "Raised where the request service holds no account for somebody who has one here, and made none when it was asked to." },
   "RATE-1": { name: "NOTHING_MEASURED", status: 400, description: "Raised when a limit is expressed as a share of a line nothing has measured." },
   "RATE-2": { name: "NO_ZONE", status: 400, description: "Raised when a schedule is asked for and nothing says which zone the clients would read it in." },
   "RATE-3": { name: "LIMIT_UNREADABLE", status: 400, description: "Raised when what was asked for could not be read as a limit, a window or a cap." },
