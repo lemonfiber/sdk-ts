@@ -94,6 +94,7 @@ export {
   misconfigured,
   outOfTime,
   declined,
+  eventTooLarge,
   failed,
   malformed,
   misasked,
@@ -111,4 +112,4 @@ export {
   type ProblemKind,
 } from "./problem.js";
 export { refusalIn } from "./refusal.js";
-export { SseParser, type SseEvent } from "./sse.js";
+export { EventTooLarge, SseParser, type SseEvent } from "./sse.js";
