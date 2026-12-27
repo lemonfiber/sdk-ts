@@ -17,7 +17,7 @@ requirement = [
   { id = "ARCH-R55", state = "done", evidence = ["src/envelope.ts", "src/envelope.test.ts::refuses a wire version it cannot speak, naming both"] },
   { id = "ARCH-R58", state = "done", evidence = ["src/generated", "scripts/contract/shapes.test.mjs::generates exactly what is committed"] },
   { id = "ARCH-R59", state = "done", evidence = ["src/client.ts", "src/client.test.ts::sends the token in its header and nowhere else"] },
-  { id = "ARCH-R60", state = "done", evidence = ["src/address.ts", "src/client.test.ts::refuses an address that is not on this machine"] },
+  { id = "ARCH-R60", state = "done", evidence = ["src/address.ts", "src/client.test.ts::refuses an address that is not on this machine", "src/address.test.ts::refuses a name under localhost anywhere else, where a resolver may point it off this machine"] },
   { id = "ARCH-R61", state = "done", evidence = ["src/events.ts", "src/events.test.ts::calls the stream broken once silence outlasts what is allowed"] },
   { id = "ARCH-R62", state = "done", evidence = ["src/events.ts", "src/events.test.ts::resumes from the last event it saw"] },
   { id = "ARCH-R63", state = "done", evidence = ["src/envelope.ts", "src/envelope.test.ts::narrows an envelope to the kind it names"] },

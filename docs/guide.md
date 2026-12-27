@@ -36,10 +36,14 @@ const { client } = opened;
 `Client.at` returns `{ ok: true, client }` or `{ ok: false, problem }`. It
 refuses, before anything is sent:
 
-- an address that is not on this machine (`localhost`, `*.localhost`, `127.x.x.x`
-  or `::1`);
+- an address that is not on this machine (`localhost`, `127.x.x.x` or `::1`, and in
+  a browser `*.localhost`);
 - an address carrying a user name, password, query or fragment;
 - an empty token, or one holding a character an HTTP header cannot carry.
+
+A host is judged by its name, since your `fetch` is what resolves it. A browser keeps
+every name under `localhost` on this machine. Anywhere else the system's resolver is
+asked, and it may ask the network, so only `localhost` itself is accepted there.
 
 The token travels in the `X-Lemonfiber-Token` header (exported as `TOKEN_HEADER`)
 and never in a URL. Every request asks for `redirect: "error"`, so the token is

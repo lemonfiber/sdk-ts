@@ -1,7 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { address } from "./address.js";
 
 describe("address", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it.each([
     ["http://127.0.0.1:7777", "http://127.0.0.1:7777"],
     ["http://127.0.0.1:7777/", "http://127.0.0.1:7777"],
@@ -9,13 +13,38 @@ describe("address", () => {
     ["http://[::1]:7777", "http://[::1]:7777"],
     ["http://127.1.2.3:9000", "http://127.1.2.3:9000"],
     ["https://localhost:7777", "https://localhost:7777"],
-    ["http://lemonfiber.localhost:7777", "http://lemonfiber.localhost:7777"],
   ])("accepts %s", (given, expected) => {
     const got = address(given);
     expect(got.ok).toBe(true);
     if (!got.ok) return;
     expect(got.base).toBe(expected);
   });
+
+  it("accepts a name under localhost in a browser, which keeps it on this machine", () => {
+    vi.stubGlobal("location", new URL("http://localhost:5173/"));
+
+    expect(address("http://lemonfiber.localhost:7777")).toEqual({
+      ok: true,
+      base: "http://lemonfiber.localhost:7777",
+    });
+  });
+
+  it("refuses a name under localhost anywhere else, where a resolver may point it off this machine", () => {
+    const got = address("http://lemonfiber.localhost:7777");
+
+    expect(got).toMatchObject({ ok: false, problem: { kind: "configuration" } });
+    if (got.ok) return;
+    expect(got.problem.message).toContain("Use localhost or 127.0.0.1");
+  });
+
+  it.each(["http://localhost.example.com:7777", "http://notlocalhost:7777"])(
+    "refuses %s in a browser too",
+    (given) => {
+      vi.stubGlobal("location", new URL("http://localhost:5173/"));
+
+      expect(address(given)).toMatchObject({ ok: false, problem: { kind: "configuration" } });
+    },
+  );
 
   it("keeps a path prefix but drops its trailing slash", () => {
     const got = address("http://127.0.0.1:7777/lemonfiber/");
