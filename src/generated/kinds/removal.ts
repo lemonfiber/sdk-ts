@@ -14,7 +14,7 @@ export interface HouseholdRemoval {
   /**
    * Whether the request service holds an account for them at all.
    *
-   * False where they never signed in there, which is nothing to revoke rather than a
+   * False where it holds none, which is nothing to revoke rather than a
    * revocation that failed.
    */
   "asks-through-the-request-service": boolean;
