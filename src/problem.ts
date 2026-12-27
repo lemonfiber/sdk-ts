@@ -177,6 +177,15 @@ export const malformed = (): Problem =>
   problem("malformed", "That reply did not come from lemonfiber.");
 
 /**
+The stream carried an event larger than this package holds, so it was not kept.
+*/
+export const eventTooLarge = (most: number): Problem =>
+  problem(
+    "malformed",
+    `An update larger than ${String(most)} characters arrived, which is more than one may be, so it was not kept and the updates have stopped.`,
+  );
+
+/**
 lemonfiber answered with a kind this package does not know, so the payload has
 no shape here to be read by. The running copy is likely newer than this page.
 */

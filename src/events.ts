@@ -9,9 +9,15 @@ import { TOKEN_HEADER, tokenProblem } from "./credential.js";
 import { parse } from "./envelope.js";
 import type { ByKind, Kind } from "./generated/index.js";
 import { Ledger, type Beside } from "./ledger.js";
-import { streamEnded, streamLost, unreachable, type Problem } from "./problem.js";
+import {
+  eventTooLarge,
+  streamEnded,
+  streamLost,
+  unreachable,
+  type Problem,
+} from "./problem.js";
 import { refusalIn } from "./refusal.js";
-import { SseParser } from "./sse.js";
+import { MOST_HELD, SseParser, type SseEvent } from "./sse.js";
 
 /**
 How often the server speaks when it has nothing to say.
@@ -137,6 +143,11 @@ interface Opening {
   difference between a stream that ended and one that died.
   */
   broke: boolean;
+  /**
+  Set when the stream carried an event larger than may be held, which ends the
+  following: reopening would ask for the same event again.
+  */
+  tooLarge: boolean;
 }
 
 /**
@@ -188,12 +199,13 @@ export async function* follow(options: Following): AsyncGenerator<Arrival> {
       },
       signal: options.signal,
       broke: false,
+      tooLarge: false,
     };
     yield* readOpening(opening);
 
     const quietForMs = ledger.quietForMs(now()) ?? silenceAllowedMs;
     ledger.cool();
-    yield { at: "lost", problem: opening.broke ? streamLost(quietForMs) : streamEnded() };
+    yield { at: "lost", problem: whyItStopped(opening, quietForMs) };
 
     for (const held of ledger.cooled(now())) {
       yield {
@@ -203,7 +215,7 @@ export async function* follow(options: Following): AsyncGenerator<Arrival> {
       };
     }
 
-    if (options.signal?.aborted === true) return;
+    if (options.signal?.aborted === true || opening.tooLarge) return;
 
     reconnects += 1;
     if (reconnects > reconnectsAllowed) return;
@@ -239,7 +251,12 @@ async function* readOpening(opening: Opening): AsyncGenerator<Arrival> {
       }
 
       opening.ledger.spoke(opening.now());
-      const events = parser.push(decoder.decode(step.chunk, { stream: true }));
+      const events = completed(parser, decoder.decode(step.chunk, { stream: true }));
+
+      if (events === undefined) {
+        opening.tooLarge = true;
+        return;
+      }
 
       for (const event of events) {
         if (event.id !== undefined) opening.onId(event.id);
@@ -250,6 +267,25 @@ async function* readOpening(opening: Opening): AsyncGenerator<Arrival> {
     opening.signal?.removeEventListener("abort", stopping);
     await letGo(reader);
   }
+}
+
+/**
+The events this text completes, or nothing where one is larger than may be held.
+*/
+function completed(parser: SseParser, text: string): SseEvent[] | undefined {
+  try {
+    return parser.push(text);
+  } catch {
+    return;
+  }
+}
+
+/**
+Why an opening is no longer read.
+*/
+function whyItStopped(opening: Opening, quietForMs: number): Problem {
+  if (opening.tooLarge) return eventTooLarge(MOST_HELD);
+  return opening.broke ? streamLost(quietForMs) : streamEnded();
 }
 
 /**

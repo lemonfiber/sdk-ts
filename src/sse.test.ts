@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { SseParser } from "./sse.js";
+import { EventTooLarge, SseParser } from "./sse.js";
+
+const MOST = 16_777_216;
 
 describe("SseParser", () => {
   it("yields nothing until a blank line ends the event", () => {
@@ -83,5 +85,46 @@ describe("SseParser", () => {
     expect(parser.push("data: b\n\n")).toEqual([
       { id: undefined, event: "message", data: "b" },
     ]);
+  });
+
+  it("refuses an unfinished line longer than an event may be, naming the limit", () => {
+    const parser = new SseParser();
+    expect(parser.push("x".repeat(MOST / 2))).toEqual([]);
+    expect(parser.push("x".repeat(MOST / 2))).toEqual([]);
+    expect(() => parser.push("x")).toThrow(EventTooLarge);
+    expect(() => parser.push("x")).toThrow("larger than the 16777216 characters one may be");
+  });
+
+  it("refuses an unfinished event whose lines come to more than one may be", () => {
+    const parser = new SseParser();
+    const half = `data: ${"x".repeat(MOST / 2)}\n`;
+    expect(parser.push(half)).toEqual([]);
+    expect(() => parser.push(half)).toThrow(EventTooLarge);
+  });
+
+  it("reads an event exactly as large as one may be", () => {
+    const parser = new SseParser();
+    parser.push(`data: ${"x".repeat(MOST / 2)}\n`);
+    const [event] = parser.push(`data: ${"x".repeat(MOST / 2 - 1)}\n\n`);
+    expect(event?.data.length).toBe(MOST);
+  });
+
+  it("reads a stream past that length where no one event in it comes near", () => {
+    const parser = new SseParser();
+    const quarter = `data: ${"x".repeat(MOST / 4)}\n\n`;
+    let read = 0;
+    for (let sent = 0; sent < 6; sent += 1) {
+      read += parser.push(`${quarter}: a sign of life`).length;
+      read += parser.push("\n\n").length;
+    }
+    expect(read).toBe(6);
+  });
+
+  it("joins a line that arrives in many pieces, its ending split too", () => {
+    const parser = new SseParser();
+    for (const piece of ["da", "ta: o", "", "ne\r", "\ndata: two", "\r\n\r"]) {
+      expect(parser.push(piece)).toEqual([]);
+    }
+    expect(parser.push("\n")[0]?.data).toBe("one\ntwo");
   });
 });

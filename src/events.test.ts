@@ -10,6 +10,7 @@ import {
 } from "./events.js";
 import { Ledger } from "./ledger.js";
 import {
+  eventTooLarge,
   missing,
   refused,
   streamEnded,
@@ -243,6 +244,25 @@ describe("follow", () => {
     expect(seen.headers[0]?.[TOKEN_HEADER]).toBe("a-run-token");
     expect(seen.headers[0]?.["Accept"]).toBe("text/event-stream");
     expect(JSON.stringify(seen.headers[0])).not.toContain("?");
+  });
+
+  it("stops at an event larger than one may be, and does not open the stream again for it", async () => {
+    const seen: Seen = { headers: [] };
+    const got = await take(
+      follow({
+        ...base,
+        fetching: serving(
+          [[sent("status", 1), "x".repeat(16 * 1024 * 1024 + 1)], [sent("status", 2)]],
+          seen,
+        ),
+      }),
+      5,
+    );
+
+    expect(got.map((arrival) => arrival.at)).toEqual(["live", "lost", "stale"]);
+    expect(got[1]).toEqual({ at: "lost", problem: eventTooLarge(16_777_216) });
+    expect(eventTooLarge(16_777_216).message).toContain("16777216 characters");
+    expect(seen.headers).toHaveLength(1);
   });
 
   it("reads several events out of one opening", async () => {

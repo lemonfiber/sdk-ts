@@ -448,6 +448,10 @@ seconds (`SILENCE_ALLOWED_MS`) counts as a broken connection. A broken
 connection is reopened up to five times in a row (`RECONNECTS_ALLOWED`) before
 the stream is `lost`.
 
+One event's data, and one line of it, may be 16,777,216 characters (16 Mi) at most.
+A stream that sends more is `lost` with a `malformed` problem, and is not opened
+again. How much a stream sends in all is not limited.
+
 The stream's address is checked the way `Client.at` checks one. An address that
 is not on this machine arrives as `lost`, and nothing is sent to it.
 
@@ -474,7 +478,7 @@ sentence:
 | `busy`          | Other work held the stack. The same request may be sent again                  |
 | `too-many`      | Too many wrong attempts lately. `retryAfterSeconds` says how long, where known |
 | `version`       | The answer is in an `api_version` this package does not speak                  |
-| `malformed`     | What arrived was not a lemonfiber envelope                                     |
+| `malformed`     | What arrived was not a lemonfiber envelope, or was an event past the limit     |
 | `unrecognised`  | The answer is of a kind this package does not know                             |
 | `stream`        | The event stream broke, went quiet for too long, or was closed                 |
 
