@@ -176,6 +176,11 @@ export interface UninstallRemovalComplete {
   credentials: string[];
   /** What went, by the name the manifest gave it. */
   gone: string[];
+  /**
+   * Whether no backup was made of the configuration this destroyed, because no file
+   * of it was there to copy.
+   */
+  not_backed_up: boolean;
   state: "complete";
 }
 
@@ -198,6 +203,11 @@ export interface UninstallRemovalPartial {
   gone: string[];
   /** What is still there, and how to remove it. */
   left: UninstallLeft[];
+  /**
+   * Whether no backup was made of the configuration this destroyed, because no file
+   * of it was there to copy.
+   */
+  not_backed_up: boolean;
   state: "partial";
 }
 

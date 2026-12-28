@@ -20,6 +20,11 @@ export interface AdoptReport {
    * because an operator told a backup was taken is owed the path to it.
    */
   backed_up?: string | null;
+  /**
+   * The host paths of those the capture does not hold, because no file was there to
+   * copy.
+   */
+  not_backed_up: string[];
   /** The project lemonfiber would manage, where exactly one could be adopted. */
   project?: string | null;
   /** Why nothing was done, where nothing was. */

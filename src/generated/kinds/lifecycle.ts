@@ -6,7 +6,7 @@ import type { Condition } from "../shared/condition.js";
 import type { ConflictReport } from "../shared/conflict-report.js";
 import type { Plan, UpInstallOffered } from "../shared/dropped.js";
 import type { Forwarded } from "../shared/forwarded.js";
-import type { MoveOffered, Unclaimed } from "../shared/move-offered.js";
+import type { MoveOffered, Unclaimed } from "../shared/jump.js";
 import type { PluginProving } from "../shared/plugin-proving.js";
 import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { Service } from "../shared/service.js";
@@ -15,6 +15,22 @@ import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unchecked } from "../shared/unchecked.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
+
+/**
+ * A container the engine holds for the project of a service neither the project nor the
+ * operator's overlay declares.
+ */
+export interface LeftOver {
+  /**
+   * Whether a start takes away the network it runs on, because a network of the project
+   * needs its addresses.
+   */
+  cut_off?: boolean;
+  /** The command that removes it. */
+  remove: string;
+  /** The service the engine reports it under. */
+  service: string;
+}
 
 /** The envelope carrying `lifecycle`. */
 export interface LifecycleEnvelope {
@@ -62,8 +78,8 @@ export interface LifecycleReport {
    */
   forwarding?: string | null;
   /**
-   * Each of lemonfiber's own guards this act moved onto its plugin, or on a rehearsal
-   * would move, for good and with no yes of its own; one it could not move stays on
+   * Each of lemonfiber's own guards this act moved onto its plugin or brought to this
+   * release's copy of it, or on a rehearsal would, for good and with no yes of its own; one it could not move stays on
    * offer and says why.
    */
   guards?: StackMoveTaken[];
@@ -87,8 +103,14 @@ export interface LifecycleReport {
    */
   installing?: UpInstallOffered[];
   /**
+   * Each container of the project whose service neither the project nor the operator's
+   * overlay declares, which lemonfiber leaves alone. Empty for every action but a start.
+   */
+  left_over?: LeftOver[];
+  /**
    * Each part this release installs as a plugin that the stack still runs as its own
-   * service: a move in place on offer, named by every start and taken by none.
+   * service, a move in place on offer, and each plugin installed at another copy than
+   * this release's, an update of it on offer: named by every start and taken by none.
    */
   moves?: MoveOffered[];
   /**
@@ -109,6 +131,12 @@ export interface LifecycleReport {
    * Absent for every other action.
    */
   offer?: string | null;
+  /**
+   * Each running service the project places behind a fence that this act left running
+   * outside it, since it does not reach the service or holds it back. Empty for every
+   * action but a start and a restart, and on a rehearsal.
+   */
+  outside_fence?: string[];
   /**
    * Why the pass service is left out of the project a start writes, where the stream
    * guard is filled and it is. Absent for every other action.
@@ -225,6 +253,12 @@ export interface LifecycleReport {
    * over the project this run starts, and held to nothing lemonfiber vets.
    */
   unvetted?: Unvetted | null;
+  /**
+   * What it means for the household that this start takes the pass service's container
+   * away, or on a rehearsal would, because the project no longer runs one: in words, with
+   * why. Absent for every other action.
+   */
+  unwatched?: string | null;
   /**
    * Each service a start holds back until the operator gives what it needs to start, and
    * each held back with one, with everything it waits for and never a value: neither
