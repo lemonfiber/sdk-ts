@@ -38,6 +38,23 @@ export function unlistedModule() {
   };
 }
 
+/** The module naming the contract these types were generated from. */
+export function digestModule(digest) {
+  return {
+    path: ["contract-digest"],
+    summary: "The digest of the contract these types were generated from.",
+    imports: new Map(),
+    body: [
+      "/**",
+      " * The digest of the contract these types were generated from. An app built on",
+      " * this package hands it on, so whoever serves the app can hold it to the",
+      " * contract they serve.",
+      " */",
+      `export const CONTRACT_DIGEST: string = ${JSON.stringify(digest)};`,
+    ],
+  };
+}
+
 /** The module naming every kind, and the envelope each one carries. */
 export function envelopeModule(kinds) {
   const envelopes = kinds.map((kind) => `${pascal(kind)}Envelope`);

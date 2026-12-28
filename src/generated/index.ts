@@ -6,6 +6,7 @@
 export * from "./actions.js";
 export * from "./bodies.js";
 export * from "./body-routes.js";
+export * from "./contract-digest.js";
 export * from "./envelope.js";
 export * from "./household-words.js";
 export * from "./key-callable.js";

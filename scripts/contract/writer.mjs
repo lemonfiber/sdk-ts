@@ -68,6 +68,7 @@ const OWNED = new Map([
   ["isKnownKind", "whether a kind is one this package knows"],
   ["Envelope", "the envelope of any kind the server may send"],
   ["CONTRACT_API_VERSION", "the wire version these types were generated for"],
+  ["CONTRACT_DIGEST", "the digest of the contract these types were generated from"],
   ["RefusalCode", "the union of every code a refusal may carry"],
   ["REFUSAL_CODES", "what the contract says of each refusal code"],
   ["isRefusalCode", "whether a code is one the contract lists"],
