@@ -7,8 +7,11 @@ import { pascal } from "./spelling.mjs";
 /** The wire version this package implements. */
 export const SPOKEN = 1;
 
+/** The keyword marking a field that goes away, which its type carries as `@deprecated`. */
+export const DEPRECATED = "deprecated";
+
 /** Keywords that describe a schema without constraining what it matches. */
-export const ANNOTATIONS = new Set(["description", "title", "default", "examples", "$comment"]);
+export const ANNOTATIONS = new Set(["description", "title", "default", "examples", "$comment", DEPRECATED]);
 
 /** The keyword marking an object's property as holding a secret, which no debug output may show. */
 export const SECRET = "x-lemonfiber-secret";

@@ -55,6 +55,23 @@ describe("the vendored artefact", () => {
 });
 
 describe("writing a shape", () => {
+  it("writes a field that goes away as deprecated, after what the contract says of it, and only that one", () => {
+    const offer = {
+      type: "object",
+      properties: {
+        bare: { type: "string", deprecated: true },
+        decline: { type: "string", deprecated: true, description: "Replaced by `link`." },
+        link: { type: "string", deprecated: false, description: "The personal link." },
+        linked: { $ref: "#/$defs/Code", deprecated: true },
+      },
+    };
+    const source = sources(artefact({ offer: kind({ $ref: "#/$defs/Offer" }, { Offer: offer, Code: CODE }) })).get("kinds/offer.ts");
+    expect(source).toContain("  /** @deprecated */\n  bare?: string;\n");
+    expect(source).toContain("  /**\n   * Replaced by `link`.\n   *\n   * @deprecated\n   */\n  decline?: string;\n");
+    expect(source).toContain("  /** The personal link. */\n  link?: string;\n");
+    expect(source).toContain("  /** @deprecated */\n  linked?: Code;\n");
+  });
+
   it("writes an object as an interface with its required and optional fields", () => {
     const source = sources(artefact({ error: kind({ $ref: "#/$defs/Problem" }, { Problem: PROBLEM, Code: CODE }) })).get("kinds/error.ts");
     expect(source).toContain("/** Something that went wrong. */\nexport interface Problem {");

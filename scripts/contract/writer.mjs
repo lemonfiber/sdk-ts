@@ -2,7 +2,7 @@
  * Turns the artefact's schemas into TypeScript declarations, each held by the
  * kinds and the routes' bodies that carry it.
  */
-import { ANNOTATIONS, SECRET, bodyName, byCodePoint, isRecord, rootOf } from "./artefact.mjs";
+import { ANNOTATIONS, DEPRECATED, SECRET, bodyName, byCodePoint, isRecord, rootOf } from "./artefact.mjs";
 import { refuse } from "./refused.mjs";
 import { marksIn } from "./secrets.mjs";
 import { comment, literal, pascal, property } from "./spelling.mjs";
@@ -165,6 +165,13 @@ function joined(node, origin) {
 const isObject = (node) => {
   const declared = typesOf(node);
   return declared.length === 1 && declared[0] === "object" && "properties" in node;
+};
+
+/** What a field's comment says: its description, and that it goes away where the contract marks it so. */
+const said = (prop) => {
+  const parts = typeof prop.description === "string" ? [prop.description] : [];
+  if (prop[DEPRECATED] === true) parts.push("@deprecated");
+  return parts.length === 0 ? undefined : parts.join("\n\n");
 };
 
 /** The lines of an interface, each field with its description. */
@@ -336,7 +343,7 @@ export class Writer {
           key,
           annotation,
           needed: required.has(key),
-          description: typeof prop.description === "string" ? prop.description : undefined,
+          description: said(prop),
           secret,
           reaches,
         };
