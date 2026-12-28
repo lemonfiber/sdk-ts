@@ -9,6 +9,7 @@ import type { PluginProving } from "../shared/plugin-proving.js";
 import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { SubstitutionUnran } from "../shared/substitution-unran.js";
 import type { Unchecked } from "../shared/unchecked.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Unlisted } from "../unlisted.js";
@@ -135,6 +136,12 @@ export interface StackUpdateReport {
   stack_edits: StackEdit[];
   /** The one word the run comes to. */
   state: UpdateState;
+  /**
+   * Each service the run stopped for the backup that its last start did not bring back,
+   * since the stack holds it back, with why: what it waits for, a proof owed it that did
+   * not hold, or that no fence or no egress can be written for it.
+   */
+  stayed_down?: SubstitutionUnran[];
   /**
    * Every service it started that was stopped again because a proof owed it did not
    * hold.

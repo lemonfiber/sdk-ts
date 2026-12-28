@@ -4,6 +4,7 @@
 
 import type { CredentialGrantEnded } from "../shared/credential-grant-ended.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { SubstitutionUnran } from "../shared/substitution-unran.js";
 import type { Unfilled } from "../shared/unfilled.js";
 import type { Unvetted } from "../shared/unvetted.js";
 
@@ -121,12 +122,4 @@ export interface SubstitutionReport {
    * over the project this choice would write, and held to nothing lemonfiber vets.
    */
   unvetted?: Unvetted | null;
-}
-
-/** A part a substitution was to stop or start and could not. */
-export interface SubstitutionUnran {
-  /** Why it was not. */
-  because: string;
-  /** The part's service. */
-  service: string;
 }

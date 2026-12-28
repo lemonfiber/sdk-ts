@@ -236,8 +236,8 @@ export interface ActionRepin {
  * Write the value the secret store holds of a plugin's minted secret back into a
  * starting file, where the shipped file puts the placeholder.
  *
- * Only where it still holds what was written. One written since is somebody else's
- * work now, and is left exactly as it is.
+ * Only where the line it stands on still holds the value that was written, or a hash of
+ * it. The rest of the file is the service's to write, and is kept as it is.
  */
 export interface ActionReseed {
   does: "reseed";
@@ -247,7 +247,7 @@ export interface ActionReseed {
   plugin: string;
   /** The secret, by its id. */
   secret: string;
-  /** The checksum of what lemonfiber wrote, which has to still be what is there. */
+  /** The checksum of the file as lemonfiber wrote it. */
   written: number;
 }
 
