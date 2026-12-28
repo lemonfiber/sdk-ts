@@ -4,7 +4,7 @@
 
 import type { Notes } from "../shared/changelog-state.js";
 import type { Volume } from "../shared/freshness.js";
-import type { MoveOffered, Unclaimed } from "../shared/move-offered.js";
+import type { MoveOffered, Unclaimed, UpdateChange } from "../shared/jump.js";
 import type { PluginProving } from "../shared/plugin-proving.js";
 import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
@@ -16,16 +16,6 @@ import type { Unlisted } from "../unlisted.js";
 
 /** How one service's update ended. */
 export type Ending = "updated" | "not-fetched" | "not-started" | "not-reached" | Unlisted;
-
-/**
- * How large a step from one version to another is.
- *
- * Named after the part of the version that moved rather than after a size, because
- * that is the fact an operator weighs: a first-number change is where a project puts
- * the work that breaks configurations, and the two behind it are where it puts the
- * work that does not.
- */
-export type Jump = "major" | "minor" | "patch" | "untellable" | Unlisted;
 
 /** Where the container engine keeps what an update pulls, as read before it pulls. */
 export type Room = RoomMeasured | RoomUnverified;
@@ -72,8 +62,8 @@ export interface StackUpdateReport {
   /** Whether the steps were agreed to, or only shown. */
   confirmed: boolean;
   /**
-   * Each of lemonfiber's own guards this run moved onto its plugin, or would move once
-   * confirmed, for good and with no yes of its own; one it could not move stays on
+   * Each of lemonfiber's own guards this run moved onto its plugin or brought to this
+   * release's copy of it, or would once confirmed, for good and with no yes of its own; one it could not move stays on
    * offer and says why.
    */
   guards?: StackMoveTaken[];
@@ -99,11 +89,18 @@ export interface StackUpdateReport {
    * tell whether the thing they have been waiting for is among them.
    */
   in_flight: string[];
-  /** Each move in place this run took, or tried to take and could not, with why. */
+  /** Each service the run had to start and stopped again, since it did not run before. */
+  left_stopped?: string[];
+  /**
+   * Each move in place and each update of a plugin this run took, or tried to take and
+   * could not, with why.
+   */
   moved?: StackMoveTaken[];
   /**
    * Each part this release installs as a plugin that the stack still runs as its own
-   * service after this run: a move in place on offer, which a confirmed update takes.
+   * service after this run, a move in place on offer, and each plugin still installed at
+   * another copy than this release's, an update of it on offer: a confirmed update takes
+   * both.
    */
   moves?: MoveOffered[];
   /**
@@ -185,24 +182,6 @@ export interface UpdateApplied {
   service: string;
   /** The version the run was moving it to. */
   to: string;
-}
-
-/** What updating one service would change. */
-export interface UpdateChange {
-  /** What the step means, in the words an operator decides on. */
-  because: string;
-  /** The version it is standing on now. */
-  current: string;
-  /** Whether taking it is a step nothing walks back. */
-  irreversible: boolean;
-  /** How large the step between them is. */
-  jump: Jump;
-  /** Whether lemonfiber refuses to take it at all. */
-  refused: boolean;
-  /** The service, by its manifest id, which is also its Compose service name. */
-  service: string;
-  /** The version this build pins for it. */
-  target: string;
 }
 
 /** The envelope carrying `update`. */
