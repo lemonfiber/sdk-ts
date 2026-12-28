@@ -244,6 +244,11 @@ export interface SettingRead {
   environment?: string | null;
   /** Its name. */
   name: string;
+  /**
+   * What the value recorded has its readers do, where that is worth saying: answer at any
+   * address, or leave out an entry they cannot read.
+   */
+  note?: string | null;
   /** Each service that reads it. */
   readers: Reader[];
   /** The operator's value, where one is recorded. */

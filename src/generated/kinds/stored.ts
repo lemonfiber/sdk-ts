@@ -2,6 +2,8 @@
 // The `stored` envelope, and the shapes only `stored` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { UninstallBackups } from "../shared/uninstall-backups.js";
+
 /** One thing lemonfiber keeps on this machine. */
 export interface Kept {
   /** Where it is, in full. */
@@ -27,10 +29,14 @@ export interface Root {
 
 /** Everything lemonfiber keeps on this machine, and what became of it. */
 export interface Stored {
+  /** That a removal makes no backup, and how to keep what it takes. */
+  backup: string;
   /** What is on this machine that is not lemonfiber's to keep or remove. */
   beside: StoredBeside[];
   /** Each thing kept, configuration first and then what can be made again. */
   kept: Kept[];
+  /** The backups, where they are all that is left of what lemonfiber keeps here. */
+  only_backups?: UninstallBackups | null;
   /**
    * Whether this was a rehearsal: what would have happened, with none of it done.
    *
@@ -42,6 +48,13 @@ export interface Stored {
   removal: StoredRemoval;
   /** The two directories all of it lives under. */
   roots: Root[];
+  /**
+   * Each service still running, by its id, which a removal is refused for. Nothing where
+   * the container engine did not say.
+   */
+  running?: string[] | null;
+  /** Each service whose own files lie in those directories, and so go with them. */
+  services: StoredService[];
 }
 
 /** Something on this machine that lemonfiber neither keeps nor removes. */
@@ -89,4 +102,15 @@ export interface StoredRemovalNotAsked {
 /** Asked for without the agreement it takes, so nothing was touched. */
 export interface StoredRemovalUnconfirmed {
   state: "unconfirmed";
+}
+
+/**
+ * A service's own files among what is kept: what it wrote itself, which nothing can make
+ * again.
+ */
+export interface StoredService {
+  /** Each directory of its own there is. */
+  at: string[];
+  /** The service, by its id. */
+  service: string;
 }

@@ -2,10 +2,18 @@
 // The `hosting` envelope, and the shapes only `hosting` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Instant } from "../shared/instant.js";
 import type { Unlisted } from "../unlisted.js";
 
 /** What one run of this command did to the machine. */
 export interface Changed {
+  /**
+   * The forms the guard on the data location guards from now on; none for every other
+   * command, and where it was taken back.
+   */
+  forms?: string[] | null;
+  /** The forms it guarded before, where it was installed already. */
+  forms_before?: string[] | null;
   /** Whether it installed it, rather than took it back. */
   installed: boolean;
   /** The command it acted on. */
@@ -24,6 +32,11 @@ export interface HostedCommand {
   command: string;
   /** The service definition installed for it, where there is one. */
   definition?: string | null;
+  /**
+   * The forms the installed guard on the data location guards; none for every other
+   * command, and where the guard is not installed.
+   */
+  forms?: string[] | null;
   /** What it does for as long as it runs, in one sentence. */
   guarantees: string;
   /** The program the definition names, where nothing is there any more. */
@@ -36,6 +49,32 @@ export interface HostedCommand {
   runs?: string | null;
   /** What stands between it and the machine. */
   standing: Hosting;
+  /**
+   * Whether it is installed with the forms it is to watch over, whether or not it is
+   * installed now.
+   */
+  takes_forms: boolean;
+  /** How it wakes, for an installed command that wakes on a rhythm. */
+  wakes?: HostedWakes | null;
+}
+
+/** How an installed command that wakes on a rhythm has been waking. */
+export interface HostedWakes {
+  /** The seconds between its wakes. */
+  every_s: number;
+  /** The seconds past them this machine is awake before it is late. */
+  grace_s: number;
+  /**
+   * When it last completed a wake, in seconds since the Unix epoch and to within five
+   * minutes, where it ever has.
+   */
+  last_completed?: Instant | null;
+  /** Its last wake that came to nothing, where none completed since. */
+  missed?: MissedWake | null;
+  /** When the run going on now began, in seconds since the Unix epoch, where it kept that. */
+  started?: Instant | null;
+  /** Whether it wakes on time. */
+  state: WakesState;
 }
 
 /**
@@ -91,3 +130,14 @@ export interface HostingReport {
  * claim a platform it never asked.
  */
 export type Manager = "launchd" | "systemd" | "task-scheduler" | "unsupported" | Unlisted;
+
+/** A wake that came to nothing. */
+export interface MissedWake {
+  /** When it did, in seconds since the Unix epoch. */
+  at: Instant;
+  /** Why, in the stack's words. */
+  why: string;
+}
+
+/** Whether a hosted command wakes on time. */
+export type WakesState = "on-time" | "late" | "unknown" | Unlisted;

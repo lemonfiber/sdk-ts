@@ -14,6 +14,8 @@ export interface ActionsUpdateBody {
   confirm?: boolean;
   /** Whether to rehearse: write nothing, and answer with what the action would do. */
   dry_run?: boolean;
+  /** Whether anything still downloading is interrupted, which an update asks to be told. */
+  interrupt?: boolean;
   /**
    * What was read before answering — the offer a repair's yes was read in, the
    * listing a restore's was, what a replacement would stop — as it named itself.

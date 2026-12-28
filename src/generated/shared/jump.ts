@@ -42,6 +42,11 @@ export interface MoveOffered {
    * this build pins and is updated rather than moved in place.
    */
   from?: string | null;
+  /**
+   * Each service of its own that taking it stops, running or not: after an update's backup,
+   * once more until the new copy runs. Empty where an update did not read it.
+   */
+  interrupts?: string[];
   /** The plugin the bundle installs. */
   plugin: string;
   /**

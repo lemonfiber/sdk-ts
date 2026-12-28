@@ -41,6 +41,11 @@ export interface RoomUnverified {
 export interface StackUpdateReport {
   /** What became of each service the run reached, in the order it reached them. */
   applied: UpdateApplied[];
+  /**
+   * Whether the update makes a backup before anything moves, or would once confirmed:
+   * everything running stops for as long as that takes.
+   */
+  backs_up: boolean;
   /** Where the backup taken before anything moved was written. */
   backup?: string | null;
   /**
@@ -89,6 +94,17 @@ export interface StackUpdateReport {
    * tell whether the thing they have been waiting for is among them.
    */
   in_flight: string[];
+  /**
+   * Each download the run interrupted, as it was asked to, named as `in_flight` names
+   * one.
+   */
+  interrupted?: string[];
+  /**
+   * Each running service the update stops and starts again, counted in [`Self::offer`]: every
+   * one while its backup is made, the updated ones among them, and where it makes none each a
+   * move in place takes the place of.
+   */
+  interrupts?: string[];
   /** Each service the run had to start and stopped again, since it did not run before. */
   left_stopped?: string[];
   /**
@@ -105,8 +121,8 @@ export interface StackUpdateReport {
   moves?: MoveOffered[];
   /**
    * The offer this answers: every step, from the release each service stands on to
-   * the one it would move to, named so that an update carrying it back takes those
-   * steps or is refused.
+   * the one it would move to, and each service the update stops, named so that an update
+   * carrying it back takes those steps and stops those services or is refused.
    */
   offer: string;
   /**
@@ -114,6 +130,11 @@ export interface StackUpdateReport {
    * each it would ask, with nothing.
    */
   proved?: PluginProving[];
+  /**
+   * The one of [`Self::interrupts`] that answers at the household's names, where one does:
+   * none of them answers while it is stopped.
+   */
+  proxy?: string | null;
   /**
    * Where the container engine keeps what the run pulled, as read before the pull:
    * nothing for a run that pulled nothing.

@@ -30,6 +30,14 @@ export interface BackupManifest {
   sensitive: boolean;
 }
 
+/** The data location restored settings name. */
+export interface DataLocation {
+  /** Where it is. */
+  path: string;
+  /** Whether it is there on this machine now. */
+  there: boolean;
+}
+
 /** One entry in an archive's contents listing. */
 export interface Member {
   /** Where it sits inside the archive. */
@@ -77,6 +85,11 @@ export interface Relocation {
  * answer that overwrote nothing is one whose `done` is absent.
  */
 export interface Restoration {
+  /**
+   * The data location the restored settings name, and whether it is there. Absent where
+   * the archive holds no settings or names none.
+   */
+  data_location?: DataLocation | null;
   /** What was put back, or nothing where nothing was. */
   done?: RestoreReport | null;
   /**

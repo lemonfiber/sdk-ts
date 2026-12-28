@@ -80,6 +80,7 @@ export * from "./shared/tree.js";
 export * from "./shared/triggered.js";
 export * from "./shared/unchecked.js";
 export * from "./shared/unfilled.js";
+export * from "./shared/uninstall-backups.js";
 export * from "./shared/unrated.js";
 export * from "./shared/unsupported-report.js";
 export * from "./shared/unvetted.js";
