@@ -13,10 +13,9 @@ The file is kept as it arrived, bytes and type both, so a browser can offer it
 as a download without decoding it first.
 
 A refusal carries the body it arrived with, whole, as `said`. `problem` is the
-reading `refusalIn` gives every other request; `said` is what that reading
-leaves out — every field of an error envelope beyond its summary, and the
-sentence a turned-away request was answered with, which `refused` never
-carries. It is absent where nothing arrived to carry.
+reading `refusalIn` gives every other request; `said` holds what that reading
+leaves out — the fields of an error envelope it does not carry, and the sentence
+a turned-away request was answered with, which `refused` never carries. It is absent where nothing arrived to carry.
 */
 export type Handed = { ok: true; value: Blob } | { ok: false; problem: Problem; said?: string };
 

@@ -153,7 +153,12 @@ describe("a refusal on the way to a file", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "missing", message: said, unlistedCode: "NOT-HELD" },
+      problem: {
+        kind: "missing",
+        message: said,
+        unlistedCode: "NOT-HELD",
+        meaning: "A bundle asked for by name is one of the files this run wrote.",
+      },
       said: body,
     });
   });
