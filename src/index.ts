@@ -40,6 +40,7 @@ export {
   ACTIONS,
   BODY_ROUTES,
   CONTRACT_API_VERSION,
+  CONTRACT_DIGEST,
   isActionName,
   isKeyCallable,
   isRefusalCode,

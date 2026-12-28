@@ -524,6 +524,10 @@ package versions can speak the same one. An answer in any other `api_version` is
 refused as a `version` problem that names both numbers. See
 [two version numbers](https://lemonfiber.app/docs/api/two-version-numbers).
 
+`CONTRACT_DIGEST` names the exact contract the package was generated from. Two
+contracts can share an `api_version` and differ, so an app that hands this digest
+on lets whoever serves it compare the app's contract with their own.
+
 ## Where the types come from
 
 Everything under `src/generated/` is generated from the contract vendored under

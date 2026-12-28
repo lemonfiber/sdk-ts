@@ -7,6 +7,7 @@ import { readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { digestOf } from "./digest.mjs";
 import { CODE, artefact, imported, kind, refusal, removed, sources, tree, written } from "./fixtures.mjs";
 import { OUT, generate, run } from "./index.mjs";
 import { readArtefact } from "./vendored.mjs";
@@ -47,7 +48,7 @@ const PULL = { pull: kind({ type: "string" }) };
 describe("the vendored artefact", () => {
   it("generates exactly what is committed", async () => {
     const { artefact: whole, stamp } = await readArtefact(ROOT);
-    for (const [file, source] of generate(whole, stamp)) {
+    for (const [file, source] of generate(whole, stamp, { digest: await digestOf(ROOT) })) {
       expect(await readFile(join(ROOT, file), "utf8")).toBe(source);
     }
   });

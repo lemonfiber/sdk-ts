@@ -24,6 +24,7 @@ import {
   refusalsOf,
   usersOf,
 } from "./artefact.mjs";
+import { UNDIGESTED, digestOf } from "./digest.mjs";
 import { Layout } from "./layout.mjs";
 import { OUT, fileOf, index, sourceOf } from "./modules.mjs";
 import { ArtefactRefused, refuse } from "./refused.mjs";
@@ -34,6 +35,7 @@ import {
   SHARED_MODULE,
   actionsModule,
   bodyRoutesModule,
+  digestModule,
   envelopeModule,
   householdWordsModule,
   keyCallableModule,
@@ -60,7 +62,7 @@ contract is generated from; everything downstream follows from that.
 Each kind's envelope and the types only it carries are one module under
 \`kinds/\`, each route's body and the types only it carries one module under
 \`bodies/\`, the types several kinds or bodies carry are one module per set of
-them under \`shared/\`, and \`envelope.ts\`, \`reads.ts\`, \`body-routes.ts\`,
+them under \`shared/\`, \`contract-digest.ts\` names the contract, and \`envelope.ts\`, \`reads.ts\`, \`body-routes.ts\`,
 \`actions.ts\`, \`refusals.ts\`, \`key-callable.ts\`, \`household-words.ts\` and
 \`secrets.ts\` hold the kinds, the reads, the routes that take a body, the actions,
 the refusal codes, the actions an integration key may call, what a member's surface
@@ -73,9 +75,9 @@ export { OUT } from "./modules.mjs";
 /**
  * Every generated file's path and source, or the refusal thrown.
  *
- * `cap` is the most lines a module may hold.
+ * `cap` is the most lines a module may hold, and `digest` names the contract.
  */
-export function generate(artefact, stamp, { cap = LINE_CAP } = {}) {
+export function generate(artefact, stamp, { cap = LINE_CAP, digest = UNDIGESTED } = {}) {
   checked(artefact);
   const kinds = kindsOf(artefact);
   const refusals = refusalsOf(artefact);
@@ -105,10 +107,11 @@ export function generate(artefact, stamp, { cap = LINE_CAP } = {}) {
   const modules = layout.modules();
   const groups = [...layout.groups.values()].map((group) => group.path);
   const under = (top) => groups.filter((path) => path[0] === top[0]).toSorted((a, b) => byCodePoint(a.join("/"), b.join("/")));
-  const members = [["actions"], ["body-routes"], ["envelope"], ["household-words"], ["key-callable"], KINDS_MODULE, ["reads"], ["refusals"], ["routes"], ["secrets"], UNLISTED_MODULE];
+  const members = [["actions"], ["body-routes"], ["contract-digest"], ["envelope"], ["household-words"], ["key-callable"], KINDS_MODULE, ["reads"], ["refusals"], ["routes"], ["secrets"], UNLISTED_MODULE];
   modules.push(
     actionsModule(actions, (name) => layout.whereIs(name)),
     bodyRoutesModule(bodies, (name) => layout.whereIs(name)),
+    digestModule(digest),
     envelopeModule(names),
     householdWordsModule(householdWords),
     keyCallableModule(keyCallable),
@@ -151,7 +154,7 @@ export async function run(root, { cap = LINE_CAP } = {}) {
   let files;
   try {
     const { artefact, stamp } = await readArtefact(root);
-    files = generate(artefact, stamp, { cap });
+    files = generate(artefact, stamp, { cap, digest: await digestOf(root) });
   } catch (error_) {
     if (!(error_ instanceof ArtefactRefused)) throw error_;
     console.error(`contract:generate: refused, and nothing was written. ${error_.message}`);
