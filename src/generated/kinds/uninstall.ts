@@ -2,6 +2,7 @@
 // The `uninstall` envelope, and the shapes only `uninstall` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { UninstallBackups } from "../shared/uninstall-backups.js";
 import type { Unlisted } from "../unlisted.js";
 
 /** One download still coming down when the removal was asked for. */
@@ -127,6 +128,11 @@ export interface UninstallManifest {
   agreement: string;
   /** Whether a backup was offered before configuration is destroyed, and how. */
   backup?: string | null;
+  /**
+   * The backups that stay on this machine, where this removal would otherwise take the
+   * directory they lie in.
+   */
+  backups?: UninstallBackups | null;
   /** What the lines that are going occupy, where that is knowable. */
   bytes: number;
   /** What is still coming down, which stopping would interrupt. */
@@ -172,6 +178,8 @@ export type UninstallRemoval = UninstallRemovalSurveyed | UninstallRemovalConfir
 
 /** Everything the manifest named as going is gone. */
 export interface UninstallRemovalComplete {
+  /** The backups left on this machine, the one just made among them. */
+  backups?: UninstallBackups | null;
   /** The credentials this destroyed, said rather than left to be inferred. */
   credentials: string[];
   /** What went, by the name the manifest gave it. */
@@ -197,6 +205,8 @@ export interface UninstallRemovalConfirmed {
  * finish it by hand.
  */
 export interface UninstallRemovalPartial {
+  /** The backups left on this machine, the one just made among them. */
+  backups?: UninstallBackups | null;
   /** The credentials this destroyed. */
   credentials: string[];
   /** What went, by the name the manifest gave it. */

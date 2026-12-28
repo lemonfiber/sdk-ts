@@ -98,7 +98,7 @@ export const ACTIONS: Readonly<Record<ActionName, ActionDescribed>> = {
   "undo": { arguments: ["at"], consent: [], rehearsal: true },
   "uninstall": { arguments: ["wait","offer","confirm","tier"], consent: ["offer","confirm"], rehearsal: true },
   "up": { arguments: ["forms","services","offer","approved"], consent: ["offer","approved"], rehearsal: true },
-  "update": { arguments: ["wait","service","offer","confirm","approved"], consent: ["offer","confirm","approved"], rehearsal: true },
+  "update": { arguments: ["wait","interrupt","service","offer","confirm","approved"], consent: ["offer","confirm","approved"], rehearsal: true },
   "walkthrough": { arguments: ["item"], consent: [], rehearsal: false },
   "watch": { arguments: ["forms"], consent: [], rehearsal: true },
   "watched": { arguments: ["name","id","position","ended"], consent: [], rehearsal: true },

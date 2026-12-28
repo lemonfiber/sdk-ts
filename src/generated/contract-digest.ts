@@ -7,4 +7,4 @@
  * this package hands it on, so whoever serves the app can hold it to the
  * contract they serve.
  */
-export const CONTRACT_DIGEST: string = "sha256:dc416d552fdd733416701ebde54bad6475bd0d1ec171ee8fed00b37e04c63827";
+export const CONTRACT_DIGEST: string = "sha256:3f8e096ed0ee7ec1db52eaa2dcea1463ee66b96d1e1bd8f1db12944db91c6b5f";

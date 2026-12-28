@@ -471,6 +471,11 @@ export interface ServiceSetting {
   /** The values its service accepts, where it says. */
   one_of?: SettingChoice[] | null;
   /**
+   * Whether the variable holds the addresses its service answers at, which lemonfiber
+   * fills in with those the household reaches it at, the operator's value beside them.
+   */
+  reached_at?: boolean;
+  /**
    * What a recording gives the service in the operator's place, where only the
    * operator holds the value and the service needs one to start.
    */

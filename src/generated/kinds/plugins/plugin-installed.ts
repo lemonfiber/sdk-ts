@@ -95,6 +95,12 @@ export interface PluginInstall {
   /** Whether it was written down. A rehearsal leaves this false. */
   recorded: boolean;
   /**
+   * Each running service that is not one of the plugin's own and that the act stops and
+   * starts again, by its id: part of the offer. What is downloading in one is read from
+   * the downloads in flight.
+   */
+  restarts: string[];
+  /**
    * What putting the install back came to, where something failed and it was.
    *
    * The rollback layer's own report rather than a shape of this verb's: what went
