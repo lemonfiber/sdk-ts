@@ -36,11 +36,17 @@ export interface LifecycleReport {
   claimed?: Wiring[];
   /** The exact command, so what happened is never a matter of trust. */
   command: string[];
+  /**
+   * The last lines Compose wrote where the command it ran did not succeed, each value the
+   * secret store holds withheld. Absent where it succeeded, said nothing or did not run.
+   */
+  compose_said?: string | null;
   /** What those services amount to, as one word. */
   condition?: Condition | null;
   /**
    * Why the addresses of the engine's host were not asked or not kept for a fence, where
-   * a service is fenced and they were not. Absent for every other action.
+   * a service is fenced and they were not; on a rehearsal, that a start asks the engine
+   * first. Absent for every other action.
    */
   fencing?: string | null;
   /**

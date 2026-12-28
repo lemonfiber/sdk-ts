@@ -73,6 +73,7 @@ export * from "./shared/stack-edit.js";
 export * from "./shared/stack-move-taken.js";
 export * from "./shared/stage.js";
 export * from "./shared/stance.js";
+export * from "./shared/substitution-unran.js";
 export * from "./shared/term.js";
 export * from "./shared/title-kind.js";
 export * from "./shared/tree.js";

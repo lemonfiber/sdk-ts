@@ -77,6 +77,8 @@ export interface PluginPlaced {
    * comes to in each service that asks for what it provides; none in an older record.
    */
   media_types?: string[];
+  /** The memory it expects to need, in MiB, where its manifest declares it. */
+  memory_mib?: number | null;
   /**
    * What it is called, for a reader, which is what its dashboard entry is listed as;
    * a record written before this was kept lists it by its id.

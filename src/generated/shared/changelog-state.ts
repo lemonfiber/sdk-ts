@@ -51,6 +51,11 @@ export interface Release {
   delivers?: string | null;
   /** The changes, gathered by what kind of change each is. */
   groups: Group[];
+  /**
+   * What somebody has to do or avoid because of it, a paragraph each, in the order its
+   * commits were made.
+   */
+  notices?: string[];
   /** The version this one patched, where it is a patch. */
   patches?: string | null;
   /** The day it was published, where the record of it says. */
