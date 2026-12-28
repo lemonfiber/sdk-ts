@@ -4,7 +4,12 @@ What an answer that was not a success says went wrong.
 Spec: 20-architecture/contracts/web-api.md
 */
 import { isKind, parse } from "./envelope.js";
-import { isRefusalCode, REFUSAL_CODES, type RefusalCode } from "./generated/index.js";
+import {
+  isRefusalCode,
+  REFUSAL_CODES,
+  type RefusalCode,
+  type Remedy,
+} from "./generated/index.js";
 import {
   busy,
   declined,
@@ -44,12 +49,18 @@ function isTheKey(code: RefusalCode): boolean {
 }
 
 /**
-What an answer's body said: the one sentence it holds, and the code it named,
-as it arrived.
+What a refusal explains beyond its sentence and its code.
+*/
+type Explained = Pick<Problem, "meaning" | "detail" | "remedies">;
+
+/**
+What an answer's body said: the one sentence it holds, the code it named, as it
+arrived, and what it explained beside them.
 */
 interface Said {
   sentence?: string;
   code?: string;
+  explained?: Explained;
 }
 
 /**
@@ -136,6 +147,10 @@ A refusal's code, where the contract lists it, is carried on the problem it is
 read as. A code the contract does not list is carried as `unlistedCode`, as it
 arrived, and the refusal is read by its status alone.
 
+What the refusal means, what it names and every remedy it gives are carried as
+they arrived, but on `refused`, whose one remedy is a key and is never read off
+the answer.
+
 A request turned away at 401 or 403 is read from its code. The key's code is
 `refused`, carrying it. Any other listed code is `declined`, carrying the code
 and lemonfiber's sentence, since what it objects to is who is asking or where
@@ -154,11 +169,19 @@ export function refusalIn(status: number, body: string, retryAfter?: string | nu
   if (said.sentence === undefined) return unreachable();
 
   if (status === TOO_MANY)
-    return carrying(tooMany(said.sentence, secondsIn(retryAfter)), said.code);
+    return explaining(tooMany(said.sentence, secondsIn(retryAfter)), said);
 
   const meant = MEANT_BY.get(status) ?? failed;
-  return carrying(meant(said.sentence), said.code);
+  return explaining(meant(said.sentence), said);
 }
+
+/**
+A problem carrying the code it was refused with and what the refusal explained.
+*/
+const explaining = (problem: Problem, { code, explained }: Said): Problem => ({
+  ...carrying(problem, code),
+  ...explained,
+});
 
 /**
 The seconds a `Retry-After` names, or nothing where it names none.
@@ -171,11 +194,11 @@ function secondsIn(retryAfter: string | null | undefined): number | undefined {
 /**
 The problem a request turned away at 401 or 403 is, given what its body said.
 */
-function turnedAway({ sentence, code }: Said): Problem {
+function turnedAway({ sentence, code, explained }: Said): Problem {
   if (!isListed(code)) return carrying(refused(), code);
   if (isTheKey(code)) return { ...refused(), code };
   if (sentence === undefined) return refused();
-  return declined(sentence, code);
+  return { ...declined(sentence, code), ...explained };
 }
 
 /**
@@ -195,7 +218,8 @@ function saidIn(body: string): Said {
 }
 
 /**
-The one plain sentence an `error` envelope carries, and the code it names.
+The one plain sentence an `error` envelope carries, the code it names and what it
+explains.
 
 The kind names the payload; it does not prove its shape. Each field is read as
 something arriving off a wire, so an envelope labelled `error` that carries no
@@ -208,9 +232,42 @@ function errorIn(body: string): Said {
   const data: unknown = envelope.value.data;
   if (typeof data !== "object" || data === null) return {};
 
-  const { summary, code } = data as Record<string, unknown>;
+  const { summary, code, meaning, detail, remedies } = data as Record<string, unknown>;
+  const sentence = wordsIn(summary);
+  const means = wordsIn(meaning);
+  const names = wordsIn(detail);
+  const given = remediesIn(remedies);
   return {
-    ...(typeof summary === "string" && summary.trim() !== "" && { sentence: summary.trim() }),
+    ...(sentence !== undefined && { sentence }),
     ...(typeof code === "string" && { code }),
+    explained: {
+      ...(means !== undefined && { meaning: means }),
+      ...(names !== undefined && { detail: names }),
+      ...(given.length > 0 && { remedies: given }),
+    },
   };
+}
+
+/**
+The words a field holds, or nothing where it holds none.
+*/
+function wordsIn(field: unknown): string | undefined {
+  return typeof field === "string" && field.trim() !== "" ? field.trim() : undefined;
+}
+
+/**
+Every remedy a refusal gives, in the order it gives them. One that names nothing
+to do is left out.
+*/
+function remediesIn(field: unknown): readonly Remedy[] {
+  const arrived: readonly unknown[] = Array.isArray(field) ? field : [];
+  const given: Remedy[] = [];
+  for (const one of arrived) {
+    const { action, detail } = (one ?? {}) as Record<string, unknown>;
+    const todo = wordsIn(action);
+    const where = wordsIn(detail);
+    if (todo !== undefined)
+      given.push({ action: todo, ...(where !== undefined && { detail: where }) });
+  }
+  return given;
 }

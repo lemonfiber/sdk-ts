@@ -495,6 +495,13 @@ sentence. An answer whose body this package cannot read is `unreachable`, or
 `refused` at HTTP 401 and 403, so a page from a proxy in front of lemonfiber is
 never passed off as lemonfiber's answer.
 
+What lemonfiber explained beside its sentence is carried too, each only where it
+said so: `problem.meaning`, what it comes to; `problem.detail`, what it names;
+and `problem.remedies`, everything that can be done about it, most likely first,
+each an `action` with an optional `detail`, which is where to look or the command
+to run. Show every remedy, since the first may not be the one that fits. All of
+it is plain text, never markup. A `refused` problem carries none of them.
+
 ### Refusal codes
 
 When an error envelope names a code the contract lists, the problem carries it as

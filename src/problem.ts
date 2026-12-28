@@ -3,7 +3,7 @@ What went wrong, in words an operator can act on.
 
 Spec: 10-functional/features/g-ux/g4-error-model.md
 */
-import type { RefusalCode } from "./generated/index.js";
+import type { RefusalCode, Remedy } from "./generated/index.js";
 
 export type ProblemKind =
   | "configuration"
@@ -39,6 +39,19 @@ export interface Problem {
   for. Carried beside the refusal for a caller to show, and never decided on.
   */
   unlistedCode?: string;
+  /**
+  What it means for whoever asked, as lemonfiber said it.
+  */
+  meaning?: string;
+  /**
+  What lemonfiber names beside it: a file, a service, the engine's own words.
+  */
+  detail?: string;
+  /**
+  Everything that can be done about it, most likely first, each with where to
+  look or the command to run. Absent where lemonfiber gave none.
+  */
+  remedies?: readonly Remedy[];
   /**
   How many seconds are left before lemonfiber listens again, on a `too-many`
   refusal whose answer said.

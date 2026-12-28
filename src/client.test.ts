@@ -423,7 +423,12 @@ describe("a refusal the caller can read", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "failed", message: said, unlistedCode: "service-refused-key" },
+      problem: {
+        kind: "failed",
+        message: said,
+        unlistedCode: "service-refused-key",
+        meaning: "Sonarr is running but will not answer for this stack.",
+      },
     });
   });
 
@@ -492,7 +497,12 @@ describe("a refusal the caller can tell apart", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "missing", message: said, unlistedCode: "WORD-1" },
+      problem: {
+        kind: "missing",
+        message: said,
+        unlistedCode: "WORD-1",
+        meaning: "What is explained here is this ecosystem's own vocabulary.",
+      },
     });
   });
 
@@ -623,6 +633,8 @@ describe("refusalIn", () => {
 // A status groups refusals and the code tells them apart. Four different facts
 // share 403, and only one of them is the key.
 describe("a refusal that names why", () => {
+  const meaning = "The request was not answered.";
+
   /**
   The `error` envelope lemonfiber refuses with, naming `code`.
   */
@@ -630,7 +642,7 @@ describe("a refusal that names why", () => {
     wentWrong({
       code,
       ...(summary !== undefined && { summary }),
-      meaning: "The request was not answered.",
+      meaning,
       remedies: [],
       severity: "error",
       state: "actionable",
@@ -651,7 +663,7 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "declined", message: said, code: "ADMIT-6" },
+      problem: { kind: "declined", message: said, code: "ADMIT-6", meaning },
     });
   });
 
@@ -661,7 +673,7 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "declined", message: said, code: "ADMIT-8" },
+      problem: { kind: "declined", message: said, code: "ADMIT-8", meaning },
     });
   });
 
@@ -685,7 +697,7 @@ describe("a refusal that names why", () => {
 
       expect(got).toEqual({
         ok: false,
-        problem: { kind, message: said, unlistedCode: "NEWER-1" },
+        problem: { kind, message: said, unlistedCode: "NEWER-1", meaning },
       });
     },
   );
@@ -714,7 +726,7 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "missing", message: said, code: "READ-2" },
+      problem: { kind: "missing", message: said, code: "READ-2", meaning },
     });
   });
 
@@ -724,7 +736,7 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "too-many", message: said, code: "ADMIT-9" },
+      problem: { kind: "too-many", message: said, code: "ADMIT-9", meaning },
     });
   });
 
@@ -734,7 +746,7 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "failed", message: said, code: "STACK-1" },
+      problem: { kind: "failed", message: said, code: "STACK-1", meaning },
     });
   });
 
