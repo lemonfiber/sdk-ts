@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Forwarded } from "../shared/forwarded.js";
+import type { Unsettled } from "../shared/unsettled.js";
 import type { Unlisted } from "../unlisted.js";
 
 /** The envelope carrying `boot`. */
@@ -75,4 +76,10 @@ export interface BootVerification {
   said?: string | null;
   /** Whether the tunnel came back with the stack. */
   tunnel: BootTunnel;
+  /**
+   * Each step after the start that did not come through, with why and what to do about it.
+   * The start held all the same. Absent where every such step came through and where the
+   * start owed none.
+   */
+  unsettled?: Unsettled[];
 }

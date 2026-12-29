@@ -5,6 +5,7 @@
 import type { PluginDemand } from "./expected.js";
 import type { PluginInstall, PluginInstalled, PluginNonconforming, PluginRemoval, PluginReproof, PluginSource, PluginSubstituted, PluginUpdate } from "./plugin-installed.js";
 import type { StackMoveTaken } from "../../shared/stack-move-taken.js";
+import type { Unsettled } from "../../shared/unsettled.js";
 import type { Unvetted } from "../../shared/unvetted.js";
 
 /**
@@ -99,6 +100,12 @@ export interface PluginInstalls {
    * alone.
    */
   unproxied?: boolean;
+  /**
+   * Each step after the act that did not come through, with why and what to do about it. The
+   * act held and is not undone for it. Absent where every such step came through, where the
+   * act owed none, and on a rehearsal.
+   */
+  unsettled?: Unsettled[];
   /**
    * The operator's overlay and every service it changes, where there is one: merged
    * over the project this run would start, and held to nothing lemonfiber vets.

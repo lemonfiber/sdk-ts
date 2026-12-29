@@ -7,6 +7,7 @@ import type { PluginProving } from "../shared/plugin-proving.js";
 import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unchecked } from "../shared/unchecked.js";
+import type { Unsettled } from "../shared/unsettled.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
 import type { Unlisted } from "../unlisted.js";
@@ -96,7 +97,10 @@ export interface SecretEntered {
    * holds it could not be checked, with the adapter asked and why.
    */
   unchecked?: Unchecked[];
-  /** Why the services it restarts or starts were not, where they were not. */
+  /**
+   * Why the services it restarts or starts were not, or could not be on a reading that
+   * writes nothing, where that is so.
+   */
   unrestarted?: string | null;
   /**
    * Every service it started that a proof owed it did not hold for and that could not
@@ -169,7 +173,10 @@ export interface SettingChange {
    * holds it could not be checked, with the adapter asked and why.
    */
   unchecked?: Unchecked[];
-  /** Why the services it restarts were not restarted, where they were not. */
+  /**
+   * Why the services it restarts were not restarted, or could not be on a reading that
+   * writes nothing, where that is so.
+   */
   unrestarted?: string | null;
   /**
    * Every service it started that a proof owed it did not hold for and that could not
@@ -287,6 +294,12 @@ export interface SettingsReport {
   secrets: SecretRead[];
   /** Every setting, in name order. */
   settings: SettingRead[];
+  /**
+   * Each step after the act that did not come through, with why and what to do about it. The
+   * act held and is not undone for it. Absent where every such step came through, where the
+   * act owed none, and on a rehearsal.
+   */
+  unsettled?: Unsettled[];
   /**
    * The operator's overlay and every service it changes, where there is one: merged
    * over the project this run would start, and held to nothing lemonfiber vets.

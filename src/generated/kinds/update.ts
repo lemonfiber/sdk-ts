@@ -11,6 +11,7 @@ import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { SubstitutionUnran } from "../shared/substitution-unran.js";
 import type { Unchecked } from "../shared/unchecked.js";
+import type { Unsettled } from "../shared/unsettled.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Unlisted } from "../unlisted.js";
 
@@ -177,6 +178,12 @@ export interface StackUpdateReport {
   unchecked?: Unchecked[];
   /** Each part it could not claim, stopped again unless `unstopped` names it. */
   unclaimed?: Unclaimed[];
+  /**
+   * Each step after the act that did not come through, with why and what to do about it. The
+   * act held and is not undone for it. Absent where every such step came through, where the
+   * act owed none, and on a rehearsal.
+   */
+  unsettled?: Unsettled[];
   /**
    * Every service it started that a claim or a proof did not hold for and that could
    * not be stopped again, each with why.
