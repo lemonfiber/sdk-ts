@@ -5,6 +5,7 @@
 import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { Unsettled } from "../shared/unsettled.js";
 
 /** The envelope carrying `reset`. */
 export interface ResetEnvelope {
@@ -54,6 +55,12 @@ export interface ResetReport {
    * unconfirmed, would be — each named as it reads in a seed report.
    */
   reverted_connections: string[];
+  /**
+   * Each step after the act that did not come through, with why and what to do about it. The
+   * act held and is not undone for it. Absent where every such step came through, where the
+   * act owed none, and on a rehearsal.
+   */
+  unsettled?: Unsettled[];
   /**
    * Each service a stop of a part the reset could not claim back left running, with why;
    * none where every such part was stopped.

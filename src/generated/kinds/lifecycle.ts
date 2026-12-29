@@ -12,7 +12,9 @@ import type { Unstopped, Wiring } from "../shared/seed-severity.js";
 import type { Service } from "../shared/service.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
+import type { StillGoing } from "../shared/still-going.js";
 import type { Unchecked } from "../shared/unchecked.js";
+import type { Unsettled } from "../shared/unsettled.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
 
@@ -206,6 +208,12 @@ export interface LifecycleReport {
   /** The exit status, absent for a rehearsal or a signalled process. */
   status?: number | null;
   /**
+   * Each run of a service on its schedule that went on after this stopped what it reaches:
+   * it ends by itself, so it is no failure of the stop, and not everything is stopped
+   * until it does. Empty for an action that stops nothing, and on a rehearsal.
+   */
+  still_going?: StillGoing[];
+  /**
    * Every service it started that was stopped again because a proof owed it did not
    * hold.
    */
@@ -249,6 +257,12 @@ export interface LifecycleReport {
    * words naming it. Empty for every other action.
    */
   unrendered?: string[];
+  /**
+   * Each step after the act that did not come through, with why and what to do about it. The
+   * act held and is not undone for it. Absent where every such step came through, where the
+   * act owed none, and on a rehearsal.
+   */
+  unsettled?: Unsettled[];
   /**
    * Every service it started that a claim or a proof did not hold for and that could
    * not be stopped again, each with why.

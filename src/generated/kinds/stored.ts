@@ -33,6 +33,11 @@ export interface Stored {
   backup: string;
   /** What is on this machine that is not lemonfiber's to keep or remove. */
   beside: StoredBeside[];
+  /**
+   * Each job this machine keeps running for lemonfiber, which a removal takes off it but
+   * for another installation's. Nothing where they could not be read.
+   */
+  jobs?: StoredJob[] | null;
   /** Each thing kept, configuration first and then what can be made again. */
   kept: Kept[];
   /** The backups, where they are all that is left of what lemonfiber keeps here. */
@@ -72,6 +77,16 @@ export interface StoredEnvelope {
   host?: string | null;
   job?: string | null;
   kind: "stored";
+}
+
+/** A job this machine keeps running for lemonfiber. */
+export interface StoredJob {
+  /** Why a removal leaves it, where it is another installation's. */
+  kept?: string | null;
+  /** The name it is installed under. */
+  name: string;
+  /** What it does. */
+  what: string;
 }
 
 /** Something a removal could not take away. */

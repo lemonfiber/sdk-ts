@@ -2,6 +2,7 @@
 // The `uninstall` envelope, and the shapes only `uninstall` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { StillGoing } from "../shared/still-going.js";
 import type { UninstallBackups } from "../shared/uninstall-backups.js";
 import type { Unlisted } from "../unlisted.js";
 
@@ -70,7 +71,7 @@ export interface Outside {
 }
 
 /** What sort of thing one line of a manifest is. */
-export type Sort = "container" | "network" | "image" | "path" | Unlisted;
+export type Sort = "container" | "network" | "image" | "path" | "job" | Unlisted;
 
 /** Which of the four removals was asked for. */
 export type Tier = "stop" | "services" | "configuration" | "media" | Unlisted;
@@ -88,6 +89,11 @@ export interface Uninstall {
   rehearsed: boolean;
   /** Whether anything was removed on this run. */
   removal: UninstallRemoval;
+  /**
+   * Each run of a service on its schedule that went on after the services were stopped: it
+   * ends by itself, so it is nothing the removal could not take.
+   */
+  still_going?: StillGoing[];
 }
 
 /** How much of a manifest was read and how much stood in for what could not be. */
