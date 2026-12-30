@@ -2,6 +2,7 @@
 // The `invitation` envelope, and the shapes only `invitation` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Instant } from "../shared/instant.js";
 import type { Policy } from "../shared/policy.js";
 import type { Unrated } from "../shared/unrated.js";
 import type { Unlisted } from "../unlisted.js";
@@ -34,6 +35,8 @@ export interface Invitation {
    * invitation because that is the copy somebody keeps.
    */
   caution?: string | null;
+  /** The one-time code, answered only to the act that asked for one. */
+  code?: string | null;
   /**
    * Where they can decline it instead, where the stack runs the decline service.
    *
@@ -42,8 +45,14 @@ export interface Invitation {
    * alone: offering the same person again mints a new one, and the old address stops
    * declining anything. Absent on a rehearsal, for somebody already in the household,
    * and where the stack runs no decline service.
+   * The page behind `link` declines it too, and takes the place of this.
    */
   decline?: string | null;
+  /**
+   * Whether what is typed on the link's page is encrypted on its way. Absent where there
+   * is no link.
+   */
+  encrypted?: boolean | null;
   /**
    * How many hours it stands before it is withdrawn.
    *
@@ -60,6 +69,13 @@ export interface Invitation {
    * an account to claim. Absent on a rehearsal, and where `unjoinable` says why.
    */
   join?: string | null;
+  /**
+   * The personal link: a page where they choose their password or decline. Whoever holds
+   * it can. Absent on a rehearsal, and for somebody already in the household.
+   */
+  link?: string | null;
+  /** When the link stops being good. Absent where there is none. */
+  link_until?: Instant | null;
   /**
    * Whether the request service knows about the household yet.
    *
@@ -78,6 +94,8 @@ export interface Invitation {
    * been read — so the only thing separating it from the real run is this.
    */
   rehearsed: boolean;
+  /** After a reset, where the person was signed out and where not. Empty otherwise. */
+  signed_out: ResetSignedOut[];
   /** What was found where this was going. */
   standing: InvitationStanding;
   /**
@@ -95,6 +113,8 @@ export interface Invitation {
    * one, and on a rehearsal.
    */
   unjoinable?: string | null;
+  /** Whether a one-time code was asked for. */
+  with_code: boolean;
   /**
    * Invitations nobody claimed in time, removed on the way past.
    *
@@ -199,3 +219,19 @@ export type InvitationStanding = "made" | "waiting" | "joined" | "reset" | Unlis
  * yet is worth one line rather than a refusal.
  */
 export type Linked = "made" | "not-yet" | "not-tried" | Unlisted;
+
+/** What a reset came to at one place somebody was signed in. */
+export interface ResetSignedOut {
+  /** Whether they are signed out there. */
+  how: SignedOutHow;
+  /** Where. */
+  place: SignedOutOf;
+  /** The same in words every surface can show. */
+  said: string;
+}
+
+/** Whether a reset signed somebody out of one place. */
+export type SignedOutHow = "signed-out" | "still-signed-in" | "not-known" | Unlisted;
+
+/** A place a reset signs somebody out of. */
+export type SignedOutOf = "media-server" | "lemonfiber" | "request-service" | Unlisted;

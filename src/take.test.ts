@@ -81,7 +81,12 @@ const written = (path: string): Bundle & { path: string } => ({
     missing: [],
     pieces: [],
     taken: { at: 1_790_589_600, lemonfiber: "0.9.0", stack: "1.4.0" },
-    terms: { filenames: false, revealed: [], window: "last 2000 lines" },
+    terms: {
+      filenames: false,
+      revealed: [],
+      unreplaced: "Titles and addresses can still be in it.",
+      window: "last 2000 lines",
+    },
   },
   path,
   rehearsed: false,

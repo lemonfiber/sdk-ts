@@ -6,12 +6,13 @@ import type { Notes } from "../shared/changelog-state.js";
 import type { Volume } from "../shared/freshness.js";
 import type { MoveOffered, Unclaimed, UpdateChange } from "../shared/jump.js";
 import type { PluginProving } from "../shared/plugin-proving.js";
-import type { Unstopped, Wiring } from "../shared/seed-severity.js";
+import type { Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { SubstitutionUnran } from "../shared/substitution-unran.js";
 import type { Unchecked } from "../shared/unchecked.js";
 import type { Unsettled } from "../shared/unsettled.js";
+import type { Unstopped } from "../shared/unstopped.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Unlisted } from "../unlisted.js";
 

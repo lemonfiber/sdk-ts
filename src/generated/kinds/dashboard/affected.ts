@@ -3,10 +3,11 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { FrontDoorReport } from "../../shared/address.js";
+import type { HouseholdReport } from "../../shared/chosen-at.js";
 import type { DashboardProtocol } from "../../shared/dashboard-protocol.js";
-import type { HouseholdReport } from "../../shared/estimate.js";
 import type { Instant } from "../../shared/instant.js";
 import type { ProblemSeverity } from "../../shared/problem-severity.js";
+import type { Remedy } from "../../shared/remedy.js";
 import type { Service } from "../../shared/service.js";
 import type { Unlisted } from "../../unlisted.js";
 
@@ -43,7 +44,7 @@ export interface Affected {
    */
   onset: Instant;
   /** What to do about it, most likely first. */
-  remedies: string[];
+  remedies: Remedy[];
   /** How bad it is. */
   severity: ProblemSeverity;
   /** What is wrong, in one line. */

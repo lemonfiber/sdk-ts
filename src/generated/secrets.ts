@@ -64,7 +64,7 @@ export const SECRETS: Secrets = {
     "GrantEnvelope": [{"fields":{"data":["GrantReport"]}}],
     "GrantReport": [{"fields":{"token":true}}],
     "Indexer": [{"fields":{"key":true}}],
-    "Invitation": [{"fields":{"decline":true,"join":true}}],
+    "Invitation": [{"fields":{"code":true,"decline":true,"join":true,"link":true}}],
     "InvitationEnvelope": [{"fields":{"data":["Invitation"]}}],
     "KeyClaim": [{"fields":{"link":true}}],
     "KeyClaimEnvelope": [{"fields":{"data":["KeyClaim"]}}],

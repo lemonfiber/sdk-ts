@@ -2,10 +2,11 @@
 // The `reset` envelope, and the shapes only `reset` carries.
 // Regenerate with `npm run contract:generate`.
 
-import type { Unstopped, Wiring } from "../shared/seed-severity.js";
+import type { Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { Unsettled } from "../shared/unsettled.js";
+import type { Unstopped } from "../shared/unstopped.js";
 
 /** The envelope carrying `reset`. */
 export interface ResetEnvelope {

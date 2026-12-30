@@ -111,6 +111,11 @@ export interface SubstitutionReport {
    * its wording alone.
    */
   rehearsed: boolean;
+  /**
+   * What the choice means for inviting and for who signs in now, where the household
+   * would watch from a media server that holds none of the accounts lemonfiber makes.
+   */
+  signing_in?: string | null;
   /** The change itself, and what it would leave with nothing filling it. */
   substitution: Substitution;
   /**
