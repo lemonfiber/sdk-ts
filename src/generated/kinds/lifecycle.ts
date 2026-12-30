@@ -8,13 +8,14 @@ import type { Plan, UpInstallOffered } from "../shared/dropped.js";
 import type { Forwarded } from "../shared/forwarded.js";
 import type { MoveOffered, Unclaimed } from "../shared/jump.js";
 import type { PluginProving } from "../shared/plugin-proving.js";
-import type { Unstopped, Wiring } from "../shared/seed-severity.js";
+import type { Wiring } from "../shared/seed-severity.js";
 import type { Service } from "../shared/service.js";
 import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { StillGoing } from "../shared/still-going.js";
 import type { Unchecked } from "../shared/unchecked.js";
 import type { Unsettled } from "../shared/unsettled.js";
+import type { Unstopped } from "../shared/unstopped.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
 

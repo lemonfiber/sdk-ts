@@ -34,7 +34,7 @@ export interface SeedSeverityWarning {
 }
 
 /** How one connection turned out after a seed pass. */
-export type SeedState = SeedStateWired | SeedStateRestarted | SeedStateAlreadyWired | SeedStateDrifted | SeedStateKept | SeedStateStale | SeedStateConflicted | SeedStateAdopted | SeedStateUnmanaged | SeedStateWouldWire | SeedStateWouldAdopt | SeedStateTakenBack | SeedStateWouldTakeBack | SeedStateObserved | SeedStateUnmatched | SeedStateNotGranted | SeedStateSkipped | SeedStateFailed | SeedStateRefused;
+export type SeedState = SeedStateWired | SeedStateRestarted | SeedStateAlreadyWired | SeedStateDrifted | SeedStateKept | SeedStateStale | SeedStateConflicted | SeedStateAdopted | SeedStateUnmanaged | SeedStateWouldWire | SeedStateWouldAdopt | SeedStateTakenBack | SeedStateWouldTakeBack | SeedStateObserved | SeedStateUnmatched | SeedStateNotGranted | SeedStateLeftOff | SeedStateSkipped | SeedStateFailed | SeedStateRefused;
 
 /**
  * An operator's edit adopted as the accepted state, kept across seeds and
@@ -92,6 +92,13 @@ export interface SeedStateKept {
   /** The edited configuration, as its upstream's configuration directory names it. */
   path: string;
   state: "kept";
+}
+
+/** Left off by the service that would follow it. */
+export interface SeedStateLeftOff {
+  /** Why it stays off, as the service's adapter says it. */
+  reason: string;
+  state: "left-off";
 }
 
 /**
@@ -260,17 +267,6 @@ export interface SeedStateWouldWire {
    * be asked.
    */
   yours?: string | null;
-}
-
-/**
- * A service an act started that a proof owed it did not hold for, left running because it
- * could not be stopped again.
- */
-export interface Unstopped {
-  /** Why it could not be stopped. */
-  because: string;
-  /** The service. */
-  service: string;
 }
 
 /** One connection, and how it turned out. */

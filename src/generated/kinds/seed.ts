@@ -2,7 +2,8 @@
 // The `seed` envelope, and the shapes only `seed` carries.
 // Regenerate with `npm run contract:generate`.
 
-import type { Unstopped, Wiring } from "../shared/seed-severity.js";
+import type { Wiring } from "../shared/seed-severity.js";
+import type { Unstopped } from "../shared/unstopped.js";
 import type { Unlisted } from "../unlisted.js";
 
 /**
