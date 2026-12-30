@@ -4,7 +4,7 @@
 
 import type { Condition } from "../shared/condition.js";
 import type { Filtered } from "../shared/filtered.js";
-import type { PluginMark } from "../shared/plugin-mark.js";
+import type { PluginMark, PluginNonconforming } from "../shared/plugin-mark.js";
 import type { ScheduledService } from "../shared/run-health.js";
 import type { Service, ServiceState } from "../shared/service.js";
 import type { Waiting } from "../shared/waiting.js";
@@ -108,6 +108,11 @@ export interface StatusReport {
    * container to be listed by.
    */
   marked: PluginMark[];
+  /**
+   * Each capability a plugin is asked nothing of, since it answered outside that contract,
+   * until a proof it passes clears it.
+   */
+  nonconforming?: PluginNonconforming[];
   /**
    * Each run-and-exit service, with how its last run ended.
    *
