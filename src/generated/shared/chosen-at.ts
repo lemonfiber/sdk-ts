@@ -10,6 +10,9 @@ import type { TitleKind, TitleUnit } from "./title-kind.js";
 import type { Unrated } from "./unrated.js";
 import type { Unlisted } from "../unlisted.js";
 
+/** Where somebody chose their password. */
+export type ChosenAt = "page" | "app" | "media-server" | Unlisted;
+
 /**
  * About how much room one request will want.
  *
@@ -42,14 +45,24 @@ export interface HouseholdMember {
    * the other would tell an operator their quota was never applied.
    */
   asking?: MemberAsking | null;
+  /** When and where they chose their password, where that is recorded. */
+  chosen?: PasswordChosen | null;
   /**
    * Whether somebody has set a password on the account. False is an invitation
    * nobody has taken up, or an account lemonfiber did not offer, told apart by
    * `standing`.
    */
   claimed: boolean;
+  /** When somebody signed in with their one-time code, where one was used. */
+  code_used?: Instant | null;
+  /** When they were invited or reset, while that stands open. */
+  invited_at?: Instant | null;
   /** When the media server last saw them. Absent where nobody has ever signed in. */
   last_seen?: Instant | null;
+  /** Until when their link is good, or was. */
+  link_until?: Instant | null;
+  /** The lock on their account, where it is locked or was left off. */
+  locked?: MemberLocked | null;
   /** The member, by the name their account is held under. */
   name: string;
   /** What they asked for, newest first. */
@@ -72,6 +85,10 @@ export interface HouseholdMember {
    * no account for has no standing to report and nothing waiting.
    */
   to_hand_over: string[];
+  /** How they get in. Absent in a member's own reading. */
+  way_in?: WayIn | null;
+  /** The same in words every surface can show. */
+  way_said?: string | null;
 }
 
 /** Who is in the household, what each may watch, and what each has asked for. */
@@ -123,7 +140,15 @@ export interface HouseholdReport {
    * its wording alone.
    */
   rehearsed: boolean;
+  /**
+   * Where people make their account, while the media server chosen signs them in itself
+   * and nobody can be invited: on the operator's reading of the whole household alone.
+   */
+  signs_in_itself?: SignsInItself | null;
 }
+
+/** How the lock on somebody's account stands. */
+export type LockedHow = "held" | "left-off" | "not-told" | Unlisted;
 
 /**
  * What one member may watch, in the household's own words.
@@ -164,6 +189,18 @@ export interface MemberAccess {
    * and an operator cannot tell which from silence.
    */
   unrated: Unrated;
+}
+
+/** A lock the media server put on somebody's account for wrong passwords. */
+export interface MemberLocked {
+  /** When it was locked. */
+  at: Instant;
+  /** The same in words every surface can show. */
+  said: string;
+  /** How the lock stands. */
+  standing: LockedHow;
+  /** Until when no password opens it. */
+  until: Instant;
 }
 
 /** One thing a household member asked for, and where it stands in their words. */
@@ -280,6 +317,14 @@ export interface Passed {
   to: string[];
 }
 
+/** When and where somebody chose their password. */
+export interface PasswordChosen {
+  /** When. */
+  at: Instant;
+  /** Where. */
+  by: ChosenAt;
+}
+
 /**
  * What one age limit comes to, in the certificates named for it.
  *
@@ -365,3 +410,23 @@ export type RequestState = "waiting-for-approval" | "declined" | "failed" | "get
  * half of one.
  */
 export type Restriction = "unrestricted" | "rating-limited" | "library-limited" | "both" | "inconsistent" | Unlisted;
+
+/**
+ * Where people make their account, while nobody can be invited: the media server the
+ * household watches from holds none of the accounts lemonfiber makes.
+ */
+export interface SignsInItself {
+  /**
+   * The address a person opens, or nothing where this machine has none they could arrive
+   * at.
+   */
+  address?: string | null;
+  /**
+   * Which media server it is, that people sign in there with an account made in it, and
+   * what becomes of the accounts there already are.
+   */
+  said: string;
+}
+
+/** How somebody gets in to their account. */
+export type WayIn = "invited" | "password" | "code" | "open" | "not-known" | Unlisted;

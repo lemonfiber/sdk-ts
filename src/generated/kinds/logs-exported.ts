@@ -11,6 +11,8 @@ export interface LogsExported {
   path: string;
   /** Whether it only said where it would have written. */
   rehearsed: boolean;
+  /** What can still be in it, as every surface says it. */
+  unreplaced: string;
 }
 
 /** The envelope carrying `logs-exported`. */

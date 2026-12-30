@@ -2,10 +2,14 @@
 // The `watch` envelope, and the shapes only `watch` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unstopped } from "../shared/unstopped.js";
+
 /** What a watch saw, once the data root it was guarding was lost. */
 export interface SupervisionReport {
   /** The forms that were being watched, and are now stopped. */
   forms: string[];
+  /** Each service outside the forms that still mounts the lost data location, left running. */
+  outside: Unguarded[];
   /**
    * Why the watch ended: the data root vanished, or a different volume took
    * its place — or, on a run that only said what a watch would do, that nothing
@@ -19,8 +23,12 @@ export interface SupervisionReport {
    * its wording alone.
    */
   rehearsed: boolean;
+  /** Each service that ran and that the watch stopped. */
+  services: string[];
   /** Whether stopping the services succeeded. */
   stopped: boolean;
+  /** Each service the watch could not stop, with why. */
+  unstopped: Unstopped[];
   /**
    * The watch this run would have kept, where it only said what it would do.
    *
@@ -30,6 +38,17 @@ export interface SupervisionReport {
    * nothing ended, and nothing was stopped. Absent on every watch that actually ran.
    */
   would?: Vigil | null;
+}
+
+/**
+ * A service a watch does not guard that still mounts the data location that was lost, so
+ * what it writes there lands where the drive was.
+ */
+export interface Unguarded {
+  /** The command that stops it. */
+  command: string[];
+  /** The service. */
+  service: string;
 }
 
 /** The watch a run would keep, and what it would do at the end of it. */

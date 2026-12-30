@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { ProblemSeverity } from "./problem-severity.js";
+import type { Remedy } from "./remedy.js";
 import type { Unlisted } from "../unlisted.js";
 
 /** One interruption: what happened, which way, and how much it matters. */
@@ -53,7 +54,7 @@ export interface Alert {
    * What to do about it, most likely first. An alert that says what happened
    * and not what to do is a notification, which is a different and worse thing.
    */
-  remedies: string[];
+  remedies: Remedy[];
   /**
    * How much it matters. A resolution takes the severity of what resolved,
    * because "the critical thing is over" is itself worth the attention the

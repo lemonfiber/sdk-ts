@@ -127,6 +127,11 @@ export interface Terms {
   filenames: Filenames;
   /** The settings the operator asked to have shown as they are. */
   revealed: string[];
+  /**
+   * What can still be in the bundle, as every surface says it before one is made and once
+   * it is.
+   */
+  unreplaced: string;
   /** How much of the logs was taken, said as it would be said aloud. */
   window: string;
 }

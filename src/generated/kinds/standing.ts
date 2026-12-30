@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { MemberAct } from "../shared/member-act.js";
+import type { Unlisted } from "../unlisted.js";
 
 /**
  * The origin a browser plays a title from, as a content security policy names it:
@@ -34,10 +35,18 @@ export interface StackStanding {
    * capability it fills, until the mark is cleared.
    */
   stalled: MemberAct[];
-  /** Each setting a command is refused without that is off on this machine. */
+  /**
+   * Each setting that is off on this machine and without which a command is refused or
+   * a household member's browser is not woken.
+   */
   switched_off: string[];
   /** Whether a way to be told is configured. */
   told: boolean;
+  /**
+   * Each action this machine is not set up for, and why: read where the standing is
+   * asked for with it, and empty otherwise.
+   */
+  unready?: Unready[];
   /** Whether a phone's push endpoint is waiting to be woken. */
   waiting: boolean;
 }
@@ -50,3 +59,14 @@ export interface StandingEnvelope {
   job?: string | null;
   kind: "standing";
 }
+
+/** An action this machine is not set up for. */
+export interface Unready {
+  /** Which it is. */
+  action: Unserved;
+  /** Why, as the operator is told it. */
+  said: string;
+}
+
+/** An action a surface offers only where the machine is set up for it. */
+export type Unserved = "play" | "invite" | Unlisted;
