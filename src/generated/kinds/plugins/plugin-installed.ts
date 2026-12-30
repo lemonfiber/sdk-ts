@@ -9,7 +9,7 @@ import type { Vouch } from "../../shared/based.js";
 import type { CredentialGrantEnded } from "../../shared/credential-grant-ended.js";
 import type { Instant } from "../../shared/instant.js";
 import type { PluginEvidence } from "../../shared/plugin-evidence.js";
-import type { PluginMark } from "../../shared/plugin-mark.js";
+import type { PluginMark, PluginNonconforming } from "../../shared/plugin-mark.js";
 import type { PluginProving } from "../../shared/plugin-proving.js";
 import type { PluginTaking } from "../../shared/plugin-shape.js";
 import type { Wired } from "../../shared/reaches.js";
@@ -250,20 +250,6 @@ export interface PluginInstalled {
   tree?: string;
   /** The plugin's own content version, as it stood when it was installed. */
   version: string;
-}
-
-/** One answer a plugin's adapter gave outside a contract it speaks. */
-export interface PluginNonconforming {
-  /** When it answered so. */
-  at: Instant;
-  /** The capability it was asked as. */
-  capability: string;
-  /** The operation it was asked. */
-  operation: string;
-  /** The plugin whose adapter answered. */
-  plugin: string;
-  /** What was outside the contract. */
-  why: string;
 }
 
 /** What taking a plugin off the machine came to, or would come to. */

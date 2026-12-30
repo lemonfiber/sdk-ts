@@ -3,7 +3,8 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { PluginDemand } from "./expected.js";
-import type { PluginInstall, PluginInstalled, PluginNonconforming, PluginRemoval, PluginReproof, PluginSource, PluginSubstituted, PluginUpdate } from "./plugin-installed.js";
+import type { PluginInstall, PluginInstalled, PluginRemoval, PluginReproof, PluginSource, PluginSubstituted, PluginUpdate } from "./plugin-installed.js";
+import type { PluginNonconforming } from "../../shared/plugin-mark.js";
 import type { StackMoveTaken } from "../../shared/stack-move-taken.js";
 import type { Unsettled } from "../../shared/unsettled.js";
 import type { Unvetted } from "../../shared/unvetted.js";

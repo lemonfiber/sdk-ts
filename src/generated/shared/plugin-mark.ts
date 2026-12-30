@@ -2,6 +2,7 @@
 // The shapes `plugins` and `status` both carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Instant } from "./instant.js";
 import type { PluginVerdict } from "./plugin-constraint.js";
 
 /** What a proof owed a service that did not hold left on it. */
@@ -49,4 +50,18 @@ export interface PluginMarkedProof {
   of: string;
   /** The proof's id. */
   proof: string;
+}
+
+/** One answer a plugin's adapter gave outside a contract it speaks. */
+export interface PluginNonconforming {
+  /** When it answered so. */
+  at: Instant;
+  /** The capability it was asked as. */
+  capability: string;
+  /** The operation it was asked. */
+  operation: string;
+  /** The plugin whose adapter answered. */
+  plugin: string;
+  /** What was outside the contract. */
+  why: string;
 }
