@@ -66,6 +66,7 @@ export {
   type KeyCallableAction,
   type Kind,
   type RefusalCode,
+  type Problem as Told,
 } from "./generated/index.js";
 export {
   follow,

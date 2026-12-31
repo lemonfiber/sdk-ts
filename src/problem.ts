@@ -3,7 +3,7 @@ What went wrong, in words an operator can act on.
 
 Spec: 10-functional/features/g-ux/g4-error-model.md
 */
-import type { RefusalCode, Remedy } from "./generated/index.js";
+import type { Problem as Told, RefusalCode, Remedy } from "./generated/index.js";
 
 export type ProblemKind =
   | "configuration"
@@ -53,10 +53,16 @@ export interface Problem {
   */
   remedies?: readonly Remedy[];
   /**
-  How many seconds are left before lemonfiber listens again, on a `too-many`
-  refusal whose answer said.
+  How many seconds to wait before asking again, where the answer said: in its
+  header, or in what lemonfiber said. Where both do and they differ, the longer.
   */
   retryAfterSeconds?: number;
+  /**
+  Everything lemonfiber said of it, whole and as it arrived: how much it
+  matters, where it stands, what caused it and what each step of a run came to
+  among it. Absent where the answer was prose, and on the key's own refusal.
+  */
+  told?: Told;
 }
 
 export const problem = (kind: ProblemKind, message: string): Problem => ({ kind, message });

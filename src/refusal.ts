@@ -7,6 +7,7 @@ import { isKind, parse } from "./envelope.js";
 import {
   isRefusalCode,
   REFUSAL_CODES,
+  type Problem as Told,
   type RefusalCode,
   type Remedy,
 } from "./generated/index.js";
@@ -51,7 +52,7 @@ function isTheKey(code: RefusalCode): boolean {
 /**
 What a refusal explains beyond its sentence and its code.
 */
-type Explained = Pick<Problem, "meaning" | "detail" | "remedies">;
+type Explained = Pick<Problem, "meaning" | "detail" | "remedies" | "told">;
 
 /**
 What an answer's body said: the one sentence it holds, the code it named, as it
@@ -107,12 +108,8 @@ const MEANT_BY: ReadonlyMap<number, (said: string) => Problem> = new Map([
   [404, missing],
   [405, misasked],
   [409, busy],
+  [429, tooMany],
 ]);
-
-/**
-The status too many wrong attempts are answered with.
-*/
-const TOO_MANY = 429;
 
 /**
 A `Retry-After` that is a count of seconds. A date is not read: one read wrong
@@ -159,8 +156,11 @@ or a listed code with no sentence beside it is read from the status alone,
 which for these two is the key — `refused`, carrying no sentence, and carrying
 a code the contract does not list as `unlistedCode`.
 
-Too many wrong attempts, at 429, is `too-many`, carrying how many seconds are
-left where `retryAfter`, the answer's `Retry-After`, gives a count of them.
+Too many wrong attempts, at 429, is `too-many`. How many seconds to wait is
+carried where `retryAfter`, the answer's `Retry-After`, or lemonfiber's own
+`retry_after` gives a count of them, the longer where they differ.
+
+Everything the envelope holds is carried whole as `told`, but on `refused`.
 */
 export function refusalIn(status: number, body: string, retryAfter?: string | null): Problem {
   const said = saidIn(body);
@@ -168,12 +168,34 @@ export function refusalIn(status: number, body: string, retryAfter?: string | nu
 
   if (said.sentence === undefined) return unreachable();
 
-  if (status === TOO_MANY)
-    return explaining(tooMany(said.sentence, secondsIn(retryAfter)), said);
-
   const meant = MEANT_BY.get(status) ?? failed;
-  return explaining(meant(said.sentence), said);
+  const waits = waitIn(retryAfter, said.explained?.told);
+  return {
+    ...explaining(meant(said.sentence), said),
+    ...(waits !== undefined && { retryAfterSeconds: waits }),
+  };
 }
+
+/**
+How long to wait before asking again: what the header says and what lemonfiber
+said, the longer where both do, or nothing where neither does.
+*/
+function waitIn(
+  retryAfter: string | null | undefined,
+  told: Told | undefined,
+): number | undefined {
+  const said: unknown = told?.retry_after;
+  const waits = [secondsIn(retryAfter), isACount(said) ? said : undefined].filter(
+    (one) => one !== undefined,
+  );
+  return waits.length === 0 ? undefined : Math.max(...waits);
+}
+
+/**
+Whether what arrived is a count of whole seconds.
+*/
+const isACount = (said: unknown): said is number =>
+  Number.isSafeInteger(said) && Number(said) >= 0;
 
 /**
 A problem carrying the code it was refused with and what the refusal explained.
@@ -244,6 +266,7 @@ function errorIn(body: string): Said {
       ...(means !== undefined && { meaning: means }),
       ...(names !== undefined && { detail: names }),
       ...(given.length > 0 && { remedies: given }),
+      told: envelope.value.data,
     },
   };
 }

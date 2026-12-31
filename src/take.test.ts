@@ -56,6 +56,11 @@ const open = (sending: Sending) => {
 };
 
 /**
+What an `error` envelope holds, whole.
+*/
+const toldOf = (body: string): unknown => (JSON.parse(body) as { readonly data: unknown }).data;
+
+/**
 An `error` envelope carrying `summary`, as lemonfiber answers a read it refused.
 */
 const wentWrong = (summary: string): string =>
@@ -163,6 +168,7 @@ describe("a refusal on the way to a file", () => {
         message: said,
         unlistedCode: "NOT-HELD",
         meaning: "A bundle asked for by name is one of the files this run wrote.",
+        told: toldOf(body),
       },
       said: body,
     });

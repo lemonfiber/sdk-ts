@@ -64,6 +64,11 @@ and failed.
 const wentWrong = (data: Record<string, unknown>): string =>
   JSON.stringify({ api_version: API_VERSION, kind: "error", data });
 
+/**
+What an `error` envelope holds, whole.
+*/
+const toldOf = (body: string): unknown => (JSON.parse(body) as { readonly data: unknown }).data;
+
 interface Seen {
   url: string;
   method: string;
@@ -428,6 +433,7 @@ describe("a refusal the caller can read", () => {
         message: said,
         unlistedCode: "service-refused-key",
         meaning: "Sonarr is running but will not answer for this stack.",
+        told: toldOf(envelope),
       },
     });
   });
@@ -502,6 +508,7 @@ describe("a refusal the caller can tell apart", () => {
         message: said,
         unlistedCode: "WORD-1",
         meaning: "What is explained here is this ecosystem's own vocabulary.",
+        told: toldOf(entry),
       },
     });
   });
@@ -512,7 +519,10 @@ describe("a refusal the caller can tell apart", () => {
       answering({ ok: false, status: 500, text: wentWrong({ summary: broke }) }, []),
     ).read("status");
 
-    expect(got).toEqual({ ok: false, problem: { kind: "failed", message: broke } });
+    expect(got).toEqual({
+      ok: false,
+      problem: { kind: "failed", message: broke, told: { summary: broke } },
+    });
   });
 
   // The defect this was written for. A console reading `refused` sends the
@@ -538,7 +548,10 @@ describe("a refusal the caller can tell apart", () => {
       answering({ ok: false, status: 503, text: wentWrong({ summary: said }) }, []),
     ).read("status");
 
-    expect(got).toEqual({ ok: false, problem: { kind: "failed", message: said } });
+    expect(got).toEqual({
+      ok: false,
+      problem: { kind: "failed", message: said, told: { summary: said } },
+    });
   });
 
   it("reports a request lemonfiber cannot answer as asked as neither", async () => {
@@ -663,7 +676,13 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "declined", message: said, code: "ADMIT-6", meaning },
+      problem: {
+        kind: "declined",
+        message: said,
+        code: "ADMIT-6",
+        meaning,
+        told: toldOf(refusing("ADMIT-6", said)),
+      },
     });
   });
 
@@ -673,7 +692,13 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "declined", message: said, code: "ADMIT-8", meaning },
+      problem: {
+        kind: "declined",
+        message: said,
+        code: "ADMIT-8",
+        meaning,
+        told: toldOf(refusing("ADMIT-8", said)),
+      },
     });
   });
 
@@ -697,7 +722,13 @@ describe("a refusal that names why", () => {
 
       expect(got).toEqual({
         ok: false,
-        problem: { kind, message: said, unlistedCode: "NEWER-1", meaning },
+        problem: {
+          kind,
+          message: said,
+          unlistedCode: "NEWER-1",
+          meaning,
+          told: toldOf(refusing("NEWER-1", said)),
+        },
       });
     },
   );
@@ -726,7 +757,13 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "missing", message: said, code: "READ-2", meaning },
+      problem: {
+        kind: "missing",
+        message: said,
+        code: "READ-2",
+        meaning,
+        told: toldOf(refusing("READ-2", said)),
+      },
     });
   });
 
@@ -736,7 +773,13 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "too-many", message: said, code: "ADMIT-9", meaning },
+      problem: {
+        kind: "too-many",
+        message: said,
+        code: "ADMIT-9",
+        meaning,
+        told: toldOf(refusing("ADMIT-9", said)),
+      },
     });
   });
 
@@ -746,7 +789,13 @@ describe("a refusal that names why", () => {
 
     expect(got).toEqual({
       ok: false,
-      problem: { kind: "failed", message: said, code: "STACK-1", meaning },
+      problem: {
+        kind: "failed",
+        message: said,
+        code: "STACK-1",
+        meaning,
+        told: toldOf(refusing("STACK-1", said)),
+      },
     });
   });
 
