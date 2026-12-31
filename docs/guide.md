@@ -554,3 +554,22 @@ npm run contract:generate                       # rewrite src/generated/ from it
 The revision is required and must be a release tag or a full 40-character commit
 hash. `npm run contract:check` regenerates and fails on any difference, so a hand
 edit fails CI.
+
+## Testing against a newer lemonfiber
+
+lemonfiber may answer with a word this client was not generated with: a new
+state, or a new variant. The client hands it on as it came, and your app has to
+show it as one it has no word for. `@lemonfiber/sdk-ts/examples` gives you such
+answers to test with:
+
+```ts
+import { EXAMPLES, withNewer } from "@lemonfiber/sdk-ts/examples";
+
+for (const place of EXAMPLES["status"]?.closed ?? []) {
+  const data = withNewer(EXAMPLES["status"]?.answer.data, place);
+  // Draw your screen from `data`, and expect nothing blank or missing.
+}
+```
+
+`EXAMPLES` holds the contract's own example answer of every kind, and `closed`
+lists each place in it that holds a word of a closed set.
