@@ -42,7 +42,7 @@ export const ACTIONS: Readonly<Record<ActionName, ActionDescribed>> = {
   "down": { arguments: ["forms","services","wait"], consent: [], rehearsal: true },
   "downloads-pause": { arguments: ["offer"], consent: ["offer"], rehearsal: true },
   "downloads-resume": { arguments: ["offer"], consent: ["offer"], rehearsal: true },
-  "forget": { arguments: ["confirm"], consent: ["confirm"], rehearsal: true },
+  "forget": { arguments: ["confirm","unseen"], consent: ["confirm"], rehearsal: true },
   "grant": { arguments: ["name","device"], consent: [], rehearsal: true },
   "hosting-install": { arguments: ["forms","kept"], consent: [], rehearsal: true },
   "hosting-remove": { arguments: ["kept"], consent: [], rehearsal: true },

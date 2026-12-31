@@ -17,6 +17,7 @@ export * from "./shared/chosen-at.js";
 export * from "./shared/code.js";
 export * from "./shared/condition.js";
 export * from "./shared/conflict-report.js";
+export * from "./shared/created-again.js";
 export * from "./shared/credential-grant-ended.js";
 export * from "./shared/credential-grant-state.js";
 export * from "./shared/credential-reach.js";

@@ -8,4 +8,10 @@ export interface ActionsForgetBody {
   confirm?: boolean;
   /** Whether to rehearse: write nothing, and answer with what the action would do. */
   dry_run?: boolean;
+  /**
+   * The listing of everything lemonfiber keeps, as it named itself, that is agreed to be
+   * removed though Docker does not say whether a service still runs. An answer of its own that
+   * no other stands for.
+   */
+  unseen?: string | null;
 }

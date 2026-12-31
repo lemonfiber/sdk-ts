@@ -67,4 +67,9 @@ export interface ResetReport {
    * none where every such part was stopped.
    */
   unstopped?: Unstopped[];
+  /**
+   * What is said of each monitor the outside watcher lost to the act, its history with it,
+   * or would lose on a reading, or why it kept one back. Absent where it lost none.
+   */
+  watched?: string | null;
 }
