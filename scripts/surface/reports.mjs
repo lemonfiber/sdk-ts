@@ -118,8 +118,8 @@ export function reportsOf(root, { whole = false } = {}) {
 const run = (cwd, command, ...args) =>
   execFileSync(command, args, { cwd, stdio: ["ignore", process.stderr, process.stderr] });
 
-/** Builds the package under `root`, whose dependencies are installed. */
-export const build = (root) => run(root, "npx", "tsdown");
+/** Builds the package under `root` as it builds itself, its dependencies installed. */
+export const build = (root) => run(root, "npm", "run", "--silent", "build");
 
 /**
  * The reports of `commit` of the repository at `repository`, installed exactly

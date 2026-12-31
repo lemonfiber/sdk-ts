@@ -28,6 +28,10 @@
       "types": "./dist/contract.d.mts",
       "import": "./dist/contract.mjs"
     },
+    "./examples": {
+      "types": "./dist/examples.d.mts",
+      "import": "./dist/examples.mjs"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -41,7 +45,7 @@
     "self-hosted"
   ],
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown && node scripts/examples.mjs",
     "types": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
