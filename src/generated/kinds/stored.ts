@@ -29,6 +29,12 @@ export interface Root {
 
 /** Everything lemonfiber keeps on this machine, and what became of it. */
 export interface Stored {
+  /**
+   * What this listing names itself, where a removal was asked for and the container engine did
+   * not say whether a service still runs: given back as `unseen`, exactly this goes all the
+   * same.
+   */
+  agreement?: string | null;
   /** That a removal makes no backup, and how to keep what it takes. */
   backup: string;
   /** What is on this machine that is not lemonfiber's to keep or remove. */

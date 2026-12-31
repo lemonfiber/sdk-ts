@@ -119,6 +119,11 @@ export interface PluginInstall {
   /** Every adapter that writes the files of the service it fronts. */
   sharing: PluginSharing[];
   /**
+   * Every capability its services provide that another service goes on filling until the
+   * operator chooses the plugin's.
+   */
+  standing_by: StandingBy[];
+  /**
    * Every service taking a privileged shape, with what it is given, each approved
    * apart from the offer.
    */
@@ -429,64 +434,6 @@ export interface PluginUnfilled {
   filled_by: string;
 }
 
-/**
- * What updating a plugin came to, or would come to, as one account.
- *
- * **One account, because it is one operation.** An update is the version installed
- * going back and another coming on, and a report that gave those as a removal and an
- * install side by side would invite reading them as two things that might each have
- * happened. What an operator has to be able to read off this is which version the
- * machine is on, and there are exactly two answers: the new one, where
- * `install.recorded` is true, or the one it replaced, which `restored` says the state
- * of.
- */
-export interface PluginUpdate {
-  /** The version the record named before this run. */
-  from: string;
-  /**
-   * The new version's own account: what it writes, what it has to prove, what it
-   * proved and what the stack's checks made of it — the same one an install gives,
-   * because it is the same work. `recorded` is whether the update holds.
-   */
-  install: PluginInstall;
-  /**
-   * Every service of the installed version that stops, named before any of them
-   * does.
-   */
-  interrupts: string[];
-  /** The plugin this is about. */
-  plugin: string;
-  /**
-   * Each starting file whose placeholders the new version changes, as the installed
-   * version shipped it and as the new one ships it. The file on the machine is left as
-   * it is, so this is what it was seeded from set against what the new version would
-   * seed it from.
-   */
-  reshipped: PluginReshipped[];
-  /**
-   * Where the update did not hold, what putting the version it replaced back came
-   * to. Absent on a rehearsal and on an update that held.
-   */
-  restored?: PluginRestored | null;
-  /**
-   * What stopped the new version before its proofs could be asked, where something
-   * did: a write that would not land, a container that would not start, or a record
-   * that could not be written. A proof or a check that did not hold is in `install`.
-   */
-  stopped?: string | null;
-  /** The version this run installs, or would. */
-  to: string;
-  /**
-   * What putting the installed version's changes back came to, or would come to.
-   *
-   * Where the plugin's own configuration directory holds what its service wrote, it
-   * is named here as still standing, which on an update is the point: the new
-   * version is started against the same directory, and an update that took it would
-   * be a reinstall that lost everything the old one knew.
-   */
-  went_back: UndoReversal;
-}
-
 /** What the stack's own checks made of an install. */
 export interface PluginVerification {
   /**
@@ -509,14 +456,49 @@ export interface PluginVerification {
 }
 
 /**
+ * A capability a plugin's service provides and another service goes on filling until the
+ * operator chooses the plugin's.
+ */
+export interface StandingBy {
+  /** The plugin's service, which does nothing for it until it is chosen. */
+  candidate: WiringCandidate;
+  /** The capability. */
+  capability: string;
+  /** The service that goes on filling it. */
+  filler: WiringCandidate;
+  /**
+   * Whether the one that fills it runs now; absent where the engine could not say, and where
+   * it runs only at the times it names.
+   */
+  running?: boolean | null;
+}
+
+/** A service that can be chosen to fill a capability. */
+export interface WiringCandidate {
+  /** What people call it. */
+  called: string;
+  /** The service, as a choice of it names it. */
+  service: string;
+}
+
+/**
  * An ask several services claim and nothing has chosen between, so it reaches
  * nothing.
  */
 export interface WiringContest {
   /** The service that asked. */
   by: string;
+  /** Every service that can be chosen to fill it. */
+  candidates: WiringCandidate[];
   /** What it asked for. */
   capability: string;
   /** Every claimant, named — a plugin's with the plugin beside it. */
   claimants: string[];
+  /**
+   * Whether what fills it until then goes on as it was last told while nobody is chosen,
+   * and takes no change: a guard of the media server's streams does.
+   */
+  goes_on: boolean;
+  /** The one that fills it until then, where one does. */
+  now?: WiringCandidate | null;
 }

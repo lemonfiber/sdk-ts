@@ -2,12 +2,23 @@
 // The `substitution` envelope, and the shapes only `substitution` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { CreatedAgain } from "../shared/created-again.js";
 import type { CredentialGrantEnded } from "../shared/credential-grant-ended.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { SubstitutionUnran } from "../shared/substitution-unran.js";
 import type { Unfilled } from "../shared/unfilled.js";
 import type { Unsettled } from "../shared/unsettled.js";
 import type { Unvetted } from "../shared/unvetted.js";
+
+/** A capability the service chosen fills as well, in the same act. */
+export interface Along {
+  /** What people call the service that fills it from then on. */
+  called: string;
+  /** The capability that goes along with the one chosen for. */
+  capability: string;
+  /** What fills it now, where one service does. */
+  was?: string | null;
+}
 
 /**
  * One kind of thing the part a substitution stops holds, and the replacement does not
@@ -24,6 +35,8 @@ export interface LeftBehind {
 
 /** One service standing in for another, worked out before anything is written. */
 export interface Substitution {
+  /** Each capability `now` fills from then on as well, in the same act. */
+  along: Along[];
   /** Every service that asks for it, so the reach of the change is visible. */
   asked_by: string[];
   /** The capability whose filler changes. */
@@ -48,11 +61,15 @@ export interface Substitution {
   setting: string;
   /** Each part the change brings back to its form, started again. */
   starts: string[];
+  /** What people call the parts the change starts again, each once whatever it is made of. */
+  starts_called: string[];
   /**
    * Each part the change takes out of its form, stopped with its configuration and
    * data kept where they are.
    */
   stops: string[];
+  /** What people call the parts the change stops, each once whatever it is made of. */
+  stops_called: string[];
   /** What fills it now, where anything does. */
   was?: string | null;
   /**
@@ -92,6 +109,12 @@ export interface SubstitutionReport {
    * which flags it passed.
    */
   applied: boolean;
+  /**
+   * Each stopped part the change starts whose container is created again first, because a
+   * network of the project it was on is gone or was made anew, or on a reading would be:
+   * what it keeps in its volumes stays.
+   */
+  created_again?: CreatedAgain[];
   /**
    * Every grant to a third-party plugin of the credential of a service the change passes
    * over, ended by it or on a reading that it would end; each says the plugin may still
@@ -134,4 +157,9 @@ export interface SubstitutionReport {
    * over the project this choice would write, and held to nothing lemonfiber vets.
    */
   unvetted?: Unvetted | null;
+  /**
+   * What is said of each monitor the outside watcher lost to the act, its history with it,
+   * or would lose on a reading, or why it kept one back. Absent where it lost none.
+   */
+  watched?: string | null;
 }

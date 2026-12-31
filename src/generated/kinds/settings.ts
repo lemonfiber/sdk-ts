@@ -311,4 +311,9 @@ export interface SettingsReport {
    * with what it waits for, as status names them.
    */
   waiting: Waiting[];
+  /**
+   * What is said of each monitor the outside watcher lost to the act, its history with it,
+   * or would lose on a reading, or why it kept one back. Absent where it lost none.
+   */
+  watched?: string | null;
 }

@@ -4,6 +4,7 @@
 
 import type { Condition } from "../shared/condition.js";
 import type { ConflictReport } from "../shared/conflict-report.js";
+import type { CreatedAgain } from "../shared/created-again.js";
 import type { Plan, UpInstallOffered } from "../shared/dropped.js";
 import type { Forwarded } from "../shared/forwarded.js";
 import type { MoveOffered, Unclaimed } from "../shared/jump.js";
@@ -63,6 +64,13 @@ export interface LifecycleReport {
   /** What those services amount to, as one word. */
   condition?: Condition | null;
   /**
+   * Each stopped service whose container is created again before it starts, because a
+   * network of the project it was on is gone or was made anew, or on a rehearsal would be:
+   * what it keeps in its volumes stays. With each, every service inside its network, of
+   * which one may still run. Empty for an action that starts nothing.
+   */
+  created_again?: CreatedAgain[];
+  /**
    * Why the addresses of the engine's host were not asked or not kept for a fence, where
    * a service is fenced and they were not; on a rehearsal, that a start asks the engine
    * first. Absent for every other action.
@@ -116,6 +124,12 @@ export interface LifecycleReport {
    * this release's, an update of it on offer: named by every start and taken by none.
    */
   moves?: MoveOffered[];
+  /**
+   * What a start that names fewer forms than the one before it stops lemonfiber looking
+   * after, in words, with the start that keeps it. Absent where it leaves nothing out, and
+   * for every other action.
+   */
+  narrowed?: string | null;
   /**
    * Every network of the project the engine held none of, by the engine's name: created
    * before a start, or named and left uncreated by a rehearsal. Empty for every other
