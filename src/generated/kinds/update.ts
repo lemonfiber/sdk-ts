@@ -11,6 +11,7 @@ import type { StackEdit } from "../shared/stack-edit.js";
 import type { StackMoveTaken } from "../shared/stack-move-taken.js";
 import type { SubstitutionUnran } from "../shared/substitution-unran.js";
 import type { Unchecked } from "../shared/unchecked.js";
+import type { Unread } from "../shared/unread.js";
 import type { Unsettled } from "../shared/unsettled.js";
 import type { Unstopped } from "../shared/unstopped.js";
 import type { Unvetted } from "../shared/unvetted.js";
@@ -97,10 +98,20 @@ export interface StackUpdateReport {
    */
   in_flight: string[];
   /**
+   * Each download client that did not say what it is downloading, which counts as one still
+   * downloading.
+   */
+  in_flight_unread?: Unread[];
+  /**
    * Each download the run interrupted, as it was asked to, named as `in_flight` names
    * one.
    */
   interrupted?: string[];
+  /**
+   * Each download client the run stopped, as it was asked to, that had not said what it was
+   * downloading.
+   */
+  interrupted_unread?: Unread[];
   /**
    * Each running service the update stops and starts again, counted in [`Self::offer`]: every
    * one while its backup is made, the updated ones among them, and where it makes none each a

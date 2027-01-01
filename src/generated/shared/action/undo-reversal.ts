@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Undo, UndoLeft, UndoNoted } from "./action-delete.js";
+import type { UndoDeleting } from "../book-unit.js";
 import type { CredentialGrantEnded } from "../credential-grant-ended.js";
 import type { CredentialGranted } from "../credential-grant-state.js";
 
@@ -14,6 +15,11 @@ import type { CredentialGranted } from "../credential-grant-state.js";
  * it is not empty: what went back, and what did not with the reason it did not.
  */
 export interface UndoReversal {
+  /**
+   * Every title whose files a curator would be asked to delete, or was, with how many stood
+   * before and what became of them.
+   */
+  deletes?: UndoDeleting[];
   /**
    * Every grant to a third-party plugin putting these changes back ended, or would end;
    * each says the plugin may still hold the credential.
@@ -50,6 +56,11 @@ export interface UndoReversal {
    * for their files at an address that no longer names them.
    */
   noted?: UndoNoted[];
+  /**
+   * The name of what this rehearsal said would be deleted, to be carried back with the
+   * yes; left out where nothing would be, and where the run is no rehearsal.
+   */
+  offer?: string | null;
   /**
    * Whether this run only said what it would put back.
    *

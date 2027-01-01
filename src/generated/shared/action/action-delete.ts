@@ -2,6 +2,7 @@
 // Some of the shapes `plugins` and `undo` both carry; `shared/action` gathers them all.
 // Regenerate with `npm run contract:generate`.
 
+import type { Unit } from "../book-unit.js";
 import type { GrantOwner } from "../credential-grant-state.js";
 import type { CuratorId } from "../curator-id.js";
 import type { Instant } from "../instant.js";
@@ -424,12 +425,6 @@ export interface ActionWithdraw {
   written: number;
 }
 
-/** What a member asks a curator of books for. */
-export type BookUnit = "book" | "author" | "series" | Unlisted;
-
-/** What a member asks a curator of music for. */
-export type MusicUnit = "album" | "artist" | Unlisted;
-
 /**
  * A credential the operator granted a third-party plugin, another service's or the
  * operator's own, named by the setting it is held under and never by its value.
@@ -484,21 +479,6 @@ export interface UndoNoted {
   because: string;
   /** What the change was against. */
   target: string;
-}
-
-/** What one ask is for, within its medium. */
-export type Unit = UnitMusic | UnitBooks;
-
-/** A book, a whole author or a series. */
-export interface UnitBooks {
-  medium: "books";
-  unit: BookUnit;
-}
-
-/** An album or a whole artist. */
-export interface UnitMusic {
-  medium: "music";
-  unit: MusicUnit;
 }
 
 /**

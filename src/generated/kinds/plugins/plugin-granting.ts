@@ -2,7 +2,7 @@
 // Some of the shapes only `plugins` carries; `kinds/plugins` gathers them all.
 // Regenerate with `npm run contract:generate`.
 
-import type { Expect, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant } from "./expected.js";
+import type { Expect, OfferedOperations, PluginAsking, PluginBuiltOn, PluginRequest, ServiceConstant } from "./expected.js";
 import type { GrantOwner } from "../../shared/credential-grant-state.js";
 import type { PluginShape } from "../../shared/plugin-shape.js";
 import type { Unlisted } from "../../unlisted.js";
@@ -91,6 +91,8 @@ export interface PluginPlaced {
    * the networks is derived with the project, and a record written now holds none.
    */
   networks?: string[];
+  /** What it offers of each of them, as its manifest says; empty where it says nothing. */
+  offers?: { [key: string]: OfferedOperations };
   /**
    * Every core capability this one service fills, which is what makes it a candidate
    * when the stack asks for one.
@@ -311,6 +313,11 @@ export interface ServiceEgressOpens {
  * record already holds.
  */
 export interface ServiceFields {
+  /**
+   * The host outside the stack that holds the accounts it answers for, where its plugin's
+   * own data does not.
+   */
+  accounts_at?: string | null;
   /**
    * The other services of its plugin whose mount trees keep the accounts that decide who
    * holds it.

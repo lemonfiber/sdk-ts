@@ -27,4 +27,9 @@ export interface ActionsInviteBody {
    * whichever answer the shape happened to default to.
    */
   unrated?: string | null;
+  /**
+   * Whether a one-time code is given beside the personal link, for a device nobody can
+   * type a password on.
+   */
+  with_code?: boolean;
 }

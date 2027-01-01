@@ -4,6 +4,7 @@
 
 import type { Instant } from "../shared/instant.js";
 import type { Policy } from "../shared/policy.js";
+import type { ResetSignedOut } from "../shared/reset-signed-out.js";
 import type { Unrated } from "../shared/unrated.js";
 import type { Unlisted } from "../unlisted.js";
 
@@ -38,17 +39,6 @@ export interface Invitation {
   /** The one-time code, answered only to the act that asked for one. */
   code?: string | null;
   /**
-   * Where they can decline it instead, where the stack runs the decline service.
-   *
-   * A page on the household's own network that refuses this invitation and nothing
-   * else, and switches the account made for it off. Its token is in this address
-   * alone: offering the same person again mints a new one, and the old address stops
-   * declining anything. Absent on a rehearsal, for somebody already in the household,
-   * and where the stack runs no decline service.
-   * The page behind `link` declines it too, and takes the place of this.
-   */
-  decline?: string | null;
-  /**
    * Whether what is typed on the link's page is encrypted on its way. Absent where there
    * is no link.
    */
@@ -58,8 +48,9 @@ export interface Invitation {
    *
    * Counted from when it was *offered*, which for an account whose password was
    * taken off is the moment of the reset rather than when the account was made.
-   * What happens at the end depends on the account: one nobody has been in is
-   * removed, and one somebody has is switched off and kept.
+   * What happens at the end depends on the account: one lemonfiber made that nobody has
+   * been in is removed, where the media server tells that nobody chose a password, and any
+   * other is switched off and kept.
    */
   hours: number;
   /**
@@ -87,6 +78,12 @@ export interface Invitation {
   /** The name they sign in as. */
   name: string;
   /**
+   * The host outside the stack that holds the household's accounts, where one does: they
+   * accept with the account they have there and choose no password here, so there is no link
+   * and no code. Absent where the stack's own media server holds them.
+   */
+  own_account?: string | null;
+  /**
    * Whether the account was made, or only described.
    *
    * A rehearsal can say the whole answer without writing any of it — the name is
@@ -94,15 +91,21 @@ export interface Invitation {
    * been read — so the only thing separating it from the real run is this.
    */
   rehearsed: boolean;
+  /**
+   * Whether the media server was shared with them already, not accepted yet and not by
+   * lemonfiber. That share is taken back too where they do not accept in time.
+   */
+  shared_before: boolean;
   /** After a reset, where the person was signed out and where not. Empty otherwise. */
   signed_out: ResetSignedOut[];
   /** What was found where this was going. */
   standing: InvitationStanding;
   /**
-   * Accounts somebody had been in, reset and not claimed again in time, switched off
-   * on the way past rather than removed.
+   * Accounts somebody had been in, or that were there before they were offered, not
+   * claimed in time and switched off on the way past rather than removed.
    *
-   * Kept because removing one takes what they watched with it. Switched off because
+   * Kept because removing one takes what they watched with it, and because one lemonfiber
+   * did not make is not its to remove. Switched off because
    * an account with no password that anybody may still claim is the thing a window
    * exists to close. Offering it again, or reissuing it, switches it back on. On a
    * rehearsal these are the ones that *would* be switched off.
@@ -219,19 +222,3 @@ export type InvitationStanding = "made" | "waiting" | "joined" | "reset" | Unlis
  * yet is worth one line rather than a refusal.
  */
 export type Linked = "made" | "not-yet" | "not-tried" | Unlisted;
-
-/** What a reset came to at one place somebody was signed in. */
-export interface ResetSignedOut {
-  /** Whether they are signed out there. */
-  how: SignedOutHow;
-  /** Where. */
-  place: SignedOutOf;
-  /** The same in words every surface can show. */
-  said: string;
-}
-
-/** Whether a reset signed somebody out of one place. */
-export type SignedOutHow = "signed-out" | "still-signed-in" | "not-known" | Unlisted;
-
-/** A place a reset signs somebody out of. */
-export type SignedOutOf = "media-server" | "lemonfiber" | "request-service" | Unlisted;

@@ -5,6 +5,7 @@
 import type { Propagation } from "../shared/credential-reach.js";
 import type { SettingReport, Validation } from "../shared/setting-report.js";
 import type { Stance } from "../shared/stance.js";
+import type { Unread } from "../shared/unread.js";
 import type { Unlisted } from "../unlisted.js";
 
 /** One download still coming down when a reduction was asked for. */
@@ -163,6 +164,8 @@ export interface Edited {
 export interface Findings {
   /** What is still coming down, where a reduction would interrupt it. */
   active: Active[];
+  /** Each download client a reduction would stop that did not say what it is downloading. */
+  active_unread?: Unread[];
   /** The hand-edit found in the configuration file, where one was found. */
   edited?: Edited | null;
   /**

@@ -4,6 +4,7 @@
 
 import type { Condition } from "../shared/condition.js";
 import type { Filtered } from "../shared/filtered.js";
+import type { Volume } from "../shared/freshness.js";
 import type { PluginMark, PluginNonconforming } from "../shared/plugin-mark.js";
 import type { ScheduledService } from "../shared/run-health.js";
 import type { Service, ServiceState } from "../shared/service.js";
@@ -99,6 +100,11 @@ export interface StatusReport {
   filtered: Filtered[];
   /** The forms asked about; empty means the whole stack was. */
   forms: string[];
+  /**
+   * Each disk that is low, fullest first: the films', and the one the services keep their
+   * configuration and databases on. One disk holding both is in it once.
+   */
+  low?: Volume[];
   /**
    * Each mark a proof owed a service that did not hold left on it, those left running
    * first: whether the service was stopped again or left running and why, with each

@@ -3,6 +3,7 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { DashboardProtocol } from "../shared/dashboard-protocol.js";
+import type { Unread } from "../shared/unread.js";
 
 /** The envelope carrying `in-flight`. */
 export interface InFlightEnvelope {
@@ -17,6 +18,11 @@ export interface InFlightEnvelope {
 export interface InFlightReport {
   /** Each download still coming down, with how far it has got. */
   downloads: Unfinished[];
+  /**
+   * Each client that did not say what it is downloading, where the engine does not say
+   * that it is not running.
+   */
+  unread?: Unread[];
 }
 
 /**

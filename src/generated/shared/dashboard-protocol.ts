@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `dashboard` and `in-flight` both carry.
+// The shapes `config`, `dashboard`, `in-flight`, `uninstall` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
 import type { Unlisted } from "../unlisted.js";

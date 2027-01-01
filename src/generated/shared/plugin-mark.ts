@@ -50,6 +50,11 @@ export interface PluginMarkedProof {
   of: string;
   /** The proof's id. */
   proof: string;
+  /**
+   * The last lines the service it asks wrote, where asking it established nothing; the
+   * operator's alone, and absent to every other credential.
+   */
+  said?: string[];
 }
 
 /** One answer a plugin's adapter gave outside a contract it speaks. */

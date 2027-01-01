@@ -21,6 +21,11 @@ export interface MintedKey {
    * serve the stack so another machine can reach it.
    */
   caution?: string | null;
+  /**
+   * What it reads of the services' logs, in one sentence. Absent for a member's key, which
+   * reads none.
+   */
+  logs?: string | null;
   /** The name it was minted under. */
   name: string;
   /**

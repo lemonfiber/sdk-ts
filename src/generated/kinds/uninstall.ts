@@ -4,6 +4,7 @@
 
 import type { StillGoing } from "../shared/still-going.js";
 import type { UninstallBackups } from "../shared/uninstall-backups.js";
+import type { Unread } from "../shared/unread.js";
 import type { Unlisted } from "../unlisted.js";
 
 /** One download still coming down when the removal was asked for. */
@@ -143,6 +144,11 @@ export interface UninstallManifest {
   bytes: number;
   /** What is still coming down, which stopping would interrupt. */
   coming: Coming[];
+  /**
+   * Each download client that did not say what it is downloading, which stopping may
+   * interrupt.
+   */
+  coming_unread?: Unread[];
   /** How much of this was read, and what could not be. */
   confidence: UninstallConfidence;
   /**

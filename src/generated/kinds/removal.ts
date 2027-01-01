@@ -2,6 +2,7 @@
 // The `removal` envelope, and the shapes only `removal` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { TakenOut } from "../shared/taken-out.js";
 import type { Unlisted } from "../unlisted.js";
 
 /**
@@ -30,6 +31,11 @@ export interface HouseholdRemoval {
   /** The name of this reading, which the removal takes as its yes. */
   offer: string;
   /**
+   * The host outside the stack that holds their account, where one does. What removing them
+   * does to it is said among the findings.
+   */
+  "own-account"?: string | null;
+  /**
    * Whether this was a rehearsal: what would have happened, with none of it done.
    *
    * Said in a field of its own so that a rehearsal is never told from the real run by
@@ -46,6 +52,8 @@ export interface HouseholdRemoval {
   requests: number;
   /** How far it got. */
   revoked: Revoked;
+  /** What removing them does to their account where it is held. */
+  "taken-out": TakenOut;
   /** What removing them does to their watch history, in the stack's words. */
   "watch-history": string;
 }
