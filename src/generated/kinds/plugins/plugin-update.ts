@@ -143,7 +143,10 @@ export interface PluginInstalls {
  * of.
  */
 export interface PluginUpdate {
-  /** The version the record named before this run. */
+  /**
+   * The version the record named before this run, with what it runs where `to` carries
+   * the same number.
+   */
   from: string;
   /**
    * The new version's own account: what it writes, what it has to prove, what it
@@ -181,7 +184,10 @@ export interface PluginUpdate {
    * that could not be written. A proof or a check that did not hold is in `install`.
    */
   stopped?: string | null;
-  /** The version this run installs, or would. */
+  /**
+   * The version this run installs, or would, with what it runs where `from` carries the
+   * same number.
+   */
   to: string;
   /**
    * What putting the installed version's changes back came to, or would come to.

@@ -76,13 +76,13 @@ export interface UndoneService {
  * becomes of the data of each service.
  */
 export interface UndoneUpdate {
-  /** The version it goes back from. */
+  /** The version it goes back from, with what it runs where `to` carries the same number. */
   from: string;
   /** The plugin. */
   plugin: string;
   /** Every service of the version it goes back to, in the order that version declares them. */
   services: UndoneService[];
-  /** The version it goes back to. */
+  /** The version it goes back to, with what it runs where `from` carries the same number. */
   to: string;
 }
 

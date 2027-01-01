@@ -6,7 +6,7 @@
 export interface StackMoveTaken {
   /**
    * The version it was installed at, where it is updated to this build's copy rather than
-   * moved in place.
+   * moved in place, with what it runs where that copy carries the same number.
    */
   from?: string | null;
   /** The plugin the bundle installs. */

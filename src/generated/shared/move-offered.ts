@@ -29,7 +29,8 @@ export interface MoveOffered {
   configured_by?: string | null;
   /**
    * The version installed, where the plugin is installed at another copy than the one
-   * this build pins and is updated rather than moved in place.
+   * this build pins and is updated rather than moved in place, with what it runs where the
+   * two carry one number and an update read it.
    */
   from?: string | null;
   /**
