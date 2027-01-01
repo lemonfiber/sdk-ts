@@ -2,6 +2,7 @@
 // Every kind's envelope, and the shapes only that kind carries.
 // Regenerate with `npm run contract:generate`.
 
+export * from "./kinds/administrator-reset.js";
 export * from "./kinds/admission.js";
 export * from "./kinds/adoption.js";
 export * from "./kinds/alert.js";

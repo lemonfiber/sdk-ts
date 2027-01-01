@@ -135,6 +135,11 @@ export interface SubstitutionReport {
    */
   rehearsed: boolean;
   /**
+   * Each other running service the change stops and starts again, or on a reading would: one
+   * whose entry or network it moves, and one inside the network of such a service.
+   */
+  restarts?: string[];
+  /**
    * What the choice means for inviting and for who signs in now, where the household
    * would watch from a media server that holds none of the accounts lemonfiber makes.
    */

@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `space` and `update` both carry.
+// The shapes `space`, `status` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
 import type { Instant } from "./instant.js";

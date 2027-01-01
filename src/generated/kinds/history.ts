@@ -2,6 +2,7 @@
 // The `history` envelope, and the shapes only `history` carries.
 // Regenerate with `npm run contract:generate`.
 
+import type { UndoDeleting } from "../shared/book-unit.js";
 import type { Instant } from "../shared/instant.js";
 import type { Unlisted } from "../unlisted.js";
 
@@ -26,6 +27,10 @@ export interface ChangeReport {
   at: Instant;
   /** Why it could not go further, where it could not. */
   because?: string | null;
+  /** The files an undo had a curator delete, and what became of them, where this is that. */
+  deleted?: UndoDeleting | null;
+  /** Whether putting it back deletes the files a curator holds, which takes a yes of its own. */
+  deletes_files: boolean;
   /** What it did, in the operator's terms. */
   did: string;
   /** What to do instead, where there is something. */

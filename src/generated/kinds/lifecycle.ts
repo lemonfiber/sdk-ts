@@ -19,6 +19,27 @@ import type { Unsettled } from "../shared/unsettled.js";
 import type { Unstopped } from "../shared/unstopped.js";
 import type { Unvetted } from "../shared/unvetted.js";
 import type { Waiting } from "../shared/waiting.js";
+import type { Unlisted } from "../unlisted.js";
+
+/** A service a start brought up that did not stay up. */
+export interface Down {
+  /** What the disk it keeps its files on says of it, where that is too full to start on. */
+  because?: string | null;
+  /** How it was seen not to stay up. */
+  how: Fell;
+  /** What it is called in front of an operator. */
+  name: string;
+  /**
+   * The last lines it wrote, each cut to a length and with each value the secret store holds
+   * withheld; none to a key or a member, neither of which is handed them.
+   */
+  said?: string[];
+  /** The service. */
+  service: string;
+}
+
+/** How a service was seen not to stay up. */
+export type Fell = "keeps-restarting" | "stopped" | "undecided" | Unlisted;
 
 /**
  * A container the engine holds for the project of a service neither the project nor the
@@ -70,6 +91,11 @@ export interface LifecycleReport {
    * which one may still run. Empty for an action that starts nothing.
    */
   created_again?: CreatedAgain[];
+  /**
+   * Each service this start brought up that did not stay up. Where one is named, the start
+   * did not succeed.
+   */
+  down?: Down[];
   /**
    * Why the addresses of the engine's host were not asked or not kept for a fence, where
    * a service is fenced and they were not; on a rehearsal, that a start asks the engine

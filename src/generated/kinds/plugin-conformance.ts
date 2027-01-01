@@ -24,6 +24,11 @@ export interface Judged {
   contract: string;
   /** Where its recording is, beneath the plugin's source. */
   recording: string;
+  /**
+   * Why no recording shows its operation answered, where the plugin says that it offers it
+   * all the same.
+   */
+  unshown?: string | null;
   /** What it came to. */
   verdict: Verdict;
 }

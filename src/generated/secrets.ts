@@ -21,6 +21,7 @@ export interface Secrets {
 /** Every value the contract marks secret, by where it is held; a kind, body or declaration holding none is absent. */
 export const SECRETS: Secrets = {
   kinds: {
+    "administrator-reset": ["AdministratorResetEnvelope"],
     "admission": ["AdmissionEnvelope"],
     "grant": ["GrantEnvelope"],
     "invitation": ["InvitationEnvelope"],
@@ -57,6 +58,8 @@ export const SECRETS: Secrets = {
     "ActionsPluginRunBody": [{"fields":{"inputs":true}}],
     "ActionsPluginUpdateBody": [{"fields":{"inputs":true}}],
     "ActionsSettingsSecretBody": [{"fields":{"value":true}}],
+    "AdministratorReset": [{"fields":{"password":true}}],
+    "AdministratorResetEnvelope": [{"fields":{"data":["AdministratorReset"]}}],
     "AdmissionEnvelope": [{"fields":{"data":["Admitted"]}}],
     "Admitted": [{"fields":{"token":true}}],
     "DeviceKeysBody": [{"fields":{"password":true}}],
@@ -64,7 +67,7 @@ export const SECRETS: Secrets = {
     "GrantEnvelope": [{"fields":{"data":["GrantReport"]}}],
     "GrantReport": [{"fields":{"token":true}}],
     "Indexer": [{"fields":{"key":true}}],
-    "Invitation": [{"fields":{"code":true,"decline":true,"join":true,"link":true}}],
+    "Invitation": [{"fields":{"code":true,"join":true,"link":true}}],
     "InvitationEnvelope": [{"fields":{"data":["Invitation"]}}],
     "KeyClaim": [{"fields":{"link":true}}],
     "KeyClaimEnvelope": [{"fields":{"data":["KeyClaim"]}}],

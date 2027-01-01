@@ -14,6 +14,11 @@ export interface KeyClaim {
    * the stack, when the claim lapses and the claim. Shown once, and drawn as a code.
    */
   link: string;
+  /**
+   * What it reads of the services' logs, in one sentence. Absent for a member's key, which
+   * reads none.
+   */
+  logs?: string | null;
   /** The name it was minted under. */
   name: string;
   /** What the minter said it is for. */

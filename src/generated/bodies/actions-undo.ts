@@ -10,4 +10,9 @@ export interface ActionsUndoBody {
   at?: Instant | null;
   /** Whether to rehearse: write nothing, and answer with what the action would do. */
   dry_run?: boolean;
+  /**
+   * What was read before answering — the offer a repair's yes was read in, the
+   * listing a restore's was, what a replacement would stop — as it named itself.
+   */
+  offer?: string | null;
 }

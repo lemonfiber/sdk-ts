@@ -131,6 +131,14 @@ export type Expected = boolean | number | string;
  */
 export type ExpectedKind = "bool" | "int" | "str" | "list" | "dict" | Unlisted;
 
+/** What a service offers of one contract. */
+export interface OfferedOperations {
+  /** Each operation it offers. */
+  operations: string[];
+  /** Each of them that every recording of answers as refused, to why. */
+  unshown?: { [key: string]: string };
+}
+
 /** One capability a placed service asks for. */
 export interface PluginAsking {
   /** The core capability asked for. */

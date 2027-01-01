@@ -6,6 +6,7 @@ import type { MemberAsking } from "./asking-standing.js";
 import type { Instant } from "./instant.js";
 import type { Obstacle } from "./obstacle.js";
 import type { Policy } from "./policy.js";
+import type { TakenOut } from "./taken-out.js";
 import type { TitleKind, TitleUnit } from "./title-kind.js";
 import type { Unrated } from "./unrated.js";
 import type { Unlisted } from "../unlisted.js";
@@ -35,6 +36,11 @@ export interface Estimate {
  * seen, and everything they have asked for.
  */
 export interface HouseholdMember {
+  /**
+   * Whether they accepted what was shared with that account. Absent where the stack's own
+   * media server holds it.
+   */
+  accepted?: boolean | null;
   /** What they may watch. */
   access: MemberAccess;
   /**
@@ -65,6 +71,8 @@ export interface HouseholdMember {
   locked?: MemberLocked | null;
   /** The member, by the name their account is held under. */
   name: string;
+  /** The host outside the stack that holds their account, where one does. */
+  own_account?: string | null;
   /** What they asked for, newest first. */
   requests: MemberRequest[];
   /**
@@ -72,6 +80,11 @@ export interface HouseholdMember {
    * sign in, or one switched off.
    */
   standing: MemberStanding;
+  /**
+   * What taking them out of the household does to their account where it is held. Absent in
+   * a member's own reading.
+   */
+  taken_out?: TakenOut | null;
   /**
    * What this member would be told, in the words they would read it in.
    *
@@ -85,9 +98,14 @@ export interface HouseholdMember {
    * no account for has no standing to report and nothing waiting.
    */
   to_hand_over: string[];
-  /** How they get in. Absent in a member's own reading. */
+  /** When the doctor last tried the account, where what is said rests on that try. */
+  tried_at?: Instant | null;
+  /**
+   * How they get in. Absent in a member's own reading, and with all that goes with it where
+   * their account is held outside the stack.
+   */
   way_in?: WayIn | null;
-  /** The same in words every surface can show. */
+  /** The same in words every surface can show, holding no moment: each is in its own field. */
   way_said?: string | null;
 }
 
@@ -195,7 +213,7 @@ export interface MemberAccess {
 export interface MemberLocked {
   /** When it was locked. */
   at: Instant;
-  /** The same in words every surface can show. */
+  /** The same in words every surface can show, holding no moment. */
   said: string;
   /** How the lock stands. */
   standing: LockedHow;
