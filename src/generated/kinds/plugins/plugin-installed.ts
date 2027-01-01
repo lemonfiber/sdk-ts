@@ -346,7 +346,10 @@ export interface PluginRestored {
    * operator fixes them in different places.
    */
   running: boolean;
-  /** The version put back, which is the one the record still names. */
+  /**
+   * The version put back, which is the one the record still names, with what it runs
+   * where the version that did not hold carries the same number.
+   */
   version: string;
 }
 
