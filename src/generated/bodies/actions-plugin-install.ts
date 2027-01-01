@@ -40,7 +40,8 @@ export interface ActionsPluginInstallBody {
   /**
    * Where a plugin comes from: its name in the catalogue, its directory on this
    * machine or the `plugin.toml` inside it, or a git repository, at a branch, tag or
-   * commit named after its last `@`.
+   * commit named after its last `@`. An update given none takes the plugin's own id in
+   * the catalogue.
    */
   source?: string | null;
 }
