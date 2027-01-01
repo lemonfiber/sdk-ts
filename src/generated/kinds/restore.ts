@@ -123,4 +123,17 @@ export interface RestoreReport {
   relocated?: Relocation | null;
   /** What was restored. */
   scope: Scope;
+  /**
+   * What each plugin update that was cut off before a restore of everything kept, moved out
+   * of the way.
+   */
+  set_aside: RestoreSetAside[];
+}
+
+/** What an update that was cut off kept, moved out of the way by a restore of everything. */
+export interface RestoreSetAside {
+  /** The directory it is in now, which nothing reads and nothing takes away. */
+  at: string;
+  /** The plugin whose update it was. */
+  plugin: string;
 }

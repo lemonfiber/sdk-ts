@@ -4,7 +4,8 @@
 
 import type { Notes } from "../shared/changelog-state.js";
 import type { Volume } from "../shared/freshness.js";
-import type { MoveOffered, Unclaimed, UpdateChange } from "../shared/jump.js";
+import type { UpdateChange } from "../shared/jump.js";
+import type { MoveOffered, Unclaimed } from "../shared/move-offered.js";
 import type { PluginProving } from "../shared/plugin-proving.js";
 import type { Wiring } from "../shared/seed-severity.js";
 import type { StackEdit } from "../shared/stack-edit.js";

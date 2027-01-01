@@ -3,9 +3,10 @@
 // Regenerate with `npm run contract:generate`.
 
 import type { Undo, UndoLeft, UndoNoted } from "./action-delete.js";
-import type { UndoDeleting } from "../book-unit.js";
+import type { UndoDeleting, UndoneUpdate } from "../book-unit.js";
 import type { CredentialGrantEnded } from "../credential-grant-ended.js";
 import type { CredentialGranted } from "../credential-grant-state.js";
+import type { Unsettled } from "../unsettled.js";
 
 /**
  * What putting a run back came to.
@@ -74,4 +75,16 @@ export interface UndoReversal {
    * would do, what would go back.
    */
   reversed: Undo[];
+  /** Each step that follows putting these changes back and did not come through. */
+  unsettled?: Unsettled[];
+  /**
+   * What putting an update of a plugin back does with its versions and its data, where
+   * that is what was put back.
+   */
+  update?: UndoneUpdate | null;
+  /**
+   * What is said of each monitor the outside watcher lost to it, its history with it, or
+   * would lose on a rehearsal, or why it kept one back. Absent where it lost none.
+   */
+  watched?: string | null;
 }

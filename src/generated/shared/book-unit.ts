@@ -2,6 +2,7 @@
 // The shapes `history`, `plugins` and `undo` all carry.
 // Regenerate with `npm run contract:generate`.
 
+import type { Instant } from "./instant.js";
 import type { Unlisted } from "../unlisted.js";
 
 /** What a member asks a curator of books for. */
@@ -52,6 +53,37 @@ export interface UndoDeleting {
   uncounted?: string | null;
   /** What the title is. */
   unit: Unit;
+}
+
+/** What undoing an update of a plugin does with what one of its services keeps. */
+export interface UndoneService {
+  /**
+   * Whether the household's accounts go back with its data: each password, limit and
+   * account changed since the update.
+   */
+  accounts: boolean;
+  /**
+   * The moment its data goes back to, just before the update. What it stored since is set
+   * aside, and comes back where the undo is undone. Null where its data stays as it is.
+   */
+  goes_back_to?: Instant | null;
+  /** The service. */
+  service: string;
+}
+
+/**
+ * An update of a plugin that can be undone, or was: the versions it goes between, and what
+ * becomes of the data of each service.
+ */
+export interface UndoneUpdate {
+  /** The version it goes back from. */
+  from: string;
+  /** The plugin. */
+  plugin: string;
+  /** Every service of the version it goes back to, in the order that version declares them. */
+  services: UndoneService[];
+  /** The version it goes back to. */
+  to: string;
 }
 
 /** What one ask is for, within its medium. */

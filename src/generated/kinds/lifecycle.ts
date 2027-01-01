@@ -7,7 +7,7 @@ import type { ConflictReport } from "../shared/conflict-report.js";
 import type { CreatedAgain } from "../shared/created-again.js";
 import type { Plan, UpInstallOffered } from "../shared/dropped.js";
 import type { Forwarded } from "../shared/forwarded.js";
-import type { MoveOffered, Unclaimed } from "../shared/jump.js";
+import type { MoveOffered, Unclaimed } from "../shared/move-offered.js";
 import type { PluginProving } from "../shared/plugin-proving.js";
 import type { Wiring } from "../shared/seed-severity.js";
 import type { Service } from "../shared/service.js";

@@ -2,7 +2,7 @@
 // The `history` envelope, and the shapes only `history` carries.
 // Regenerate with `npm run contract:generate`.
 
-import type { UndoDeleting } from "../shared/book-unit.js";
+import type { UndoDeleting, UndoneUpdate } from "../shared/book-unit.js";
 import type { Instant } from "../shared/instant.js";
 import type { Unlisted } from "../unlisted.js";
 
@@ -44,6 +44,8 @@ export interface ChangeReport {
   reversal: ChangeReversal;
   /** What it was made to. */
   target: string;
+  /** What undoing it does, where it is an update of a plugin whose earlier version is kept. */
+  update?: UndoneUpdate | null;
 }
 
 /**

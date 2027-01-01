@@ -43,6 +43,7 @@ export * from "./shared/locale.js";
 export * from "./shared/media-kind.js";
 export * from "./shared/medium.js";
 export * from "./shared/member-act.js";
+export * from "./shared/move-offered.js";
 export * from "./shared/moved-report.js";
 export * from "./shared/news-kind.js";
 export * from "./shared/notification-kind.js";
