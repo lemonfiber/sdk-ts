@@ -5,6 +5,7 @@
 import type { PluginDemand } from "./expected.js";
 import type { PluginInstall, PluginInstalled, PluginRemoval, PluginReproof, PluginReshipped, PluginRestored, PluginSource, PluginSubstituted } from "./plugin-installed.js";
 import type { UndoReversal } from "../../shared/action.js";
+import type { UpdateChange } from "../../shared/jump.js";
 import type { PluginNonconforming } from "../../shared/plugin-mark.js";
 import type { StackMoveTaken } from "../../shared/stack-move-taken.js";
 import type { Unsettled } from "../../shared/unsettled.js";
@@ -169,6 +170,11 @@ export interface PluginUpdate {
    * to. Absent on a rehearsal and on an update that held.
    */
   restored?: PluginRestored | null;
+  /**
+   * Each service whose data the new version may migrate, with whether the update can be
+   * undone, until when and what that sets aside, or what leads back instead.
+   */
+  steps?: UpdateChange[];
   /**
    * What stopped the new version before its proofs could be asked, where something
    * did: a write that would not land, a container that would not start, or a record

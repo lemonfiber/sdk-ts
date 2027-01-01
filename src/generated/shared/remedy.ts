@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `alert`, `boot`, `dashboard`, `doctor`, `error`, `lifecycle`, `plugins`, `repair`, `reset`, `settings`, `substitution` and `update` all carry.
+// The shapes `alert`, `boot`, `dashboard`, `doctor`, `error`, `lifecycle`, `plugins`, `repair`, `reset`, `settings`, `substitution`, `undo` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
 /** One thing the operator can do about a problem. */

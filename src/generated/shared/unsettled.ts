@@ -1,5 +1,5 @@
 // Generated from the lemonfiber contract. Do not edit.
-// The shapes `boot`, `lifecycle`, `plugins`, `reset`, `settings`, `substitution` and `update` all carry.
+// The shapes `boot`, `lifecycle`, `plugins`, `reset`, `settings`, `substitution`, `undo` and `update` all carry.
 // Regenerate with `npm run contract:generate`.
 
 import type { Remedy } from "./remedy.js";
